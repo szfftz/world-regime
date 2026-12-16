@@ -86,6 +86,6 @@ export function tipPos(e) {
 // 領導人的卡片（t＝runs 裡的一段）
 export function termTip(t, pos) {
   const c = BY_KEY[t.country], end = t.end < H.asOf ? t.end : H.asOf
-  return { pos, name: t.name, tags: termTags(t), color: colorOf(t), lean: t.lean ? LEAN_LABEL[t.lean] : '無左右', party: t.party ?? '', pcolor: partyColor(t.country, t.party, t.pcolor), unit: `${c.zh}${t.office || c.office || ''}`,
+  return { pos, name: t.name, tags: termTags(t), color: colorOf(t), lean: t.lean ? LEAN_LABEL[t.lean] : '無左右', party: t.party ?? '', pcolor: partyColor(t.country, t.party, t.pcolor), plogo: partyLogo(t.country, t.party), unit: `${c.zh}${t.office || c.office || ''}`,
     from: ymd(t.start), to: endOf(t), dur: span(t.start, end), terms: t.cuts.length + 1, photo: photos[t.en], life: life(t.en), url: termUrl(t), note: t.note ?? '' }
 }

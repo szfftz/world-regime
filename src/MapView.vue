@@ -114,7 +114,7 @@
             <span class="hn-body">
               <span class="hn-name">{{ panel.now.name }}<em v-for="g in panel.now.tags" :key="g">{{ g }}</em></span>
               <span v-if="panel.now.life" class="hn-dim">{{ panel.now.life }}</span>
-              <span class="hn-row"><i class="dot" :style="{ background: panel.now.pcolor }"></i>{{ panel.now.party }}</span>
+              <span class="hn-row"><img v-if="panel.now.plogo" class="hn-logo" :src="panel.now.plogo" alt="" /><i class="dot" :style="{ background: panel.now.pcolor }"></i>{{ panel.now.party }}</span>
               <span class="hn-row"><i class="dot" :style="{ background: panel.now.color }"></i>{{ panel.now.lean }}</span>
               <span class="hn-row">{{ panel.now.from }} – {{ panel.now.to }}</span>
               <span class="hn-dim">在任 {{ panel.now.dur }}<template v-if="panel.now.terms > 1">・共 {{ panel.now.terms }} 任</template></span>
@@ -164,7 +164,7 @@ const MAP_NATIONS = [['none', '不標'], ...NATIONS]
 const mapNation = ref('none')
 const unitOn = computed(() => mapNation.value === 'name' || mapNation.value === 'both'), flagOn = computed(() => mapNation.value === 'flag' || mapNation.value === 'both')
 // 國家上寫什麼：領導人／政黨／兩個都寫
-const CONTENTS = [['lead', '領導人', '寫領導人'], ['party', '政黨', '寫政黨'], ['both', '並排', '領導人、政黨都寫（兩行）']]
+const CONTENTS = [['lead', '領導人', '寫領導人'], ['party', '政黨', '寫政黨'], ['both', '一起', '領導人、政黨都寫（兩行）']]
 const content = ref('lead')
 const showLead = computed(() => content.value !== 'party'), showParty = computed(() => content.value !== 'lead')
 const show = reactive({ unit: false, name: true, photo: false })
@@ -497,6 +497,7 @@ onBeforeUnmount(() => {
 .hn-name { padding-right: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 2px; font-size: 17px; font-weight: 700; line-height: 1.3; }
 .hn-name em { padding: 1px 6px; border-radius: 999px; background: rgba(var(--fg), 0.1); color: var(--muted); font-style: normal; font-size: 10.5px; font-weight: 500; }
 .hn-row { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.hn-logo { flex: none; width: 20px; height: 20px; padding: 2px; border-radius: 5px; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
 .hn-note { margin-top: 2px; font-size: 11px; }
 .hn-link { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: var(--dim); font-size: 16px; transition: background-color 0.12s, color 0.12s; }
 .hist .kcard-head { position: relative; padding-right: 44px; color: var(--text); }

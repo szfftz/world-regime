@@ -14,7 +14,7 @@
      "en": "Edgar Savisaar",
      "party": "愛沙尼亞人民陣線",
      "pcolor": "#0d4abd",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -24,7 +24,7 @@
     {
      "start": "1992-01-29",
      "end": "1992-10-21",
-     "name": "維希",
+     "name": "韋希",
      "en": "Tiit Vähi",
      "party": "無黨籍",
      "lean": null,
@@ -65,7 +65,7 @@
     {
      "start": "1995-04-17",
      "end": "1997-03-17",
-     "name": "維希",
+     "name": "韋希",
      "en": "Tiit Vähi",
      "party": "聯合黨",
      "pcolor": "#f0953a",
@@ -218,7 +218,7 @@
      "en": "Ivars Godmanis",
      "party": "拉脫維亞人民陣線",
      "pcolor": "#9E3039",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -467,7 +467,7 @@
      "end": null,
      "name": "庫爾貝格斯",
      "en": "Andris Kulbergs",
-     "party": "聯合名單",
+     "party": "無黨籍（聯合名單）",
      "pcolor": "#FFAC01",
      "lean": "cr",
      "auth": false,
@@ -558,7 +558,7 @@
     {
      "start": "1993-03-31",
      "end": "1996-03-19",
-     "name": "斯萊熱維丘斯",
+     "name": "什萊扎維丘斯",
      "en": "Adolfas Šleževičius",
      "party": "民主勞動黨",
      "pcolor": "#E75480",
@@ -670,7 +670,7 @@
     {
      "start": "2001-06-20",
      "end": "2001-07-12",
-     "name": "根季拉斯",
+     "name": "根特維拉斯",
      "en": "Eugenijus Gentvilas",
      "party": "立陶宛自由聯盟",
      "pcolor": "#E8CA58",
@@ -796,7 +796,7 @@
     {
      "start": "2025-08-04",
      "end": "2025-09-25",
-     "name": "沙季烏斯",
+     "name": "沙朱斯",
      "en": "Rimantas Šadžius",
      "party": "社會民主黨",
      "pcolor": "#E10514",
@@ -889,7 +889,7 @@
     {
      "start": "1965-03-22",
      "end": "1989-12-22",
-     "name": "西奧塞古",
+     "name": "希奧塞古",
      "en": "Nicolae Ceaușescu",
      "party": "羅馬尼亞共產黨",
      "pcolor": "#CC0000",
@@ -1130,7 +1130,7 @@
      "mil": false,
      "acting": false,
      "office": "保加利亞共產黨總書記",
-     "note": ""
+     "note": "1949-07-15 起任黨總書記（季米特洛夫死後短暫集體領導）"
     },
     {
      "start": "1954-03-04",

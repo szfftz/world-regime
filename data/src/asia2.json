@@ -13,7 +13,7 @@
      "name": "克拉夫丘克",
      "en": "Leonid Kravchuk",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -26,7 +26,7 @@
      "name": "庫奇馬",
      "en": "Leonid Kuchma",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -389,7 +389,7 @@
    "terms": [
     {
      "start": "1948-05-14",
-     "end": "1954-01-26",
+     "end": "1953-12-07",
      "name": "本-古里安",
      "en": "David Ben-Gurion",
      "party": "以色列地工人黨",
@@ -402,7 +402,7 @@
      "note": "以色列建國，首任總理（1949-03 前為臨時政府）"
     },
     {
-     "start": "1954-01-26",
+     "start": "1953-12-07",
      "end": "1955-11-03",
      "name": "夏里特",
      "en": "Moshe Sharett",
@@ -413,7 +413,7 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "本-古里安 1953-12-07 辭職後先代理，1954-01-26 正式就任"
     },
     {
      "start": "1955-11-03",
@@ -808,7 +808,7 @@
      "name": "恩赫賽汗",
      "en": "Mendsaikhany Enkhsaikhan",
      "party": "民主聯盟",
-     "pcolor": "#11479E",
+     "pcolor": "#074DA9",
      "lean": "cr",
      "auth": false,
      "mil": false,
@@ -1043,7 +1043,7 @@
     {
      "start": "2026-03-30",
      "end": null,
-     "name": "烏其拉爾",
+     "name": "烏其爾勒",
      "en": "Nyam-Osoryn Uchral",
      "party": "蒙古人民黨",
      "pcolor": "#ED1B34",
@@ -1126,7 +1126,7 @@
      "en": "Wijeyananda Dahanayake",
      "party": "僧伽羅語言陣線",
      "pcolor": "#00008B",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,

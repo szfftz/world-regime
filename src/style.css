@@ -204,3 +204,4 @@ a { color: inherit; text-decoration: none; }
 /* 國旗＋國名：國旗疊在國名上面、置中（並排會擠） */
 .head b.stack { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .head b.stack .flag { height: 1.3em; margin: 0; }
+.blk b.pty.sub { display: block; font-weight: 400; font-size: 0.82em; opacity: 0.92; } /* 「一起」：黨名在名字下面一行、小一點 */

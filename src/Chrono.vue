@@ -55,10 +55,9 @@
         </div>
         <!-- 國名（凍結在上面），下面一行小字是地區（每一區的第一國才寫）；點了開維基 -->
         <div class="heads">
-          <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * sub * px}px`, width: `${sub * px}px` }">
+          <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * px}px`, width: `${px}px` }">
             <span class="subs"><span>{{ c.first ? c.region : '' }}&nbsp;</span></span>
             <b :class="{ stack: nation === 'both' }" :data-url="countryUrl(c)" :data-name="c.zh" :title="`維基百科：${c.zhwiki || c.zh}`"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
-            <span v-if="sub > 1" class="pair"><span>領導人</span><span>政黨</span></span>
           </div>
         </div>
         <!-- 左邊凍結：年份、世界大事 -->
@@ -74,9 +73,9 @@
           <!-- 今天（資料截止日）：之後是還沒發生的（現任做到 12-25、當選人的任期） -->
           <div class="line today" :title="`今天 ${ymd(H.asOf)}`" :style="{ top: `${yy(NOW - Y0) * py}px` }"></div>
           <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url"
-            :style="{ left: `${(b.col * sub + (content === 'both' && b.kind === 'party' ? 1 : 0)) * px}px`, width: `${b.span * px - 2}px`, top: `${top(b) * py}px`, height: `${b.h}px`, ...bg(paint === 'party' ? b.pcolor : b.lcolor, b.kind === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en], b.t.auth, b.kind === 'party') }">
+            :style="{ left: `${b.col * px}px`, width: `${b.span * px - 2}px`, top: `${top(b) * py}px`, height: `${b.h}px`, ...bg(paint === 'party' ? b.pcolor : b.lcolor, content === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en], b.t.auth, content === 'party') }">
             <i v-for="c in b.cuts" :key="c" class="cut" :style="{ top: `${cut(b, c) * py}px` }"></i>
-            <span v-if="b.hf >= 11" :style="{ top: `${headH}px`, left: `${axisW}px` }"><b v-if="b.kind === 'party'" class="pty">{{ b.t.party || '—' }}</b><template v-else><b>{{ b.t.name }}</b><em v-for="g in b.tags" :key="g" :class="{ now: g === '現任' }">{{ g }}</em></template><template v-if="show.time && !(content === 'both' && b.kind === 'party')"><small v-if="b.hf >= 27">{{ dates(b.t)[0] }}</small><small v-if="b.hf >= 36">{{ dates(b.t)[1] }}</small></template></span>
+            <span v-if="b.hf >= 11" :style="{ top: `${headH}px`, left: `${axisW}px` }"><template v-if="content !== 'party'"><b>{{ b.t.name }}</b><em v-for="g in b.tags" :key="g" :class="{ now: g === '現任' }">{{ g }}</em></template><b v-if="content !== 'lead'" class="pty" :class="{ sub: content === 'both' }">{{ b.t.party || '—' }}</b><template v-if="show.time"><small v-if="b.hf >= 27">{{ dates(b.t)[0] }}</small><small v-if="b.hf >= 36">{{ dates(b.t)[1] }}</small></template></span>
           </div>
         </div>
       </div>
@@ -109,7 +108,7 @@ const FONTS = [0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2] // 字級（A－／A�
 // 操作模式：二選一（false＝捲動、true＝滾輪縮放＋拖曳）
 const OPS = [[false, '捲動', '捲動模式：滾輪＝一般捲動（預設）'], [true, '縮放拖曳', '縮放拖曳模式：滾輪＝縮放（以游標為中心），按住拖曳＝移動（表的四周可以拖出去）']]
 const SHOW = [['time', '時間'], ['photo', '照片']]
-const CONTENTS = [['lead', '領導人', '格子上寫領導人'], ['party', '政黨', '格子上寫政黨'], ['both', '並排', '每一國分兩欄：左邊領導人、右邊政黨（預設）']]
+const CONTENTS = [['lead', '領導人', '格子上寫領導人'], ['party', '政黨', '格子上寫政黨（開「照片」時是黨徽）'], ['both', '一起', '格子上寫領導人，下面一行寫政黨（預設）']]
 const CONTENT_DEFAULT = 'both'
 const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右派藍（預設）'], ['party', '政黨色', '顏色＝黨的代表色']]
 const PAINT_DEFAULT = 'lean'
@@ -123,12 +122,11 @@ const cols = computed(() => {
 const colOf = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, c.col])))
 const paint = ref(PAINT_DEFAULT)
 const content = ref(CONTENT_DEFAULT)
-const sub = computed(() => (content.value === 'both' ? 2 : 1)) // 一國幾欄
-const N = computed(() => Math.max(1, cols.value.length) * sub.value)
+const N = computed(() => Math.max(1, cols.value.length))
 
 // 格子：每個國家的每一段任期；位置先算成「年」（a、b），畫的時候再乘上每年幾 px
-// 每一段任期兩格：kind 'lead'（寫領導人）、'party'（寫政黨）；兩種顏色都先算好（lcolor 左右色、pcolor 黨色）；i＝在 blocks 裡的位置（滑過、點的時候找回來）
-const blocks = COUNTRIES.flatMap((c) => c.runs.flatMap((t) => ['lead', 'party'].map((kind) => {
+// 每一段任期一格；兩種顏色都先算好（lcolor 左右色、pcolor 黨色）；i＝在 blocks 裡的位置（滑過、點的時候找回來）
+const blocks = COUNTRIES.flatMap((c) => c.runs.flatMap((t) => ['lead'].map((kind) => {
   const a = Math.max(Y0, yr(t.start)) - Y0, b = Math.min(Y1, yr(t.end)) - Y0
   return {
     id: c.key + t.start + kind, kind, t, a, b, lcolor: colorOf(t), pcolor: partyColor(c.key, t.party, t.pcolor), tags: termTags(t), cuts: cutsOf(t.cuts, a, b), url: termUrl(t), span: 1,
@@ -152,7 +150,7 @@ const z = ref(1), zT = ref(1) // 現在的倍數、要去的倍數
 const f = computed(() => fs.value * Math.sqrt(z.value))
 const axisW = computed(() => AXIS.value * f.value), headH = computed(() => HEADS.value * f.value)
 // 100% 時格子區的寬、高（畫面扣掉凍結的欄、列）。寬：畫面夠寬就剛好放進畫面（沒有橫的捲軸）；不夠寬時每一欄維持最小寬度（字放大，最小寬度跟著放大），改用橫的捲。高：太矮就用最小列高，上下捲
-const bw0 = computed(() => Math.max(N.value * (sub.value > 1 ? MIN_SUB : MIN_COL) * fs.value, size.w - AXIS.value * fs.value - 1)), bh0 = computed(() => Math.max((Y1 - Y0) * MIN_YEAR, size.h - HEADS.value * fs.value - 2))
+const bw0 = computed(() => Math.max(N.value * MIN_COL * fs.value, size.w - AXIS.value * fs.value - 1)), bh0 = computed(() => Math.max((Y1 - Y0) * MIN_YEAR, size.h - HEADS.value * fs.value - 2))
 const cw = computed(() => bw0.value * z.value), ch = computed(() => bh0.value * z.value)
 // 開了拖曳：表的四周留空白（畫面的六成），縮小、捲到邊上時黑色的地方也能繼續拖
 const padX = computed(() => (nav.value ? Math.round(size.w * 0.6) : 0)), padY = computed(() => (nav.value ? Math.round(size.h * 0.6) : 0))
@@ -174,7 +172,7 @@ const cut = (b, c) => (rev.value ? b.b - b.a - c : c) // 連任的虛線離上�
 // 格子裡的兩行日期：上面那一行是格子上緣的日期（遠到近＝就任、卸任；近到遠＝卸任、就任）
 const dates = (t) => { const d = [ymd(t.start), endOf(t)]; return rev.value ? d.reverse() : d }
 const sized = (b) => { const h = Math.max(1, (b.b - b.a) * py.value - 1); return { ...b, h, hf: h / f.value } }
-const shown = computed(() => blocks.filter((b) => (content.value === 'both' || b.kind === content.value) && b.t.country in colOf.value).map((b) => sized({ ...b, col: colOf.value[b.t.country] })))
+const shown = computed(() => blocks.filter((b) => b.t.country in colOf.value).map((b) => sized({ ...b, col: colOf.value[b.t.country] })))
 // 大事：照時間排，跟上一個不到一行就往下推
 const events = computed(() => {
   let prev = -99
@@ -236,7 +234,7 @@ function setNation(k) {
   nation.value = k
   if (!raf) apply(z.value)
 }
-// 換「格子上寫什麼」（欄數會變）：畫面左上角那一點留在原地
+// 換「格子上寫什麼」
 function setContent(k) {
   anchor(axisW.value, headH.value)
   content.value = k

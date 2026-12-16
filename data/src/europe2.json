@@ -24,7 +24,7 @@
     {
      "start": "1968-09-25",
      "end": "1974-04-25",
-     "name": "卡埃塔諾",
+     "name": "蓋丹諾",
      "en": "Marcello Caetano",
      "party": "國民聯盟",
      "pcolor": "#002e79",
@@ -38,7 +38,7 @@
     {
      "start": "1974-04-25",
      "end": "1974-05-16",
-     "name": "斯皮諾拉",
+     "name": "史賓諾拉",
      "en": "António de Spínola",
      "party": "軍方",
      "lean": "cr",
@@ -54,7 +54,7 @@
      "name": "帕爾瑪·卡洛斯",
      "en": "Adelino da Palma Carlos",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": true,
      "mil": false,
      "acting": true,
@@ -80,7 +80,7 @@
      "name": "皮涅羅·德·阿澤維多",
      "en": "José Baptista Pinheiro de Azevedo",
      "party": "軍方",
-     "lean": "c",
+     "lean": null,
      "auth": true,
      "mil": true,
      "acting": true,
@@ -93,7 +93,7 @@
      "name": "阿爾梅達·伊·科斯塔",
      "en": "Vasco de Almeida e Costa",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": true,
@@ -120,7 +120,7 @@
      "name": "諾布雷·達·科斯塔",
      "en": "Alfredo Nobre da Costa",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -133,7 +133,7 @@
      "name": "莫塔·平托",
      "en": "Carlos Mota Pinto",
      "party": "無黨籍",
-     "lean": "cr",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -328,7 +328,7 @@
    "iso3": "LUX",
    "zh": "盧森堡",
    "office": "總理",
-   "zhwiki": "卢森堡首相",
+   "zhwiki": "盧森堡首相",
    "terms": [
     {
      "start": "1937-11-05",
@@ -431,7 +431,7 @@
     {
      "start": "1995-01-26",
      "end": "2013-12-04",
-     "name": "榮科",
+     "name": "榮克",
      "en": "Jean-Claude Juncker",
      "party": "基督教社會人民黨",
      "pcolor": "#ffc300",
@@ -477,7 +477,7 @@
    "iso3": "MLT",
    "zh": "馬爾他",
    "office": "總理",
-   "zhwiki": "馬耳他總理",
+   "zhwiki": "馬爾他總理",
    "terms": [
     {
      "start": "1964-09-21",
@@ -612,7 +612,7 @@
    "iso3": "CYP",
    "zh": "賽普勒斯",
    "office": "總統",
-   "zhwiki": "塞浦路斯总统",
+   "zhwiki": "賽普勒斯總統",
    "terms": [
     {
      "start": "1960-08-16",
@@ -620,7 +620,7 @@
      "name": "馬卡里奧斯三世",
      "en": "Makarios III",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -632,13 +632,14 @@
      "end": "1974-07-23",
      "name": "桑普森",
      "en": "Nikos Sampson",
-     "party": "EOKA-B",
+     "party": "進步陣線",
      "lean": "fr",
      "auth": true,
      "mil": true,
      "acting": false,
      "office": "",
-     "note": "希臘軍政府扶植，土耳其出兵後下台"
+     "note": "希臘軍政府扶植，土耳其出兵後下台",
+     "pcolor": "#00693e"
     },
     {
      "start": "1974-07-23",
@@ -651,7 +652,8 @@
      "mil": false,
      "acting": true,
      "office": "",
-     "note": "以國會議長身分代理總統"
+     "note": "以國會議長身分代理總統",
+     "pcolor": "#4b9cd3"
     },
     {
      "start": "1974-12-07",
@@ -659,7 +661,7 @@
      "name": "馬卡里奧斯三世",
      "en": "Makarios III",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
@@ -738,7 +740,7 @@
     {
      "start": "2013-02-28",
      "end": "2023-02-28",
-     "name": "阿納斯塔夏季斯",
+     "name": "阿納斯塔西亞迪斯",
      "en": "Nicos Anastasiades",
      "party": "民主大會黨",
      "pcolor": "#1569c7",
@@ -769,7 +771,7 @@
    "iso3": "SVN",
    "zh": "斯洛維尼亞",
    "office": "總理",
-   "zhwiki": "斯洛文尼亚总理",
+   "zhwiki": "斯洛維尼亞總理",
    "terms": [
     {
      "start": "1991-06-25",
@@ -844,7 +846,7 @@
     {
      "start": "2004-12-03",
      "end": "2008-11-21",
-     "name": "楊沙",
+     "name": "楊薩",
      "en": "Janez Janša",
      "party": "斯洛維尼亞民主黨",
      "pcolor": "#fcdc00",
@@ -858,7 +860,7 @@
     {
      "start": "2008-11-21",
      "end": "2012-02-10",
-     "name": "帕霍爾",
+     "name": "巴荷",
      "en": "Borut Pahor",
      "party": "社會民主人士",
      "pcolor": "#e3000f",
@@ -872,7 +874,7 @@
     {
      "start": "2012-02-10",
      "end": "2013-03-20",
-     "name": "楊沙",
+     "name": "楊薩",
      "en": "Janez Janša",
      "party": "斯洛維尼亞民主黨",
      "pcolor": "#fcdc00",
@@ -900,7 +902,7 @@
     {
      "start": "2014-09-18",
      "end": "2018-09-13",
-     "name": "采拉爾",
+     "name": "塞拉爾",
      "en": "Miro Cerar",
      "party": "現代中間黨",
      "pcolor": "#000099",
@@ -928,7 +930,7 @@
     {
      "start": "2020-03-13",
      "end": "2022-06-01",
-     "name": "楊沙",
+     "name": "楊薩",
      "en": "Janez Janša",
      "party": "斯洛維尼亞民主黨",
      "pcolor": "#fcdc00",
@@ -942,7 +944,7 @@
     {
      "start": "2022-06-01",
      "end": "2026-06-04",
-     "name": "戈洛布",
+     "name": "哥洛布",
      "en": "Robert Golob",
      "party": "自由運動",
      "pcolor": "#00569d",
@@ -956,7 +958,7 @@
     {
      "start": "2026-06-04",
      "end": null,
-     "name": "楊沙",
+     "name": "楊薩",
      "en": "Janez Janša",
      "party": "斯洛維尼亞民主黨",
      "pcolor": "#fcdc00",
@@ -974,7 +976,7 @@
    "iso3": "HRV",
    "zh": "克羅埃西亞",
    "office": "總理",
-   "zhwiki": "克罗地亚总理",
+   "zhwiki": "克羅埃西亞總理",
    "terms": [
     {
      "start": "1991-06-25",
@@ -1066,7 +1068,7 @@
      "name": "奧雷什科維奇",
      "en": "Tihomir Orešković",
      "party": "無黨籍",
-     "lean": "c",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
