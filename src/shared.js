@@ -1,0 +1,84 @@
+// 編年表、地圖兩個分頁共用的：資料、每個國家的任期（連任合成一段）、大事、照片、資訊卡的內容
+import H from './data/world.json'
+import { EVENTS } from './events.js'
+import { partyColor } from './partyColors.js'
+import { LEAN_LABEL, colorOf, sameRun, tagsOf, yr, ymd } from './parties.js'
+
+export { H }
+export const zhwiki = (title) => `https://zh.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`
+export const enwiki = (title) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`
+
+// 同一人連任合成一格
+export function lines(terms) {
+  const out = []
+  for (const t of terms) {
+    const last = out.at(-1)
+    if (last && sameRun(last, t)) last.end = t.end, last.cuts.push(t.start)
+    else out.push({ ...t, cuts: [] })
+  }
+  return out
+}
+// 國家（照地區排）；每一段任期記著是哪一國
+export const COUNTRIES = H.countries.map((c) => ({ ...c, runs: lines(c.terms.map((t) => ({ ...t, end: t.end ?? H.until, now: !t.end, country: c.key }))) }))
+export const BY_KEY = Object.fromEntries(COUNTRIES.map((c) => [c.key, c]))
+// 各光譜幾人次（同一人連任算一次）
+export const count = (() => {
+  const out = {}
+  for (const c of COUNTRIES) for (const t of c.runs) out[t.lean] = (out[t.lean] ?? 0) + 1
+  return out
+})()
+
+// 現任＝資料截止日（今天）在任期裡
+export const isNow = (t) => t.start <= H.asOf && H.asOf < t.end
+export const termTags = (t) => [...tagsOf(t), isNow(t) && '現任'].filter(Boolean)
+export const endOf = (t) => (t.now || t.end === H.until ? '現任' : ymd(t.end))
+// 點了開的網址：中文維基有條目就開中文，沒有開英文
+export const termUrl = (t) => {
+  const p = H.people[t.en]
+  return p?.zh ? zhwiki(p.zh) : t.en ? enwiki(t.en) : `https://zh.wikipedia.org/w/index.php?search=${encodeURIComponent(t.name)}`
+}
+export const countryUrl = (c) => zhwiki(c.zhwiki || c.zh)
+
+// 時間範圍：二戰結束 → H.until（明年底）
+export const Y0 = yr(H.start), Y1 = yr(H.until), NOW = yr(H.asOf)
+export function fromYr(v) {
+  const y = Math.floor(v), ms = Date.UTC(y, 0, 1) + (v - y) * (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1))
+  return new Date(Math.round(ms / 864e5) * 864e5).toISOString().slice(0, 10)
+}
+export const cutsOf = (dates, a, b) => dates.map((d) => yr(d) - Y0 - a).filter((v) => v > 0 && v < b - a)
+// 大事（照時間排）
+export const EVS = EVENTS.map((e) => ({ ...e, y: yr(e.date) - Y0, tip: `${ymd(e.date)}　${e.label}${e.note ? `：${e.note}` : ''}` })).filter((e) => e.y >= 0 && e.y < Y1 - Y0).sort((a, b) => a.y - b.y)
+
+// ── 照片：英文維基條目主圖的縮圖（scripts/build_data.py 查好存在 H.people）
+export const photos = Object.fromEntries(Object.entries(H.people).filter(([, w]) => w.photo).map(([t, w]) => [t, w.photo]))
+export const loadPhotos = () => {}
+
+// ── 資訊卡的內容
+export function span(a, b) {
+  const [y1, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number)
+  const m = (y2 - y1) * 12 + (m2 - m1) - (d2 < d1 ? 1 : 0)
+  return m < 1 ? '不到 1 個月' : `${m >= 12 ? `${Math.floor(m / 12)} 年` : ''}${m % 12 ? ` ${m % 12} 個月` : ''}`.trim()
+}
+// 生卒、歲數：’27.06.10-’13.04.13 (85歲)
+export function life(key) {
+  const w = H.people[key]
+  if (!w?.born && !w?.died) return ''
+  const day = (d) => (d ? ymd(d) : '')
+  let age = ''
+  if (w.born) {
+    const end = w.died ?? H.asOf, exact = w.born.length > 4 && end.length > 4
+    const n = +end.slice(0, 4) - +w.born.slice(0, 4) - (exact && end.slice(5) < w.born.slice(5) ? 1 : 0)
+    age = ` (${exact ? '' : '約'}${n}歲)`
+  }
+  return `${day(w.born)}-${day(w.died)}${age}`
+}
+export function tipPos(e) {
+  const pos = e.clientX > innerWidth - 320 ? { right: `${innerWidth - e.clientX + 14}px` } : { left: `${e.clientX + 16}px` }
+  return Object.assign(pos, e.clientY > innerHeight - 210 ? { bottom: `${innerHeight - e.clientY + 12}px` } : { top: `${e.clientY + 18}px` })
+}
+// 領導人的卡片（t＝runs 裡的一段）
+export function termTip(t, pos) {
+  const c = BY_KEY[t.country], end = t.end < H.asOf ? t.end : H.asOf
+  return { pos, name: t.name, tags: termTags(t), color: colorOf(t), lean: t.lean ? LEAN_LABEL[t.lean] : '無法歸類', party: t.party ?? '', pcolor: partyColor(t.country, t.party, t.pcolor), unit: `${c.zh}${t.office || c.office || ''}`,
+    from: ymd(t.start), to: endOf(t), dur: span(t.start, end), terms: t.cuts.length + 1, photo: photos[t.en], life: life(t.en), url: termUrl(t), note: t.note ?? '' }
+}

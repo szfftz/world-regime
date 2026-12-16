@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+__pycache__/
+
+# 維基條目快取（npm run build:data 會重抓）
+data/raw/
+
+# Claude Code 本機狀態
+.claude/

@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""合併 data/src/*.json（各國歷任領導人，格式見 data/SPEC.md）→ src/data/world.json
+
+另外到英文維基百科查每個人：條目主圖（照片）、中文維基的條目名（點了開中文維基）、維基數據的生卒日。
+查過的存在 data/raw/people.json，下次只查新的人（要全部重查就刪掉那個檔）。
+用 curl：這台的 Python 沒有根憑證，urllib 連 https 會驗證失敗。
+"""
+import json, re, subprocess, sys, time, urllib.parse
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC, RAW, OUT = ROOT / 'data/src', ROOT / 'data/raw', ROOT / 'src/data/world.json'
+UA = 'world-regime-builder/1.0 (personal non-commercial project)'
+AS_OF = date.today().isoformat()
+START = '1945-09-02'  # 二戰結束
+UNTIL = f'{int(AS_OF[:4]) + 1}-12-31'  # 時間軸畫到明年底（現任的格子畫到這裡）
+
+# 欄的順序（一組一個地區）
+REGIONS = [
+    ('東亞', 'cn tw jp kr mn'),
+    ('東南亞', 'ph sg th my id'),
+    ('南亞', 'in lk'),
+    ('俄羅斯・烏克蘭', 'ru ua'),
+    ('中東', 'tr il ir eg'),
+    ('非洲', 'za gh bw na mu'),
+    ('西歐', 'gb ie fr de nl be lu ch at'),
+    ('南歐', 'it es pt gr mt cy'),
+    ('北歐', 'se no dk fi is'),
+    ('波羅的海', 'ee lv lt'),
+    ('中東歐', 'pl cz sk hu si hr ro bg'),
+    ('北美', 'us ca mx'),
+    ('中美・加勒比', 'cr pa do jm'),
+    ('南美', 'co ve pe br cl ar py uy'),
+    ('大洋洲', 'au nz'),
+]
+LEANS = ['fl', 'l', 'cl', 'c', 'cr', 'r', 'fr']
+
+
+def get(url):
+    for i in range(6):
+        out = subprocess.run(['curl', '-sS', '--max-time', '120', '-A', UA, url], capture_output=True, text=True).stdout
+        try:
+            return json.loads(out)
+        except json.JSONDecodeError:
+            time.sleep(3 * (i + 1))  # 被限速（429）：等一下再試
+    raise RuntimeError(f'抓不到：{url[:120]}')
+
+
+def wiki_api(host, **params):
+    return get(f'https://{host}/w/api.php?' + urllib.parse.urlencode({'format': 'json', 'formatversion': 2, **params}))
+
+
+def enrich(titles, cache):
+    """英文條目名 → {zh, photo, born, died}"""
+    todo = [t for t in titles if t not in cache]
+    print(f'人物 {len(titles)}，要查 {len(todo)}', file=sys.stderr)
+    for i in range(0, len(todo), 50):
+        batch = todo[i:i + 50]
+        r = wiki_api('en.wikipedia.org', action='query', titles='|'.join(batch), prop='pageimages|langlinks|pageprops', piprop='thumbnail', pithumbsize=240, lllang='zh', lllimit='max', ppprop='wikibase_item', redirects=1)
+        q = r.get('query', {})
+        back = {}  # 轉址、正規化後的名字 → 原本的名字
+        for m in q.get('normalized', []) + q.get('redirects', []):
+            back[m['to']] = back.get(m['from'], m['from'])
+        qids = {}
+        for p in q.get('pages', []):
+            orig = back.get(p['title'], p['title'])
+            back2 = orig if orig in batch else next((b for b in batch if back.get(b) == p['title']), orig)
+            e = cache.setdefault(back2, {})
+            if p.get('missing'):
+                e['missing'] = True
+                continue
+            if p.get('thumbnail'):
+                e['photo'] = p['thumbnail']['source']
+            ll = p.get('langlinks') or []
+            if ll:
+                e['zh'] = ll[0]['title']
+            if p.get('pageprops', {}).get('wikibase_item'):
+                qids[p['pageprops']['wikibase_item']] = back2
+        if qids:
+            w = get('https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({'action': 'wbgetentities', 'ids': '|'.join(qids), 'props': 'claims', 'format': 'json'}))
+            for qid, ent in w.get('entities', {}).items():
+                e = cache[qids[qid]]
+                e['qid'] = qid
+                for prop, key in (('P569', 'born'), ('P570', 'died')):
+                    for c in ent.get('claims', {}).get(prop, []):
+                        v = c['mainsnak'].get('datavalue', {}).get('value')
+                        if not v:
+                            continue
+                        t, prec = v['time'], v['precision']
+                        e[key] = t[1:11] if prec >= 11 else t[1:5]
+                        break
+        for t in batch:
+            cache.setdefault(t, {'missing': True})
+        RAW.mkdir(parents=True, exist_ok=True)
+        (RAW / 'people.json').write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+        time.sleep(1)
+
+
+def main():
+    countries = {}
+    for f in sorted(SRC.glob('*.json')):
+        for c in json.loads(f.read_text())['countries']:
+            countries[c['key']] = c
+    order = [(reg, k) for reg, ks in REGIONS for k in ks.split()]
+    missing = [k for _, k in order if k not in countries]
+    if missing:
+        print('還沒有資料：', missing, file=sys.stderr)
+    out, problems = [], []
+    for reg, k in order:
+        c = countries.get(k)
+        if not c:
+            continue
+        terms = []
+        for t in sorted(c['terms'], key=lambda t: t['start']):
+            if t.get('end') and t['end'] <= START:
+                continue  # 二戰結束前就卸任
+            if t.get('pcolor') and not re.fullmatch(r'#[0-9a-fA-F]{6}', t['pcolor']):
+                problems.append(f"{k} {t['name']}：pcolor={t['pcolor']}")
+                t.pop('pcolor')
+            if t.get('lean') not in LEANS + [None]:
+                problems.append(f"{k} {t['name']}：lean={t.get('lean')}")
+            terms.append({x: t[x] for x in ('start', 'end', 'name', 'en', 'party', 'pcolor', 'lean', 'auth', 'mil', 'acting', 'office', 'note') if t.get(x) not in (None, '', False)} | {'end': t.get('end')})
+        for a, b in zip(terms, terms[1:]):
+            if a['end'] is None:
+                problems.append(f"{k} {a['name']}：中間的人沒有卸任日")
+            elif a['end'] > b['start']:
+                problems.append(f"{k} {a['name']} {a['end']} > {b['name']} {b['start']}：任期重疊")
+            elif a['end'] < b['start']:
+                problems.append(f"{k} {a['name']} {a['end']} → {b['name']} {b['start']}：中間空白")
+        out.append({'key': k, 'region': reg, **{x: c.get(x) for x in ('iso3', 'zh', 'office', 'zhwiki')}, 'terms': terms})
+
+    cache = json.loads((RAW / 'people.json').read_text()) if (RAW / 'people.json').exists() else {}
+    titles = sorted({t['en'] for c in out for t in c['terms'] if t.get('en') and not t['en'].startswith('Allied')})
+    enrich(titles, cache)
+    people = {t: {x: v for x, v in cache[t].items() if x in ('zh', 'photo', 'born', 'died')} for t in titles if t in cache and not cache[t].get('missing')}
+    for t in titles:
+        if cache.get(t, {}).get('missing'):
+            problems.append(f'英文維基找不到條目：{t}')
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({'asOf': AS_OF, 'start': START, 'until': UNTIL, 'countries': out, 'people': people}, ensure_ascii=False, separators=(',', ':')))
+    print(f'{OUT.relative_to(ROOT)}：{len(out)} 國、{sum(len(c["terms"]) for c in out)} 筆任期、{len(people)} 人（{sum(1 for p in people.values() if p.get("photo"))} 有照片）', file=sys.stderr)
+    for p in problems:
+        print('  !', p, file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()
