@@ -21,8 +21,8 @@ export function yr(d) {
 // 日期的寫法：年份省掉 19／20，寫成 ’51.02.01；現任寫「現任」
 export const ymd = (d, asOf) => (d === asOf ? '現任' : (/^(19|20)/.test(d) ? `’${d.slice(2)}` : d).replaceAll('-', '.'))
 
-// 無法歸類（占領當局等）
-export const UNKNOWN = '#5a5a5e'
+// 沒有左右之分、無法歸類（看守、技術官僚、無意識形態的軍人過渡政權、占領當局等）：黃色，不硬給左右
+export const UNKNOWN = '#d9a400'
 export const colorOf = (t) => COLOR[t.lean] ?? UNKNOWN
 // 格子上名字旁邊的註記：軍政府、非民主、代理
 export const tagsOf = (t) => [t.mil ? '軍政府' : t.auth && '威權', t.acting && '代理'].filter(Boolean)

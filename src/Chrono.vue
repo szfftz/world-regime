@@ -4,8 +4,15 @@
     <!-- 工具列（Bootstrap 元件、Material Symbols 圖示）：顯示什麼、字級、縮放、滾輪縮放模式／拖曳模式、回到預設 -->
     <ToolBar>
       <ModeTabs />
+      <div class="vr"></div>
+      <CountryPicker />
       <div class="tb-grp" role="group" aria-label="格子上顯示什麼">
         <button v-for="[k, l] in SHOW" :key="k" type="button" class="btn btn-sm btn-tb" :class="{ active: show[k] }" :aria-pressed="show[k]" :title="`顯示${l}`" @click="show[k] = !show[k]">{{ l }}</button>
+      </div>
+      <div class="vr"></div>
+      <!-- 國家怎麼標：國名／國旗／一起 -->
+      <div class="tb-grp" role="radiogroup" aria-label="國家怎麼標">
+        <button v-for="[k, l] in NATIONS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: nation === k }" :aria-checked="nation === k" :title="`國家：${l}`" @click="setNation(k)">{{ l }}</button>
       </div>
       <div class="vr"></div>
       <!-- 格子上寫什麼：領導人／政黨／並排（每一國分兩欄：左邊領導人、右邊政黨） -->
@@ -50,7 +57,7 @@
         <div class="heads">
           <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * sub * px}px`, width: `${sub * px}px` }">
             <span class="subs"><span>{{ c.first ? c.region : '' }}&nbsp;</span></span>
-            <b :data-url="countryUrl(c)" :title="`維基百科：${c.zhwiki || c.zh}`">{{ c.zh }}</b>
+            <b :class="{ stack: nation === 'both' }" :data-url="countryUrl(c)" :data-name="c.zh" :title="`維基百科：${c.zhwiki || c.zh}`"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
             <span v-if="sub > 1" class="pair"><span>領導人</span><span>政黨</span></span>
           </div>
         </div>
@@ -67,7 +74,7 @@
           <!-- 今天（資料截止日）：之後是還沒發生的（現任做到 12-25、當選人的任期） -->
           <div class="line today" :title="`今天 ${ymd(H.asOf)}`" :style="{ top: `${yy(NOW - Y0) * py}px` }"></div>
           <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url"
-            :style="{ left: `${(b.col * sub + (content === 'both' && b.kind === 'party' ? 1 : 0)) * px}px`, width: `${b.span * px - 2}px`, top: `${top(b) * py}px`, height: `${b.h}px`, ...bg(paint === 'party' ? b.pcolor : b.lcolor, b.t.en, b.t.auth) }">
+            :style="{ left: `${(b.col * sub + (content === 'both' && b.kind === 'party' ? 1 : 0)) * px}px`, width: `${b.span * px - 2}px`, top: `${top(b) * py}px`, height: `${b.h}px`, ...bg(paint === 'party' ? b.pcolor : b.lcolor, b.kind === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en], b.t.auth, b.kind === 'party') }">
             <i v-for="c in b.cuts" :key="c" class="cut" :style="{ top: `${cut(b, c) * py}px` }"></i>
             <span v-if="b.hf >= 11" :style="{ top: `${headH}px`, left: `${axisW}px` }"><b v-if="b.kind === 'party'" class="pty">{{ b.t.party || '—' }}</b><template v-else><b>{{ b.t.name }}</b><em v-for="g in b.tags" :key="g" :class="{ now: g === '現任' }">{{ g }}</em></template><template v-if="show.time && !(content === 'both' && b.kind === 'party')"><small v-if="b.hf >= 27">{{ dates(b.t)[0] }}</small><small v-if="b.hf >= 36">{{ dates(b.t)[1] }}</small></template></span>
           </div>
@@ -84,13 +91,16 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'v
 import TipCard from './TipCard.vue'
 import ModeTabs from './ModeTabs.vue'
 import ToolBar from './ToolBar.vue'
-import { REV_DEFAULT, rev } from './mode.js'
+import { NATIONS, NATION_DEFAULT, REV_DEFAULT, nation, picked, rev } from './mode.js'
+import CountryPicker from './CountryPicker.vue'
 import { partyColor } from './partyColors.js'
 import { LEAN_LABEL, colorOf, yr, ymd } from './parties.js'
-import { COUNTRIES, EVS, H, NOW, Y0, Y1, countryUrl, cutsOf, endOf, loadPhotos, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
+import { COUNTRIES, EVS, flagOf, partyLogo, H, NOW, Y0, Y1, countryUrl, cutsOf, endOf, loadPhotos, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
 
 const props = defineProps({ active: { type: Boolean, default: true } }) // 這個分頁是不是正在看（藏起來時不收鍵盤）
-const YEAR_W = 28, HEAD = 54 // 年份欄的寬、上面國名那一列的高（100%、預設字級時的 px）
+const YEAR_W = 28 // 年份欄的寬（100%、預設字級時的 px）
+// 上面國名那一列的高：國旗、國名一起的時候國旗疊在國名上面，高一點
+const HEADS = computed(() => (nation.value === 'both' ? 74 : 54))
 const MIN_COL = 50, MIN_SUB = 42, MIN_YEAR = 12 // 100% 時一欄最少幾 px（放得下三個字的名字＋兩邊的留白）、一年最少幾 px：畫面小就用捲的，不硬擠到看不到
 const NARROW = 720 // 畫面比這個窄＝手機版面
 const MIN_Z = 0.25, MAX_Z = 4 // 縮放範圍（100%＝整張表剛好放進畫面）
@@ -105,18 +115,23 @@ const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右�
 const PAINT_DEFAULT = 'lean'
 
 // 國家照地區排（scripts/build_data.py 的 REGIONS），一國一欄
-const cols = COUNTRIES.map((c, col) => ({ ...c, col, first: col === 0 || COUNTRIES[col - 1].region !== c.region }))
+// 只畫選單（CountryPicker）勾了的國家
+const cols = computed(() => {
+  const list = COUNTRIES.filter((c) => picked.value.has(c.key))
+  return list.map((c, col) => ({ ...c, col, first: col === 0 || list[col - 1].region !== c.region }))
+})
+const colOf = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, c.col])))
 const paint = ref(PAINT_DEFAULT)
 const content = ref(CONTENT_DEFAULT)
 const sub = computed(() => (content.value === 'both' ? 2 : 1)) // 一國幾欄
-const N = computed(() => cols.length * sub.value)
+const N = computed(() => Math.max(1, cols.value.length) * sub.value)
 
 // 格子：每個國家的每一段任期；位置先算成「年」（a、b），畫的時候再乘上每年幾 px
 // 每一段任期兩格：kind 'lead'（寫領導人）、'party'（寫政黨）；兩種顏色都先算好（lcolor 左右色、pcolor 黨色）；i＝在 blocks 裡的位置（滑過、點的時候找回來）
-const blocks = cols.flatMap((c) => c.runs.flatMap((t) => ['lead', 'party'].map((kind) => {
+const blocks = COUNTRIES.flatMap((c) => c.runs.flatMap((t) => ['lead', 'party'].map((kind) => {
   const a = Math.max(Y0, yr(t.start)) - Y0, b = Math.min(Y1, yr(t.end)) - Y0
   return {
-    id: c.key + t.start + kind, kind, t, a, b, lcolor: colorOf(t), pcolor: partyColor(c.key, t.party, t.pcolor), tags: termTags(t), cuts: cutsOf(t.cuts, a, b), url: termUrl(t), col: c.col, span: 1,
+    id: c.key + t.start + kind, kind, t, a, b, lcolor: colorOf(t), pcolor: partyColor(c.key, t.party, t.pcolor), tags: termTags(t), cuts: cutsOf(t.cuts, a, b), url: termUrl(t), span: 1,
     tip: `${c.zh}　${t.start}–${endOf(t)}　${termTags(t).map((g) => `${g} `).join('')}${t.name}（${t.party ?? ''}${t.lean ? `・${LEAN_LABEL[t.lean]}` : ''}）`,
   }
 }))).filter((b) => b.b > b.a).map((b, i) => ({ ...b, i }))
@@ -135,9 +150,9 @@ const wheel = ref(false) // 滾輪縮放模式（預設關：滾輪照一般捲�
 const nav = ref(false) // 拖曳模式（預設關）：按住拖曳＝移動，表的四周留空白可以拖出去
 const z = ref(1), zT = ref(1) // 現在的倍數、要去的倍數
 const f = computed(() => fs.value * Math.sqrt(z.value))
-const axisW = computed(() => AXIS.value * f.value), headH = computed(() => HEAD * f.value)
+const axisW = computed(() => AXIS.value * f.value), headH = computed(() => HEADS.value * f.value)
 // 100% 時格子區的寬、高（畫面扣掉凍結的欄、列）。寬：畫面夠寬就剛好放進畫面（沒有橫的捲軸）；不夠寬時每一欄維持最小寬度（字放大，最小寬度跟著放大），改用橫的捲。高：太矮就用最小列高，上下捲
-const bw0 = computed(() => Math.max(N.value * (sub.value > 1 ? MIN_SUB : MIN_COL) * fs.value, size.w - AXIS.value * fs.value - 1)), bh0 = computed(() => Math.max((Y1 - Y0) * MIN_YEAR, size.h - HEAD * fs.value - 2))
+const bw0 = computed(() => Math.max(N.value * (sub.value > 1 ? MIN_SUB : MIN_COL) * fs.value, size.w - AXIS.value * fs.value - 1)), bh0 = computed(() => Math.max((Y1 - Y0) * MIN_YEAR, size.h - HEADS.value * fs.value - 2))
 const cw = computed(() => bw0.value * z.value), ch = computed(() => bh0.value * z.value)
 // 開了拖曳：表的四周留空白（畫面的六成），縮小、捲到邊上時黑色的地方也能繼續拖
 const padX = computed(() => (nav.value ? Math.round(size.w * 0.6) : 0)), padY = computed(() => (nav.value ? Math.round(size.h * 0.6) : 0))
@@ -159,7 +174,7 @@ const cut = (b, c) => (rev.value ? b.b - b.a - c : c) // 連任的虛線離上�
 // 格子裡的兩行日期：上面那一行是格子上緣的日期（遠到近＝就任、卸任；近到遠＝卸任、就任）
 const dates = (t) => { const d = [ymd(t.start), endOf(t)]; return rev.value ? d.reverse() : d }
 const sized = (b) => { const h = Math.max(1, (b.b - b.a) * py.value - 1); return { ...b, h, hf: h / f.value } }
-const shown = computed(() => blocks.filter((b) => content.value === 'both' || b.kind === content.value).map(sized))
+const shown = computed(() => blocks.filter((b) => (content.value === 'both' || b.kind === content.value) && b.t.country in colOf.value).map((b) => sized({ ...b, col: colOf.value[b.t.country] })))
 // 大事：照時間排，跟上一個不到一行就往下推
 const events = computed(() => {
   let prev = -99
@@ -174,7 +189,7 @@ function apply(zn) {
   const fn = fs.value * Math.sqrt(zn), bw = bw0.value, bh = bh0.value, el = scroller.value
   nextTick(() => {
     el.scrollLeft = ux * bw * zn + AXIS.value * fn + padX.value - ax
-    el.scrollTop = uy * bh * zn + HEAD * fn + padY.value - ay
+    el.scrollTop = uy * bh * zn + HEADS.value * fn + padY.value - ay
   })
 }
 function tick(now) {
@@ -215,6 +230,12 @@ function setOp(k) {
   wheel.value = nav.value = k
   if (!raf) apply(z.value)
 }
+// 換國家的標法（國名那一列的高會變）：畫面左上角那一點留在原地
+function setNation(k) {
+  anchor(axisW.value, headH.value)
+  nation.value = k
+  if (!raf) apply(z.value)
+}
 // 換「格子上寫什麼」（欄數會變）：畫面左上角那一點留在原地
 function setContent(k) {
   anchor(axisW.value, headH.value)
@@ -222,17 +243,18 @@ function setContent(k) {
   if (!raf) apply(z.value)
 }
 // 回到預設：100%、預設字級、三樣都顯示、滾輪縮放模式、拖曳模式關掉、捲回左上角
-const isDefault = computed(() => zT.value === 1 && fs.value === 1 && show.time && !show.photo && paint.value === PAINT_DEFAULT && content.value === CONTENT_DEFAULT && !wheel.value && !nav.value && rev.value === REV_DEFAULT)
+const isDefault = computed(() => zT.value === 1 && fs.value === 1 && show.time && !show.photo && paint.value === PAINT_DEFAULT && content.value === CONTENT_DEFAULT && nation.value === NATION_DEFAULT && !wheel.value && !nav.value && rev.value === REV_DEFAULT)
 function reset() {
   show.time = true
   paint.value = PAINT_DEFAULT
   content.value = CONTENT_DEFAULT
+  nation.value = NATION_DEFAULT
   show.photo = false
   rev.value = REV_DEFAULT
   fs.value = 1
   wheel.value = nav.value = false
   zoomTo(1)
-  ax = AXIS.value, ay = HEAD, ux = uy = 0 // 表的左上角對齊凍結的欄、列
+  ax = AXIS.value, ay = HEADS.value, ux = uy = 0 // 表的左上角對齊凍結的欄、列
 }
 
 // 開了滾輪縮放：滾輪＝縮放（以游標為中心），Shift＋滾輪、橫向滑＝照一般左右捲動；沒開：滾輪照一般捲動
@@ -247,10 +269,12 @@ function onWheel(e) {
 // ── 資訊卡
 // 格子的底：黨色（不顯示政黨色＝灰）；非民選加斜線；開了「照片」而且有照片：照片鋪滿，上面蓋一層黨色（上濃下淡，字在上面看得清楚）
 const HATCH = 'repeating-linear-gradient(135deg, rgba(14, 14, 15, 0.4) 0 2px, transparent 2px 6px)'
-function bg(color, title, note) {
-  const c = color, photo = show.photo && photos[title]
-  const img = [note && HATCH, photo && `linear-gradient(${c}f2 0, ${c}b3 2.5em, ${c}33 6em)`, photo && `url("${photo}")`].filter(Boolean)
-  return { backgroundColor: c, ...(img.length ? { backgroundImage: img.join(', '), backgroundSize: img.map((_, i) => (photo && i === img.length - 1 ? 'cover' : 'auto')).join(', '), backgroundPosition: 'center top' } : {}) }
+// 政黨那一格（logo＝true）：黨徽整個放進格子裡（不裁切），放在字的下面、格子中間
+function bg(color, src, note, logo) {
+  const c = color, photo = show.photo && src
+  const img = [note && HATCH, photo && `linear-gradient(${c}f2 0, ${c}b3 2.5em, ${c}${logo ? '66' : '33'} 6em)`, photo && `url("${photo}")`].filter(Boolean)
+  const last = img.length - 1
+  return { backgroundColor: c, ...(img.length ? { backgroundImage: img.join(', '), backgroundSize: img.map((_, i) => (photo && i === last ? (logo ? '70% auto' : 'cover') : 'auto')).join(', '), backgroundPosition: img.map((_, i) => (photo && i === last && logo ? 'center 2.8em' : 'center top')).join(', '), backgroundRepeat: 'no-repeat' } : {}) }
 }
 const tip = ref(null)
 function onHover(e) {
@@ -291,7 +315,7 @@ function onUp(e) {
       // 上面的國名：滑鼠＝直接開國家的條目；觸控沒有滑過這回事、容易誤觸，不直接跳走：先出一張卡，卡上有連結
       const head = el?.closest('.heads [data-url]')
       if (head && down.mouse) window.open(head.dataset.url, '_blank', 'noopener')
-      else if (head) tip.value = { pin: true, plain: true, pos: tipPos(e), name: head.textContent.trim(), tags: [], unit: '國家', url: head.dataset.url }
+      else if (head) tip.value = { pin: true, plain: true, pos: tipPos(e), name: head.dataset.name ?? head.textContent.trim(), tags: [], unit: '國家', url: head.dataset.url }
     }
   }
   down = null
@@ -324,7 +348,7 @@ onMounted(() => {
   ro = new ResizeObserver(() => {
     const r = scroller.value.getBoundingClientRect()
     if (!r.width) return // 切到地圖分頁、這一頁藏起來的時候
-    if (first) ax = AXIS.value, ay = HEAD, ux = uy = 0, first = false
+    if (first) ax = AXIS.value, ay = HEADS.value, ux = uy = 0, first = false
     else anchor(axisW.value, headH.value)
     size.w = scroller.value.clientWidth, size.h = r.height // 寬不含直的捲軸（位置固定留著，見 scrollbar-gutter）
     if (!raf) apply(z.value)

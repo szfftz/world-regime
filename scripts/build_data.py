@@ -18,32 +18,39 @@ UNTIL = f'{int(AS_OF[:4]) + 1}-12-31'  # 時間軸畫到明年底（現任的格
 
 # 欄的順序（一組一個地區）
 REGIONS = [
-    ('東亞', 'cn tw jp kr mn'),
-    ('東南亞', 'ph sg th my id'),
-    ('南亞', 'in lk'),
-    ('俄羅斯・烏克蘭', 'ru ua'),
-    ('中東', 'tr il ir eg'),
-    ('非洲', 'za gh bw na mu'),
-    ('西歐', 'gb ie fr de nl be lu ch at'),
-    ('南歐', 'it es pt gr mt cy'),
+    ('東亞', 'cn tw jp kr kp mn'),
+    ('東南亞', 'ph vn la kh th mm my sg bn id tl'),
+    ('南亞', 'in pk bd lk np bt mv af'),
+    ('中亞・高加索', 'kz uz kg tj tm ge am az'),
+    ('俄羅斯・東歐', 'ru ua by md'),
+    ('中東', 'tr il ir iq sy jo lb sa ye om ae kw qa bh eg'),
+    ('北非', 'ma dz tn ly sd ss mr'),
+    ('東非', 'et er so dj ke ug tz rw bi'),
+    ('中非', 'cd cg ga gq cm cf td st'),
+    ('西非', 'ng ne bj tg bf ml sn gm gw gn sl lr ci cv gh'),
+    ('南部非洲', 'za ao zm zw mw mz mg ls sz bw na km sc mu'),
+    ('西歐', 'gb ie fr de nl be lu ch at li mc ad'),
+    ('南歐', 'it va sm es pt gr mt cy'),
     ('北歐', 'se no dk fi is'),
     ('波羅的海', 'ee lv lt'),
     ('中東歐', 'pl cz sk hu si hr ro bg'),
+    ('巴爾幹', 'rs ba me mk al xk'),
     ('北美', 'us ca mx'),
-    ('中美・加勒比', 'cr pa do jm'),
-    ('南美', 'co ve pe br cl ar py uy'),
-    ('大洋洲', 'au nz'),
+    ('中美', 'gt bz hn sv ni cr pa'),
+    ('加勒比', 'cu ht do jm bs tt bb lc gd vc kn ag dm'),
+    ('南美', 'co ve gy sr ec pe bo br cl ar py uy'),
+    ('大洋洲', 'au nz pg fj sb vu ws to ki tv nr pw mh fm'),
 ]
 LEANS = ['fl', 'l', 'cl', 'c', 'cr', 'r', 'fr']
 
 
 def get(url):
-    for i in range(6):
+    for i in range(10):
         out = subprocess.run(['curl', '-sS', '--max-time', '120', '-A', UA, url], capture_output=True, text=True).stdout
         try:
             return json.loads(out)
         except json.JSONDecodeError:
-            time.sleep(3 * (i + 1))  # 被限速（429）：等一下再試
+            time.sleep(5 * (i + 1))  # 被限速（429）：等一下再試
     raise RuntimeError(f'抓不到：{url[:120]}')
 
 

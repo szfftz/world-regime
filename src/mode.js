@@ -14,3 +14,19 @@ window.addEventListener('hashchange', () => (mode.value = fromHash()))
 export const REV_DEFAULT = true
 export const rev = ref(REV_DEFAULT)
 export const ORDERS = [[true, '近到久', '時間由上往下：現在在最上面（預設）'], [false, '久到近', '時間由上往下：最早的在最上面']]
+
+// 國家怎麼標：國名／國旗／一起（編年表上面那一列；地圖另外多一個「不標」）
+export const NATIONS = [['name', '國名'], ['flag', '國旗'], ['both', '一起']]
+export const NATION_DEFAULT = 'both'
+export const nation = ref(NATION_DEFAULT)
+
+// 要顯示哪些國家（兩個分頁共用）：記在 localStorage，下次打開一樣；沒存過＝全部
+import H from './data/world.json'
+const PICK_KEY = 'countries'
+const ALL_KEYS = H.countries.map((c) => c.key)
+const loadPicked = () => { try { const v = JSON.parse(localStorage.getItem(PICK_KEY)); return Array.isArray(v) ? v.filter((k) => ALL_KEYS.includes(k)) : ALL_KEYS } catch { return ALL_KEYS } }
+export const picked = ref(new Set(loadPicked()))
+export function setPicked(keys) {
+  picked.value = new Set(keys)
+  try { keys.length === ALL_KEYS.length ? localStorage.removeItem(PICK_KEY) : localStorage.setItem(PICK_KEY, JSON.stringify(keys)) } catch { /* 不能存：這次照樣換 */ }
+}

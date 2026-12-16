@@ -198,3 +198,9 @@ a { color: inherit; text-decoration: none; }
 .head .pair { display: flex; color: var(--dim); font-size: 0.75em; }
 .head .pair span { flex: 1; }
 .blk b.pty { white-space: normal; font-weight: 500; font-size: 0.92em; } /* 並排模式的黨色欄：黨名可以換行 */
+/* 國旗（國名那一列）：跟字一樣高，旁邊有字時留一點空 */
+.head b .flag { height: 0.95em; margin-right: 0.3em; vertical-align: -0.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.head b .flag:only-child { margin-right: 0; height: 1.25em; }
+/* 國旗＋國名：國旗疊在國名上面、置中（並排會擠） */
+.head b.stack { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.head b.stack .flag { height: 1.3em; margin: 0; }

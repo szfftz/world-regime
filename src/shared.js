@@ -1,5 +1,6 @@
 // 編年表、地圖兩個分頁共用的：資料、每個國家的任期（連任合成一段）、大事、照片、資訊卡的內容
 import H from './data/world.json'
+import PARTIES from './data/parties.json'
 import { EVENTS } from './events.js'
 import { partyColor } from './partyColors.js'
 import { LEAN_LABEL, colorOf, sameRun, tagsOf, yr, ymd } from './parties.js'
@@ -24,7 +25,7 @@ export const BY_KEY = Object.fromEntries(COUNTRIES.map((c) => [c.key, c]))
 // 各光譜幾人次（同一人連任算一次）
 export const count = (() => {
   const out = {}
-  for (const c of COUNTRIES) for (const t of c.runs) out[t.lean] = (out[t.lean] ?? 0) + 1
+  for (const c of COUNTRIES) for (const t of c.runs) out[t.lean ?? 'null'] = (out[t.lean ?? 'null'] ?? 0) + 1
   return out
 })()
 
@@ -49,9 +50,15 @@ export const cutsOf = (dates, a, b) => dates.map((d) => yr(d) - Y0 - a).filter((
 // 大事（照時間排）
 export const EVS = EVENTS.map((e) => ({ ...e, y: yr(e.date) - Y0, tip: `${ymd(e.date)}　${e.label}${e.note ? `：${e.note}` : ''}` })).filter((e) => e.y >= 0 && e.y < Y1 - Y0).sort((a, b) => a.y - b.y)
 
+// ── 國旗（flag-icons 套件，打包進網站）：國家代碼 → 圖片網址
+const FLAGS = import.meta.glob('../node_modules/flag-icons/flags/4x3/*.svg', { eager: true, query: '?url', import: 'default' })
+export const flagOf = (key) => FLAGS[`../node_modules/flag-icons/flags/4x3/${key}.svg`]
+
 // ── 照片：英文維基條目主圖的縮圖（scripts/build_data.py 查好存在 H.people）
 export const photos = Object.fromEntries(Object.entries(H.people).filter(([, w]) => w.photo).map(([t, w]) => [t, w.photo]))
 export const loadPhotos = () => {}
+// 黨徽（scripts/build_parties.py）：國家代碼＋黨名 → 圖片網址
+export const partyLogo = (country, party) => PARTIES[`${country}|${party}`]?.logo
 
 // ── 資訊卡的內容
 export function span(a, b) {
@@ -79,6 +86,6 @@ export function tipPos(e) {
 // 領導人的卡片（t＝runs 裡的一段）
 export function termTip(t, pos) {
   const c = BY_KEY[t.country], end = t.end < H.asOf ? t.end : H.asOf
-  return { pos, name: t.name, tags: termTags(t), color: colorOf(t), lean: t.lean ? LEAN_LABEL[t.lean] : '無法歸類', party: t.party ?? '', pcolor: partyColor(t.country, t.party, t.pcolor), unit: `${c.zh}${t.office || c.office || ''}`,
+  return { pos, name: t.name, tags: termTags(t), color: colorOf(t), lean: t.lean ? LEAN_LABEL[t.lean] : '無左右', party: t.party ?? '', pcolor: partyColor(t.country, t.party, t.pcolor), unit: `${c.zh}${t.office || c.office || ''}`,
     from: ymd(t.start), to: endOf(t), dur: span(t.start, end), terms: t.cuts.length + 1, photo: photos[t.en], life: life(t.en), url: termUrl(t), note: t.note ?? '' }
 }

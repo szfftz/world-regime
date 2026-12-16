@@ -3,6 +3,8 @@
   <div class="pane">
     <ToolBar>
       <ModeTabs />
+      <div class="vr"></div>
+      <CountryPicker />
       <div class="tb-grp" role="group" aria-label="時間">
         <button type="button" class="btn btn-sm btn-tb" title="上一次領導人變動（←）" :disabled="!prevDay" @click="go(prevDay)"><span class="material-symbols-outlined">skip_previous</span></button>
         <button type="button" class="btn btn-sm btn-tb" :class="{ active: playing }" :aria-pressed="playing" title="播放／暫停（空白鍵）" @click="toggle"><span class="material-symbols-outlined">{{ playing ? 'pause' : 'play_arrow' }}</span><span class="lbl">{{ playing ? '暫停' : '播放' }}</span></button>
@@ -13,6 +15,10 @@
       <div class="vr"></div>
       <div class="tb-grp" role="radiogroup" aria-label="地圖範圍">
         <button v-for="[k, l] in VIEWS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: view === k }" :aria-checked="view === k" :title="`地圖範圍：${l}`" @click="view = k">{{ l }}</button>
+      </div>
+      <div class="vr"></div>
+      <div class="tb-grp" role="radiogroup" aria-label="國家怎麼標">
+        <button v-for="[k, l] in MAP_NATIONS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: mapNation === k }" :aria-checked="mapNation === k" :title="`國家：${l}`" @click="mapNation = k">{{ l }}</button>
       </div>
       <div class="vr"></div>
       <div class="tb-grp" role="radiogroup" aria-label="國家上寫什麼">
@@ -62,7 +68,7 @@
               <path :d="s.d" :fill="s.fill" />
               <path v-if="s.run?.auth" :d="s.d" fill="url(#hatch)" class="over" />
               <!-- 很小的國家（新加坡）：再畫一個點，才看得到、點得到 -->
-              <circle v-if="s.dot" :cx="s.cx" :cy="s.cy" r="5" :fill="s.fill" class="dot-c" />
+              <circle v-if="s.dot" :cx="s.cx" :cy="s.cy" :r="view === 'world' ? 3.5 : 5" :fill="s.fill" class="dot-c" />
             </g>
           </g>
           <!-- 字（和照片）：位置是 labels 排過的，互相不會蓋到；被推離原位比較遠的畫一條細線指回去 -->
@@ -70,13 +76,15 @@
             <line v-if="s.far" class="lead" :x1="s.x" :y1="s.ay" :x2="s.lx" :y2="s.cy" />
             <g v-if="s.face" class="face">
               <circle :cx="s.lx" :cy="s.fy" :r="FACE / 2 + 1.5" :fill="s.ring" />
-              <image :href="photos[s.run.en]" :x="s.lx - FACE / 2" :y="s.fy - FACE / 2" :width="FACE" :height="FACE" preserveAspectRatio="xMidYMin slice" />
+              <circle v-if="s.logo" :cx="s.lx" :cy="s.fy" :r="FACE / 2" fill="#fff" />
+              <image :href="s.img" :x="s.lx - FACE / 2 + (s.logo ? 3 : 0)" :y="s.fy - FACE / 2 + (s.logo ? 3 : 0)" :width="FACE - (s.logo ? 6 : 0)" :height="FACE - (s.logo ? 6 : 0)" :preserveAspectRatio="s.logo ? 'xMidYMid meet' : 'xMidYMin slice'" />
             </g>
             <text :x="s.lx" :y="s.ly">
-              <tspan v-if="show.unit" class="unit" :x="s.lx">{{ s.zh }}</tspan>
-              <tspan v-if="showLead && s.run" class="name" :x="s.lx" :dy="show.unit ? '1.15em' : 0">{{ s.run.name }}<tspan v-if="s.tag" class="tag" dx="2">{{ s.tag }}</tspan></tspan>
-              <tspan v-if="showParty && s.run" class="party" :x="s.lx" :dy="show.unit || showLead ? '1.15em' : 0">{{ s.run.party }}</tspan>
+              <tspan v-if="unitOn" class="unit" :x="s.lx">{{ s.zh }}</tspan>
+              <tspan v-if="showLead && s.run" class="name" :x="s.lx" :dy="unitOn ? '1.15em' : 0">{{ s.run.name }}<tspan v-if="s.tag" class="tag" dx="2">{{ s.tag }}</tspan></tspan>
+              <tspan v-if="showParty && s.run" class="party" :x="s.lx" :dy="unitOn || showLead ? '1.15em' : 0">{{ s.run.party }}</tspan>
             </text>
+            <image v-if="s.flag" class="flag" :href="s.flag" :x="s.lx - s.flw / 2" :y="s.fly" :width="s.flw" :height="s.flh" preserveAspectRatio="none" />
           </g>
           <!-- 滑鼠移到的那一國：在最上面再畫一份，變亮、浮起來 -->
           <g v-if="hot" :key="hot.key" class="lift">
@@ -98,7 +106,7 @@
         </div>
         <!-- 右邊：滑鼠移到的那一國的歷任領導人（移開後留著，可以捲；點一列＝跳到那一任就任那天） -->
         <aside v-if="panel" class="hist kcard">
-          <a class="kcard-head" :href="countryUrl(panel.c)" target="_blank" rel="noopener" :title="`維基百科：${panel.c.zhwiki || panel.c.zh}`"><b class="kcard-title">{{ panel.c.zh }}</b><span class="kcard-sub">{{ panel.c.office }}・{{ panel.rows.length }} 任</span><span class="material-symbols-outlined hn-link">open_in_new</span></a>
+          <a class="kcard-head" :href="countryUrl(panel.c)" target="_blank" rel="noopener" :title="`維基百科：${panel.c.zhwiki || panel.c.zh}`"><b class="kcard-title"><img v-if="flagOf(panel.c.key)" class="hflag" :src="flagOf(panel.c.key)" alt="" />{{ panel.c.zh }}</b><span class="kcard-sub">{{ panel.c.office }}・{{ panel.rows.length }} 任</span><span class="material-symbols-outlined hn-link">open_in_new</span></a>
           <a v-if="panel.now" class="hist-now" :href="panel.now.url" target="_blank" rel="noopener" :title="`維基百科：${panel.now.name}`">
             <img v-if="panel.now.photo" :src="panel.now.photo" alt="" />
             <span v-else class="ph">{{ panel.now.name[0] }}</span>
@@ -140,16 +148,21 @@ import WORLD from 'world-atlas/countries-50m.json'
 import TipCard from './TipCard.vue'
 import ModeTabs from './ModeTabs.vue'
 import ToolBar from './ToolBar.vue'
-import { rev } from './mode.js'
+import { NATIONS, picked, rev } from './mode.js'
+import CountryPicker from './CountryPicker.vue'
 import { vacant } from './theme.js'
 import { partyColor } from './partyColors.js'
 import { COLOR, LEANS, SCORE, UNKNOWN, colorOf, yr, ymd } from './parties.js'
-import { BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, fromYr, loadPhotos, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
+import { BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, loadPhotos, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
 
 const YEAR_W = 28, HEAD = 40
 const NARROW = 720
 const SPEED = 3 // 播放：一秒走幾年
-const SHOW = [['unit', '國名'], ['photo', '照片']]
+const SHOW = [['photo', '照片']]
+// 國家怎麼標：不標／國名／國旗／一起（地圖預設不標，字太多）
+const MAP_NATIONS = [['none', '不標'], ...NATIONS]
+const mapNation = ref('none')
+const unitOn = computed(() => mapNation.value === 'name' || mapNation.value === 'both'), flagOn = computed(() => mapNation.value === 'flag' || mapNation.value === 'both')
 // 國家上寫什麼：領導人／政黨／兩個都寫
 const CONTENTS = [['lead', '領導人', '寫領導人'], ['party', '政黨', '寫政黨'], ['both', '並排', '領導人、政黨都寫（兩行）']]
 const content = ref('lead')
@@ -163,7 +176,7 @@ const tint = (t) => (paint.value === 'party' ? partyColor(t.country, t.party, t.
 const VIEWS = [['world', '全球'], ['asia', '亞太'], ['europe', '歐洲'], ['americas', '美洲'], ['africa', '中東・非洲']]
 const BOX = { world: [-168, -56, 180, 78], asia: [24, -47, 179, 56], africa: [-20, -36, 55, 38], europe: [-24, 34.5, 42, 70.5], americas: [-128, -55, -34, 58] }
 const view = ref('world')
-const MIN_AREA = 700, EUROPE = ['西歐', '南歐', '北歐', '波羅的海', '中東歐'] // 全球範圍：歐洲比這個小（px²）的國家不寫字（擠在一起），滑過去看右邊那一欄或切到「歐洲」
+const MIN_AREA = 900, ALWAYS = ['tw', 'kr', 'jp', 'il'] // 比這個小（px²）的國家不寫字（全球範圍 900、其他範圍 60）；微型國家畫圓點，滑過去看右邊那一欄
 
 // ── 選到的那一天
 const tv = ref(TODAY)
@@ -220,15 +233,15 @@ const runAt = (c, d) => c.runs.find((t) => t.start <= d && d < t.end)
 const mix = (a, b, k) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`
 const scoreColor = (v) => (v < 0 ? mix(COLOR.c, COLOR.l, Math.min(1, -v / 1.5)) : mix(COLOR.c, COLOR.r, Math.min(1, v / 1.5)))
 // 年份欄旁邊的細長條：每一年（7 月 1 日）有領導人的國家的平均
-const DRIFT = (() => {
+const DRIFT = computed(() => {
   const out = []
   for (let y = Math.ceil(Y0); y < Math.floor(Math.min(Y1, TODAY + 1)); y++) {
-    const d = `${y}-07-01`, s = COUNTRIES.map((c) => runAt(c, d)).filter((t) => t?.lean).map((t) => SCORE[t.lean])
+    const d = `${y}-07-01`, s = COUNTRIES.filter((c) => picked.value.has(c.key)).map((c) => runAt(c, d)).filter((t) => t?.lean).map((t) => SCORE[t.lean])
     if (s.length) out.push({ y, v: s.reduce((a, b) => a + b, 0) / s.length })
   }
   return out
-})()
-const drift = computed(() => DRIFT.map((d) => {
+})
+const drift = computed(() => DRIFT.value.map((d) => {
   const a = yy(d.y - 0.5 - Y0) * py.value, b = yy(d.y + 0.5 - Y0) * py.value
   return { y: d.y, top: Math.min(a, b), h: Math.abs(b - a) + 0.5, color: scoreColor(d.v) }
 }))
@@ -263,11 +276,17 @@ function onAxisHover(e) {
 
 // ── 地圖
 // world-atlas 的英文國名 → 資料的國家代碼
-const NAME = { China: 'cn', Taiwan: 'tw', Japan: 'jp', 'South Korea': 'kr', Philippines: 'ph', Singapore: 'sg', Thailand: 'th', Malaysia: 'my', Indonesia: 'id', Russia: 'ru', Turkey: 'tr', Iran: 'ir', Egypt: 'eg', 'South Africa': 'za', Australia: 'au', 'New Zealand': 'nz', 'United Kingdom': 'gb', Ireland: 'ie', France: 'fr', Germany: 'de', Netherlands: 'nl', Belgium: 'be', Switzerland: 'ch', Austria: 'at', Italy: 'it', Spain: 'es', Sweden: 'se', Norway: 'no', Denmark: 'dk', Finland: 'fi', Iceland: 'is', Poland: 'pl', Hungary: 'hu', Czechia: 'cz', Slovakia: 'sk', Greece: 'gr', 'United States of America': 'us', Canada: 'ca', Mexico: 'mx', Brazil: 'br', Venezuela: 've', Chile: 'cl', Argentina: 'ar', Paraguay: 'py', Uruguay: 'uy', Ukraine: 'ua', India: 'in', Portugal: 'pt', Luxembourg: 'lu', Estonia: 'ee', Latvia: 'lv', Lithuania: 'lt', Slovenia: 'si', Croatia: 'hr', Romania: 'ro', Bulgaria: 'bg', Cyprus: 'cy', Malta: 'mt', Israel: 'il', Mongolia: 'mn', 'Sri Lanka': 'lk', Colombia: 'co', Peru: 'pe', 'Costa Rica': 'cr', Panama: 'pa', 'Dominican Rep.': 'do', Jamaica: 'jm', Ghana: 'gh', Botswana: 'bw', Namibia: 'na', Mauritius: 'mu' }
+const NAME = { China: 'cn', Taiwan: 'tw', Japan: 'jp', 'South Korea': 'kr', Philippines: 'ph', Singapore: 'sg', Thailand: 'th', Malaysia: 'my', Indonesia: 'id', Russia: 'ru', Turkey: 'tr', Iran: 'ir', Egypt: 'eg', 'South Africa': 'za', Australia: 'au', 'New Zealand': 'nz', 'United Kingdom': 'gb', Ireland: 'ie', France: 'fr', Germany: 'de', Netherlands: 'nl', Belgium: 'be', Switzerland: 'ch', Austria: 'at', Italy: 'it', Spain: 'es', Sweden: 'se', Norway: 'no', Denmark: 'dk', Finland: 'fi', Iceland: 'is', Poland: 'pl', Hungary: 'hu', Czechia: 'cz', Slovakia: 'sk', Greece: 'gr', 'United States of America': 'us', Canada: 'ca', Mexico: 'mx', Brazil: 'br', Venezuela: 've', Chile: 'cl', Argentina: 'ar', Paraguay: 'py', Uruguay: 'uy', Ukraine: 'ua', India: 'in', Portugal: 'pt', Luxembourg: 'lu', Estonia: 'ee', Latvia: 'lv', Lithuania: 'lt', Slovenia: 'si', Croatia: 'hr', Romania: 'ro', Bulgaria: 'bg', Cyprus: 'cy', Malta: 'mt', Israel: 'il', Mongolia: 'mn', 'Sri Lanka': 'lk', Colombia: 'co', Peru: 'pe', 'Costa Rica': 'cr', Panama: 'pa', 'Dominican Rep.': 'do', Jamaica: 'jm', Ghana: 'gh', Botswana: 'bw', Namibia: 'na', Mauritius: 'mu', 'North Korea': 'kp', Myanmar: 'mm', Vietnam: 'vn', Laos: 'la', Cambodia: 'kh', Brunei: 'bn', 'Timor-Leste': 'tl', Pakistan: 'pk', Bangladesh: 'bd', Nepal: 'np', Bhutan: 'bt', Maldives: 'mv', Afghanistan: 'af', Kazakhstan: 'kz', Uzbekistan: 'uz', Kyrgyzstan: 'kg', Tajikistan: 'tj', Turkmenistan: 'tm', Georgia: 'ge', Armenia: 'am', Azerbaijan: 'az', Iraq: 'iq', Syria: 'sy', Jordan: 'jo', Lebanon: 'lb', 'Saudi Arabia': 'sa', Yemen: 'ye', Oman: 'om', 'United Arab Emirates': 'ae', Kuwait: 'kw', Qatar: 'qa', Bahrain: 'bh', Belarus: 'by', Moldova: 'md', Serbia: 'rs', 'Bosnia and Herz.': 'ba', Macedonia: 'mk', Albania: 'al', Kosovo: 'xk', Montenegro: 'me', Liechtenstein: 'li', Monaco: 'mc', Andorra: 'ad', 'San Marino': 'sm', Vatican: 'va', 'Papua New Guinea': 'pg', Fiji: 'fj', 'Solomon Is.': 'sb', Vanuatu: 'vu', Samoa: 'ws', Tonga: 'to', Kiribati: 'ki', Nauru: 'nr', Palau: 'pw', 'Marshall Is.': 'mh', Micronesia: 'fm', Morocco: 'ma', Algeria: 'dz', Tunisia: 'tn', Libya: 'ly', Sudan: 'sd', 'S. Sudan': 'ss', Mauritania: 'mr', Ethiopia: 'et', Eritrea: 'er', Somalia: 'so', Djibouti: 'dj', Kenya: 'ke', Uganda: 'ug', Tanzania: 'tz', Rwanda: 'rw', Burundi: 'bi', 'Dem. Rep. Congo': 'cd', Congo: 'cg', Gabon: 'ga', 'Eq. Guinea': 'gq', Cameroon: 'cm', 'Central African Rep.': 'cf', Chad: 'td', 'São Tomé and Principe': 'st', Nigeria: 'ng', Niger: 'ne', Benin: 'bj', Togo: 'tg', 'Burkina Faso': 'bf', Mali: 'ml', Senegal: 'sn', Gambia: 'gm', 'Guinea-Bissau': 'gw', Guinea: 'gn', 'Sierra Leone': 'sl', Liberia: 'lr', "Côte d'Ivoire": 'ci', 'Cabo Verde': 'cv', Angola: 'ao', Zambia: 'zm', Zimbabwe: 'zw', Malawi: 'mw', Mozambique: 'mz', Madagascar: 'mg', Lesotho: 'ls', eSwatini: 'sz', Comoros: 'km', Seychelles: 'sc', Guatemala: 'gt', Honduras: 'hn', 'El Salvador': 'sv', Nicaragua: 'ni', Belize: 'bz', 'Trinidad and Tobago': 'tt', Ecuador: 'ec', Bolivia: 'bo', Guyana: 'gy', Suriname: 'sr', Cuba: 'cu', Haiti: 'ht', Bahamas: 'bs', Barbados: 'bb', 'Saint Lucia': 'lc', Grenada: 'gd', 'St. Vin. and Gren.': 'vc', 'St. Kitts and Nevis': 'kn', 'Antigua and Barb.': 'ag', Dominica: 'dm', Somaliland: 'so' }
 // 字放的位置（經緯度）：形狀不規則、有很多島或海外領土的國家手動指定；其他用最大那一塊的重心
 const ANCHOR = { ru: [95, 62], ca: [-102, 57], us: [-99, 39], cl: [-71, -32], no: [9, 61.5], se: [15.5, 62.5], fi: [26, 63], it: [12.5, 42.8], gr: [22, 39.6], my: [102, 4], id: [114, -1], ph: [122.5, 12], jp: [138.5, 36.5], nz: [172.5, -41.5], dk: [9.3, 56.1], fr: [2.4, 46.6], gb: [-1.8, 52.8], nl: [5.6, 52.3], hr: [16, 45], at: [14.3, 47.6], cz: [15.4, 49.8], sk: [19.5, 48.7], ch: [8.2, 46.8], be: [4.6, 50.6], kr: [127.8, 36.4], tw: [121, 23.7], za: [24.5, -29.5], au: [134, -25.5], mx: [-102, 23.5], ar: [-65, -35], br: [-52, -10], ve: [-66, 7.5], py: [-58, -23.3], uy: [-56, -32.8], in: [79, 22], ua: [31.5, 49], pt: [-8, 39.7], co: [-73.5, 4], pe: [-75, -9.5], pa: [-80.2, 8.5], cr: [-84.1, 10], hr: [15.6, 45.4], gh: [-1.2, 7.9] }
 const ALL = feature(WORLD, WORLD.objects.countries).features.filter((f) => f.properties.name !== 'Antarctica')
-const OURS = ALL.filter((f) => BY_KEY[NAME[f.properties.name]]).map((f) => ({ key: NAME[f.properties.name], f }))
+// 同一國有好幾塊（索馬利亞＋索馬利蘭）：合成一個 MultiPolygon
+const polysOf = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
+const MERGE = {}
+for (const f of ALL) { const k = NAME[f.properties.name]; if (BY_KEY[k]) (MERGE[k] ??= []).push(...polysOf(f.geometry)) }
+// 地圖檔裡沒有形狀的國家（吐瓦魯）：畫一個點
+const POINT = { tv: [179.2, -8.5] }
+const OURS = [...Object.entries(MERGE).map(([key, p]) => ({ key, f: { type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: p } } })), ...Object.entries(POINT).filter(([k]) => BY_KEY[k]).map(([key, c]) => ({ key, f: null, pt: c }))]
 const OTHERS = { type: 'FeatureCollection', features: ALL.filter((f) => !BY_KEY[NAME[f.properties.name]]) }
 const GRAT = geoGraticule10()
 const layout = computed(() => {
@@ -279,13 +298,14 @@ const layout = computed(() => {
   const top = view.value === 'world' ? pad : pad
   const proj = geoNaturalEarth1().fitExtent([[pad, top], [Math.max(pad + 80, right), Math.max(top + 80, h - pad)]], frame)
   const path = geoPath(proj)
-  const list = OURS.map(({ key, f }) => {
+  const list = OURS.map(({ key, f, pt }) => {
     const c = BY_KEY[key]
+    if (pt) { const [x, y] = proj(pt); return { key, zh: c.zh, c, d: '', cx: x, cy: y, area: 0, dot: true } }
     const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates
     const big = polys.map((p) => ({ type: 'Polygon', coordinates: p })).reduce((a, b) => (path.area(b) > path.area(a) ? b : a))
     const [cx, cy] = ANCHOR[key] ? proj(ANCHOR[key]) : path.centroid(big)
     const area = path.area(f)
-    return { key, zh: c.zh, c, d: path(f), cx, cy, area, dot: area < 30 }
+    return { key, zh: c.zh, c, d: path(f), cx, cy, area, dot: area < 40 }
   })
   return { list, others: path(OTHERS), sphere: path({ type: 'Sphere' }), grat: path(GRAT) }
 })
@@ -294,7 +314,7 @@ const dim = (hex) => `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i
 const shapes = computed(() => {
   const d = date.value
   return layout.value.list.map((s) => {
-    const run = runAt(s.c, d)
+    const run = picked.value.has(s.key) ? runAt(s.c, d) : null // 沒勾的國家：灰色、不算
     const col = run ? tint(run) : vacant()
     return { ...s, run, fill: run?.acting ? dim(col) : col, tag: run ? termTags(run).filter((g) => g !== '現任').join('・') : '', ring: run ? tint(run) : vacant() }
   })
@@ -302,11 +322,14 @@ const shapes = computed(() => {
 // 字（和照片）排位置：每一國的字佔一個方框，從原本的位置出發，疊到就互相推開，同時有一點拉回原位的力
 const labels = computed(() => {
   const F = FACE.value, fs = tiny.value ? 9 : compact.value || view.value === 'world' ? 10 : 12
-  const list = shapes.value.filter((s) => s.cx > -50 && s.cx < size.w + 50 && s.cy > -50 && s.cy < size.h + 50 && (s.run || show.unit) && (view.value !== 'world' || s.area >= MIN_AREA || !EUROPE.includes(s.c.region))).map((s) => {
-    const face = !!(show.photo && s.run && photos[s.run.en])
-    const tw = Math.max(show.unit ? s.zh.length * fs * 0.9 : 0, showLead.value && s.run ? s.run.name.length * fs * 1.04 + (s.tag ? s.tag.length * fs * 0.78 + 4 : 0) : 0, showParty.value && s.run ? (s.run.party ?? '').length * fs * 0.85 : 0)
-    const th = (show.unit ? fs * 1.05 : 0) + (showLead.value && s.run ? fs * 1.2 : 0) + (showParty.value && s.run ? fs * 1.1 : 0), fh = face ? F + 5 : 0
-    return { s, face, fh, th, hw: Math.max(tw, face ? F + 4 : 0) / 2 + 2, hh: (fh + th) / 2 + 1.5, x: s.cx, y: s.cy, x0: s.cx, y0: s.cy }
+  const list = shapes.value.filter((s) => s.cx > -50 && s.cx < size.w + 50 && s.cy > -50 && s.cy < size.h + 50 && (s.run || mapNation.value !== 'none') && (s.area >= (view.value === 'world' ? MIN_AREA : 60) || ALWAYS.includes(s.key))).map((s) => {
+    // 照片：只寫政黨的時候放黨徽（白底圓形），其他放人
+    const logo = content.value === 'party' && s.run && partyLogo(s.run.country, s.run.party), img = show.photo && s.run && (logo || (content.value !== 'party' && photos[s.run.en]))
+    const face = !!img
+    const flag = flagOn.value && flagOf(s.key), flh = flag ? Math.round(fs * 1.15) : 0, flw = Math.round(flh * 4 / 3)
+    const tw = Math.max(flw, unitOn.value ? s.zh.length * fs * 0.9 : 0, showLead.value && s.run ? s.run.name.length * fs * 1.04 + (s.tag ? s.tag.length * fs * 0.78 + 4 : 0) : 0, showParty.value && s.run ? (s.run.party ?? '').length * fs * 0.85 : 0)
+    const th = (flag ? flh + 3 : 0) + (unitOn.value ? fs * 1.05 : 0) + (showLead.value && s.run ? fs * 1.2 : 0) + (showParty.value && s.run ? fs * 1.1 : 0), fh = face ? F + 5 : 0
+    return { s, face, img, logo: !!logo, flag, flw, flh, fh, th, hw: Math.max(tw, face ? F + 4 : 0) / 2 + 2, hh: (fh + th) / 2 + 1.5, x: s.cx, y: s.cy, x0: s.cx, y0: s.cy }
   })
   for (let it = 0; it < 240; it++) {
     for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
@@ -319,14 +342,14 @@ const labels = computed(() => {
   }
   return list.map((L) => {
     const top = L.y - (L.fh + L.th) / 2
-    return { ...L.s, face: L.face, lx: L.x, ly: top + L.fh + fs * 0.85, fy: top + F / 2 + 1, cy: L.y, x: L.x0, ay: L.y0, far: Math.hypot(L.x - L.x0, L.y - L.y0) > 14 }
+    return { ...L.s, face: L.face, img: L.img, logo: L.logo, flag: L.flag, flw: L.flw, flh: L.flh, fly: top + L.fh, lx: L.x, ly: top + L.fh + (L.flag ? L.flh + 3 : 0) + fs * 0.85, fy: top + F / 2 + 1, cy: L.y, x: L.x0, ay: L.y0, far: Math.hypot(L.x - L.x0, L.y - L.y0) > 14 }
   })
 })
 // 各光譜那一天有幾國
 const tally = computed(() => {
   const n = {}
   for (const s of shapes.value) if (s.run) n[s.run.lean ?? ''] = (n[s.run.lean ?? ''] ?? 0) + 1
-  return [...LEANS.map((l) => ({ key: l.key, label: l.label, color: COLOR[l.key], n: n[l.key] ?? 0 })), { key: '', label: '無法歸類', color: UNKNOWN, n: n[''] ?? 0 }].filter((p) => p.n)
+  return [...LEANS.map((l) => ({ key: l.key, label: l.label, color: COLOR[l.key], n: n[l.key] ?? 0 })), { key: '', label: '無左右', color: UNKNOWN, n: n[''] ?? 0 }].filter((p) => p.n)
 })
 const tallyBar = computed(() => tally.value.filter((p) => p.key))
 const live = computed(() => shapes.value.filter((s) => s.run).length)
@@ -439,6 +462,7 @@ onBeforeUnmount(() => {
 .label text { text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgba(0, 0, 0, 0.75); stroke-width: 2.6px; stroke-linejoin: round; font-size: 12px; letter-spacing: 0.02em; }
 .label .unit { fill: rgba(255, 255, 255, 0.82); font-size: 0.85em; font-weight: 500; }
 .label .name { font-weight: 700; }
+.label .flag { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
 .label .party { fill: rgba(255, 255, 255, 0.9); font-size: 0.85em; font-weight: 500; }
 .label .tag { fill: #ffe27a; font-size: 0.75em; font-weight: 600; }
 .kcard-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
@@ -453,6 +477,7 @@ onBeforeUnmount(() => {
 .sum-tally span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sum-tally b { color: var(--text); font-variant-numeric: tabular-nums; }
 .hist { position: absolute; right: 12px; top: 12px; bottom: 12px; width: v-bind("HIST_W + 'px'"); display: flex; flex-direction: column; font-size: 12px; overflow: hidden; }
+.hflag { height: 0.8em; margin-right: 6px; vertical-align: -0.02em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .hist .kcard-head { flex: none; padding: var(--card-pad); border-bottom: 1px solid var(--card-line); }
 .hist-empty { flex: none; padding: var(--card-pad); border-bottom: 1px solid var(--card-line); color: var(--dim); }
 .hist-list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: rgba(var(--fg), 0.28) transparent; }

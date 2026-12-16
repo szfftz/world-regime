@@ -37,11 +37,11 @@ import { theme, toggleTheme } from './theme.js'
 
 // 地圖分頁第一次打開才載入（界線檔比較大）；載的時候中間顯示「載入中」。頁尾有 margin-top: auto，中間還沒東西的時候也留在最下面，不會跑上來
 const MapView = defineAsyncComponent({ loader: () => import('./MapView.vue'), loadingComponent: Loading, delay: 0 })
-const TITLE = '全球政權左右光譜年表' // 網頁的標題（index.html 的 <title> 也要一起改）
+const TITLE = '全球政權光譜' // 網頁的標題（index.html 的 <title> 也要一起改）
 // 頁尾的圖例：左到右七個光譜、無法歸類、威權（斜線）、代理（壓暗）；abbr＝畫面窄的時候用的簡稱
 const LEGEND = [
   ...LEANS.map((l) => ({ label: l.label, abbr: l.abbr, color: COLOR[l.key], tip: `${l.tip}（${count[l.key] ?? 0} 人次，同一人連任算一次）` })),
-  { label: '無法歸類', abbr: '其他', color: UNKNOWN, tip: '無法歸類（占領當局等）' },
+  { label: '無左右', abbr: '無', color: UNKNOWN, tip: `沒有左右之分或無法歸類（看守、技術官僚、無意識形態的軍人過渡政權、占領當局等；${count.null ?? 0} 人次）` },
   { label: '威權／軍政府', abbr: '威權', cls: 'noted', tip: '非民主（一黨專政、獨裁、軍政府、君主專制）：那一格的顏色加斜線' },
   { label: '代理', abbr: '代理', cls: 'acting', tip: '代理、看守、臨時：那一格的顏色壓暗' },
 ]
