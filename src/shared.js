@@ -139,3 +139,17 @@ export function countryTip(key, pos) {
     rows: indicators(key).map(([, v, d]) => (v == null && !d.includes('未評比') ? `${d}：未評比` : d)),
     src: '來源：' + Object.values(SOURCES).map((s) => s.by.replace(/（.*）|，.*$/, '')).join('、') }
 }
+// 排序用的數字（跟 indicators() 同一個順序）：沒評的是 null。政體同一類時再比自由民主指數；新聞自由用分數（越高越自由）
+export function indValues(key) {
+  const v = indOf(key), y = latest(v.row), ly = latest(v.ldi)
+  const ldi = ly ? v.ldi[ly] : null
+  return [y != null ? v.row[y] + (ldi ?? 0) / 10 : null, ldi, v.eiu?.score ?? null, v.fh?.score ?? null, v.rsf?.score ?? null, v.hf?.score ?? null]
+}
+// 各國歷任領導人的出處（scripts/build_sources.py）：中文維基有條目開中文，沒有開英文
+import SRC from './data/sources.json'
+export const SRC_OF = SRC
+export function leaderSrc(key) {
+  const s = SRC[key] ?? {}, c = BY_KEY[key]
+  // 中文條目名用資料裡的（台灣用字）；英文條目由中文條目的跨語言連結找到
+  return { site: '維基百科', title: c.zhwiki || c.zh, url: countryUrl(c), en: s.en, enUrl: s.en && enwiki(s.en), file: s.file }
+}

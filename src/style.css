@@ -232,3 +232,28 @@ a { color: inherit; text-decoration: none; }
 .ival.auto1 { color: #c07a32; }
 .ival.auto2 { color: #a0522d; font-weight: 600; }
 .strip { position: absolute; height: 3px; z-index: 2; pointer-events: auto; }
+/* 水平模式的欄名：點了排序 */
+.hz .corner .head.srt { cursor: pointer; }
+.hz .corner .head.srt:hover b, .hz .corner .head.srt.on b { color: var(--accent); }
+.hz .corner .head .arr { margin-left: 1px; font-style: normal; font-size: 0.75em; }
+.hz .corner .head .src { color: var(--dim); font-size: 0.72em; text-decoration: none; }
+.hz .corner .head .src:hover { color: var(--accent); text-decoration: underline; }
+/* 表格最下面的資料來源 */
+.fcell { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 4px; border-right: 1px solid var(--grid); color: var(--muted); font-size: 0.85em; line-height: 1.25; text-align: center; text-decoration: none; overflow: hidden; }
+a.fcell:hover { color: var(--accent); }
+.fcell small { color: var(--dim); font-size: 0.85em; }
+.fcell.fname { flex: 1; align-items: flex-start; text-align: left; white-space: normal; padding: 6px 8px; }
+.fcell.fname b { color: var(--text); font-weight: 600; }
+.hz .fcell.fname { flex: none; }
+.fnote { position: sticky; display: flex; align-items: center; height: 100%; padding: 0 10px; color: var(--muted); font-size: 0.85em; white-space: nowrap; width: max-content; }
+.fcol { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; overflow: hidden; border-right: 1px solid var(--grid); color: var(--muted); text-decoration: none; font-size: 0.82em; line-height: 1.15; }
+.fcol:hover { color: var(--accent); background: rgba(var(--fg), 0.04); }
+.fcol small { color: var(--dim); font-size: 0.8em; white-space: nowrap; }
+.fcol span { padding: 0 3px; text-align: center; overflow-wrap: anywhere; overflow: hidden; } /* 橫寫，放不下就換行 */
+/* 地區：直向＝最上面一列（橫跨這一區的欄）；水平＝每一區前面一列 */
+.rband { position: absolute; top: 0; display: flex; align-items: center; overflow: hidden; border-left: 1px solid var(--grid-strong); border-bottom: 1px solid var(--grid); background: rgba(var(--fg), 0.05); color: var(--muted); font-size: 0.85em; font-weight: 600; white-space: nowrap; }
+.rband span { position: sticky; padding: 0 6px; }
+.rrow { position: absolute; left: 0; right: 0; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px 3px; border-top: 1px solid var(--grid-strong); background: rgba(var(--fg), 0.05); white-space: nowrap; }
+.rrow b { font-weight: 600; }
+.rrow small { color: var(--dim); }
+.rrow-b { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid-strong); background: rgba(var(--fg), 0.05); }

@@ -1,17 +1,27 @@
-# 黨徽對照（817 黨，725 有 LOGO）
+# 黨徽對照（770 黨，677 有 LOGO）
 
 要人工看的：
+- af|塔利班 → Q3364932（Islamic and National Revolution Movement of Afghanistan／阿富汗伊斯蘭革命運動／阿富汗伊斯兰革命运动）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - af|王室：找不到候選黨
 - af|祖國黨：找不到候選黨
 - af|阿富汗民族解放陣線：找不到候選黨
+- az|穆薩瓦特黨 → Q740271（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ba|獨立社會民主黨人聯盟 → Q1258283（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - bf|人民陣線 → Q7886519（Union of Burkinabé Communists／Union of Burkinabé Communists）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- bg|GERB → Q133968（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - bj|革新發展行動陣線 → Q478120（People's Revolutionary Party of Benin／贝宁人民革命党／People's Revolutionary Party of Benin）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - bo|基督教民主黨：找不到候選黨
 - br|國家勞動黨 → Q3366416（Christian Democratic Party／基督教民主黨／基督教民主党）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - br|國家重建黨 → Q2534868（基督工黨／AGIR／基督工黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - bt|王室：找不到候選黨
+- bw|民主變革聯盟（波札那國民陣線） → Q18347306（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- bz|人民聯合黨 → Q1759613（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ca|自由黨 → Q138345（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- cd|巴剛果聯盟（ABAKO） → Q1666735（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- cd|重建與民主人民黨 → Q1235589（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - cf|共和聯盟 → Q1582199（Central African Democratic Rally／中非民主聯盟／Central African Democratic Rally）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - cg|捍衛非洲利益民主聯盟 → Q5160547（Congolese Progressive Party／Congolese Progressive Party）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ch|中間黨 → Q659461（瑞士基督教民主人民黨／Christian Democratic People's Party／瑞士基督教民主人民黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ci|共和人士聯盟 → Q1455532（Democratic Party of Côte d'Ivoire – African Democratic Rally／象牙海岸民主黨／象牙海岸民主黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ci|烏弗埃派民主和平聯盟 → Q1455532（Democratic Party of Côte d'Ivoire – African Democratic Rally／象牙海岸民主黨／象牙海岸民主黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ci|象牙海岸人民陣線 → Q108922043（Parti des peuples africains-Côte d'Ivoire／African People's Party – Côte d'Ivoire）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
@@ -19,64 +29,97 @@
 - cr|社會民主黨 → Q82591（國家自由黨／National Liberation Party／National Liberation Party (Costa Rica)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - do|社會基督教改革黨 → Q3366373（Dominican Party／多明尼加黨／Dominican Party）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ec|MIRA 運動 → Q56682892（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
-- ec|人民民主黨 → Q913715（Popular Democracy／基督教民主聯盟／Christian Democratic Union (Ecuador)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ec|人民民主黨 → Q913715（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ec|全國民主公民運動：找不到候選黨
 - ec|共和團結黨 → Q56192567（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ec|制度民主聯盟：找不到候選黨
 - ec|貝拉斯科主義全國聯盟 → Q1523085（Conservative Party／厄瓜多保守黨／Conservative Party (Ecuador)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ee|中間黨 → Q928652（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ee|溫和派 → Q913551（愛莎尼亞社會民主黨／Social Democratic Party／愛莎尼亞社會民主黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - et|皇室：找不到候選黨
+- et|繁榮黨 → Q1186219（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- fi|瑞典人民黨 → Q845537（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- fi|社會民主黨 → Q499029（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- fj|人民聯盟 → Q7563246（Soqosoqo ni Vakavulewa ni Taukei／斐濟族政治黨／斐济族政治党）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- fr|共和前進／復興黨 → Q23731823（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ga|民主共和聯盟 → Q5255869（Democratic and Republican Alliance／加彭民主同盟／加蓬民主同盟）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - gd|國家黨 → Q1288287（New National Party／新民族黨／新民族党）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- gm|人民進步黨 → Q1752906（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - gn|現代與發展世代：找不到候選黨
 - gr|民族統一黨 → Q1371314（National Radical Union／全國激進聯盟／National Radical Union）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - gt|全國大聯盟 → Q6978607（National Solidarity Party／National Solidarity Party (Guatemala)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - gt|革命黨：找不到候選黨
+- gy|人民進步黨／公民 → Q1972521（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ht|人民鬥爭組織 → Q1395689（Fanmi Lavalas／拉瓦拉斯派／Fanmi Lavalas）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ht|自由黨 → Q327591（無黨籍／無黨籍／無黨籍）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ht|農工運動 → Q97760438（Movement for the Organization of the Country／Movement for the Organization of the Country）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- hu|青年民主主義者聯盟 → Q387006（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- id|印尼民族黨 → Q1965221（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - iq|幼發拉底運動（協調框架） → Q1048242（達瓦黨／Islamic Dawa Party／达瓦党）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
-- iq|美國占領當局 → Q29468（共和黨／Republican Party／共和黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- iq|美國占領當局 → Q29468（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- it|行動黨 → Q764125（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - jo|王室：找不到候選黨
 - ke|全國彩虹聯盟 → Q2559675（Party of National Unity／肯尼亚民族团结党／Party of National Unity (Kenya)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- kg|吉爾吉斯社會民主黨 → Q24511（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - km|全國民主聯盟：找不到候選黨
 - km|共和黨：找不到候選黨
 - km|民主與革新聯盟 → Q5155192（Comorian Union for Progress／葛摩發展聯盟／葛摩進展聯盟）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - km|猴麵包樹運動：找不到候選黨
 - km|葛摩人民民主聯盟：找不到候選黨
+- kr|國民力量 → Q85412437（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - kr|民主黨 → Q497541（Liberal Party／自由黨／Liberal Party (South Korea)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - la|寮國中立黨 → Q6669707（National Progressive Party (Laos)／老挝国家进步党／National Progressive Party (Laos)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - la|寮國人民聯盟 → Q6669707（National Progressive Party (Laos)／老挝国家进步党／National Progressive Party (Laos)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - lb|謝哈布派 → Q502276（黎巴嫩長槍黨／黎巴嫩长枪党／Kataeb Party）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
-- lc|進步工黨 → Q1292804（Saint Lucia Labour Party／聖露西亞工黨／圣卢西亚工党）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- lc|聖露西亞工黨 → Q1292804（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- lc|進步工黨 → Q1292804（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - lk|僧伽羅語言陣線 → Q1591064（Sri Lanka Freedom Party／斯里兰卡自由党／Sri Lanka Freedom Party）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- lr|賴比瑞亞國家民主黨 → Q1520172（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- lt|祖國聯盟 → Q81556（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- lv|人民黨 → Q1250133（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ly|賽努西王朝：找不到候選黨
 - ma|阿拉維王朝：找不到候選黨
 - mg|全國民主發展聯盟：找不到候選黨
 - mg|馬達加斯加新力量黨：找不到候選黨
+- mk|VMRO-DPMNE → Q945717（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- mm|緬甸社會主義綱領黨 → Q2464703（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - mm|聯邦黨 → Q574639（反法西斯人民自由同盟／Anti-Fascist People's Freedom League／Anti-Fascist People's Freedom League）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - mn|民主聯盟 → Q1186234（Democratic Party／蒙古民主党／蒙古民主黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- mr|茅利塔尼亞人民黨 → Q1698098（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- mv|人民國民大會黨 → Q61750742（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- mv|民主黨 → Q1778600（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - np|國家人民黨 → Q216660（尼泊爾大會黨／尼泊爾大會黨／Nepali Congress）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - np|拉納家族：找不到候選黨
 - np|王室：找不到候選黨
 - np|聯合民主黨 → Q216660（尼泊爾大會黨／尼泊爾大會黨／Nepali Congress）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- nz|工黨 → Q1048192（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - pa|真正革命黨：找不到候選黨
+- pe|我們是秘魯 → Q5255708（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- pe|紫色黨 → Q48796385（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ph|民族主義民主組織聯盟 → Q327591（無黨籍／無黨籍／無黨籍）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ph|菲律賓民主人民力量黨 → Q7140531（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - pk|伊斯蘭民主聯盟 → Q799577（巴基斯坦穆斯林聯盟（謝里夫派）／Pakistan Muslim League (N)／巴基斯坦穆斯林联盟（谢里夫派））：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
-- pl|中間協議 → Q1271959（Movement for Reconstruction of Poland／Movement for the Reconstruction of Poland）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- pl|中間協議 → Q1271959（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - pl|團結工聯公民委員會 → Q639754（Citizens' Movement for Democratic Action／Citizens' Movement for Democratic Action）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- pl|法律與公正黨 → Q156874（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- ro|國家自由黨 → Q686228（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ro|民主自由黨 → Q256121（Romanian Communist Party／罗马尼亚共产党／羅馬尼亞共產黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - rs|民主替代 → Q752521（塞爾維亞社會黨／Socialist Party of Serbia／塞爾維亞社會黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- rw|盧安達愛國陣線 → Q690240（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sb|人民進步黨：找不到候選黨
 - sb|國家團結與和解集團 → Q7165728（People's Progressive Party／人民進步黨／People's Progressive Party (Solomon Islands)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sb|民主聯盟黨 → Q5255692（Democratic Party／民主黨／Solomon Islands Democratic Party）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sb|社會信用黨：找不到候選黨
 - sb|自主、團結與責任黨：找不到候選黨
+- sb|農村發展黨 → Q6971557（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- sd|國民大會黨 → Q1471945（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - se|自由人民黨 → Q53764745（Folkpartiet (Sweden)）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sk|公眾反暴力 → Q828392（People's Party – Movement for a Democratic Slovakia／人民黨-爭取民主斯洛伐克運動／人民党-争取民主斯洛伐克运动）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sm|人民聯盟 → Q44282（圣马力诺基督教民主党／Sammarinese Christian Democratic Party／Sammarinese Christian Democratic Party）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sm|未來共和國 → Q441650（Popular Alliance／人民聯盟 (聖馬利諾)／人民聯盟）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - so|拉漢文抵抗軍：找不到候選黨
 - so|索馬利亞再解放聯盟 → Q63322999（Himilo Qaran／Himilo Qaran）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- st|獨立民主行動 → Q2788422（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sv|民主統一革命黨：找不到候選黨
 - sv|民主行動黨 → Q7049542（nonpartisanism／無黨派主義／無黨派主義）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - sv|社會民主統一黨：找不到候選黨
@@ -86,24 +129,30 @@
 - sz|王室（君主專制）：找不到候選黨
 - sz|王室（攝政）：找不到候選黨
 - td|北方武裝部隊 → Q1075228（FROLINAT／炸彈民族解放前線／炸弹民族解放前线）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
-- th|憲政陣線 → Q1127720（Khana Ratsadon／卡纳·拉萨顿／哈娜·拉特萨登）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- td|查德人民解放運動 → Q3623619（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- th|憲政陣線 → Q1127720（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - th|新希望黨 → Q1142913（為泰黨／Pheu Thai Party／为泰党）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- th|民黨 → Q1127720（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - th|自由泰運動 → Q1186248（Democrat Party／民主黨／民主黨）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - to|王室：找不到候選黨
 - ua|人民公僕黨 → Q327591（無黨籍／無黨籍／無黨籍）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ua|波洛申科聯盟 → Q2299546（我們的烏克蘭／Our Ukraine／我們的烏克蘭）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- us|共和黨 → Q29468（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- uy|國民黨（白黨） → Q1549793（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
+- uz|民族復興民主黨 → Q7076484（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - va|天主教會：找不到候選黨
+- vc|新民主黨 → Q1255291（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - ve|國家匯合黨 → Q1114939（Copei／科佩－委内瑞拉社会基督教党／Copei）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - vu|領袖黨：找不到候選黨
+- za|聯合黨 → Q1812146（）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）
 - bo|基督教人民運動 → Q7229670（Popular Christian Movement）：沒有 LOGO
 - bo|社會民主黨 → Q7550546（Social Democratic Party (Bolivia)）：沒有 LOGO
-- bw|民主變革聯盟（波札那國民陣線） → Q18347306（Umbrella for Democratic Change）：沒有 LOGO
-- cd|巴剛果聯盟（ABAKO） → Q1666735（ABAKO）：沒有 LOGO
 - cf|中非民主聯合會 → Q429170（Rassemblement Démocratique Africain）：沒有 LOGO
 - cu|進步行動黨 → Q15980912（Progressive Action Party）：沒有 LOGO
 - cy|進步陣線 → Q16967783（Progressive Front）：沒有 LOGO
 - dm|多米尼克自由黨 → Q1254046（Dominica Freedom Party）：沒有 LOGO
 - ec|保守黨 → Q1523085（Conservative Party (Ecuador)）：沒有 LOGO
+- ec|厄瓜多羅爾多斯黨 → Q580666（None）：沒有 LOGO
 - ee|共和黨（Res Publica） → Q1471814（Res Publica Party）：沒有 LOGO
 - ee|祖國聯盟 → Q1428217（Pro Patria Union）：沒有 LOGO
 - fj|斐濟優先黨 → Q17069868（FijiFirst）：沒有 LOGO
@@ -125,6 +174,7 @@
 - ht|希望黨（Lespwa）／團結黨（Inite） → Q3088455（Lespwa）：沒有 LOGO
 - ht|民主聯盟黨 → Q5255547（Democratic Alliance (Haiti)）：沒有 LOGO
 - hu|匈牙利民主論壇 → Q766275（Hungarian Democratic Forum）：沒有 LOGO
+- hu|青民盟－基督教民主人民黨 → Q387006（None）：沒有 LOGO
 - in|人民黨（世俗） → Q6150842（Janata Party (Secular)）：沒有 LOGO
 - is|社會民主黨 → Q1753703（Social Democratic Party (Iceland)）：沒有 LOGO
 - jp|日本新黨 → Q1403968（Japan New Party）：沒有 LOGO
@@ -144,7 +194,6 @@
 - mh|我們的島嶼黨 → Q4687713（Aelon̄ Kein Ad）：沒有 LOGO
 - mh|聯合人民黨 → Q1566850（United Democratic Party (Marshall Islands)）：沒有 LOGO
 - mh|聯合民主黨 → Q1566850（United Democratic Party (Marshall Islands)）：沒有 LOGO
-- mk|VMRO-DPMNE → Q945717（VMRO-DPMNE）：沒有 LOGO
 - ml|馬利人民民主聯盟 → Q4157657（Democratic Union of the Malian People）：沒有 LOGO
 - mu|工黨 → Q3366796（Labour Party (Mauritius)）：沒有 LOGO
 - mu|戰鬥社會主義運動 → Q6851928（Militant Socialist Movement）：沒有 LOGO
@@ -161,9 +210,10 @@
 - pl|公民聯盟 → Q156868（Civic Platform）：沒有 LOGO
 - pl|自由民主大會 → Q2307945（Freedom Union (Poland)）：沒有 LOGO
 - py|變革愛國聯盟（基督教民主黨） → Q1814544（Patriotic Alliance for Change）：沒有 LOGO
+- ro|社會民主黨 → Q14923612（None）：沒有 LOGO
 - rw|胡圖解放運動黨 → Q912006（Parmehutu）：沒有 LOGO
 - sb|改革民主黨 → Q7307392（Reform Democratic Party）：沒有 LOGO
-- sb|農村發展黨 → Q6971557（National Coalition for Reform and Advancement）：沒有 LOGO
+- si|沙雷茨名單 → Q53678274（None）：沒有 LOGO
 - sn|共和聯盟 → Q2838226（Alliance for the Republic (Senegal)）：沒有 LOGO
 - so|塔約黨 → Q7690301（Tayo Political Party）：沒有 LOGO
 - st|民主匯合黨 → Q3463962（Democratic Convergence Party (São Tomé and Príncipe)）：沒有 LOGO
@@ -185,6 +235,7 @@
 - tr|正義黨 → Q348125（Justice Party (Turkey)）：沒有 LOGO
 - tr|民主左翼黨 → Q942515（Democratic Left Party (Turkey)）：沒有 LOGO
 - ug|烏干達人民大會黨（烏干達民族解放陣線） → Q2738248（Uganda National Liberation Front）：沒有 LOGO
+- uy|聯邦農村行動聯盟（白黨陣營） → Q1549793（None）：沒有 LOGO
 - vc|聖文森工黨 → Q7402278（Saint Vincent Labour Party）：沒有 LOGO
 - vu|重新統一變革運動 → Q1987899（None）：沒有 LOGO
 

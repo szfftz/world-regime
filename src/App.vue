@@ -12,6 +12,7 @@
     <!-- 編年表留著不卸掉（切回來時縮放、捲到哪裡都還在）；地圖第一次點才載入（界線檔比較大） -->
     <Chrono v-show="mode === 'chrono'" :active="mode === 'chrono'" />
     <MapView v-if="mode === 'map'" />
+    <DataView v-if="mode === 'data'" />
 
     <footer class="foot">
       <!-- 圖例：放不下時先換成簡稱（極左、左、中左…）；還是放不下，排不進這一行的就不顯示（右邊的版本、名字比較重要，一定留著） -->
@@ -29,6 +30,7 @@
 <script setup>
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import Chrono from './Chrono.vue'
+import DataView from './DataView.vue'
 import Loading from './Loading.vue'
 import { COLOR, LEANS, UNKNOWN } from './parties.js'
 import { count } from './shared.js'
