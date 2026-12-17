@@ -72,7 +72,7 @@
         </div>
         <div v-else class="heads">
           <!-- 地區：最上面一列，橫跨這一區的每一欄 -->
-          <div v-for="g in regionSpans" :key="g.region" class="rband" :title="g.region" :style="{ left: `${g.col * px}px`, width: `${g.n * px}px`, height: `${REG_H * f}px` }"><span :style="{ left: `${axisW}px` }">{{ g.region }}</span></div>
+          <div v-for="g in regionSpans" :key="g.region" class="rband" :title="g.region" :style="{ left: `${g.col * px}px`, width: `${g.n * px}px`, height: `${REG_H * f}px` }"><span>{{ g.region }}</span></div>
           <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * px}px`, width: `${px}px`, top: `${REG_H * f}px`, bottom: 'auto', height: `${(HEADS_BASE - REG_H) * f}px` }">
             <b :class="{ stack: nation === 'both' }" :data-c="c.key" :data-url="countryUrl(c)" :data-name="c.zh" :title="`維基百科：${c.zhwiki || c.zh}`"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
             <i v-if="c.reg" class="reg" :class="c.reg.demo ? 'demo' : 'auto'" :data-c="c.key">{{ c.reg.label }}</i>

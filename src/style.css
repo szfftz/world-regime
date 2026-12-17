@@ -251,8 +251,8 @@ a.fcell:hover { color: var(--accent); }
 .fcol small { color: var(--dim); font-size: 0.8em; white-space: nowrap; }
 .fcol span { padding: 0 3px; text-align: center; overflow-wrap: anywhere; overflow: hidden; } /* 橫寫，放不下就換行 */
 /* 地區：直向＝最上面一列（橫跨這一區的欄）；水平＝每一區前面一列 */
-.rband { position: absolute; top: 0; display: flex; align-items: center; overflow: hidden; border-left: 1px solid var(--grid-strong); border-bottom: 1px solid var(--grid); background: rgba(var(--fg), 0.05); color: var(--muted); font-size: 0.85em; font-weight: 600; white-space: nowrap; }
-.rband span { position: sticky; padding: 0 6px; }
+.rband { position: absolute; top: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-left: 1px solid var(--grid-strong); border-bottom: 1px solid var(--grid); background: rgba(var(--fg), 0.05); color: var(--muted); font-size: 0.85em; font-weight: 600; white-space: nowrap; }
+.rband span { padding: 0 6px; overflow: hidden; text-overflow: ellipsis; }
 .rrow { position: absolute; left: 0; right: 0; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px 3px; border-top: 1px solid var(--grid-strong); background: rgba(var(--fg), 0.05); white-space: nowrap; }
 .rrow b { font-weight: 600; }
 .rrow small { color: var(--dim); }
