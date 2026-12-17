@@ -6,7 +6,7 @@
       <ModeTabs />
       <div class="vr"></div>
       <CountryPicker />
-      <IndPicker :items="IND_ITEMS" :on="indOn" />
+      <IndPicker v-if="!compact" :items="IND_ITEMS" :on="indOn" />
       <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
       <div class="tb-grp" role="radiogroup" aria-label="方向">
         <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
@@ -58,7 +58,7 @@
         <div v-if="hz" class="corner">
           <!-- 點欄名排序：第一次由高到低（國家：照筆畫），再點一次反過來，第三次回到照地區排 -->
           <div class="head srt" :class="{ on: sort.k === 'name' }" data-sort="name" title="點一下照國名排序；再點反過來；第三次回到照地區排" :style="{ left: 0, width: `${NAME_W * f}px` }"><b>國家<i class="arr">{{ arrow('name') }}</i></b><small>{{ sort.k == null ? '照地區' : '' }}</small></div>
-          <div v-for="({ x, i }, j) in inds" :key="x[0]" class="head ind srt" :class="{ on: sort.k === i }" :data-sort="i" :title="`${x[2]}\n來源：${SOURCES[x[1]].by}（${SOURCES[x[1]].year}）\n點一下排序（高到低）；再點反過來；第三次回到照地區排`" :style="{ left: `${(NAME_W + j * IND_W) * f}px`, width: `${IND_W * f}px` }"><b>{{ x[0] }}<i class="arr">{{ arrow(i) }}</i></b><a class="src" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`開啟來源：${SOURCES[x[1]].by}`">{{ SOURCES[x[1]].short }}</a></div>
+          <div v-for="({ x, i }, j) in inds" :key="x[0]" class="head ind srt" :class="{ on: sort.k === i }" :data-sort="i" :title="`${x[2]}\n來源：${SOURCES[x[1]].by}（${SOURCES[x[1]].year}）\n點一下排序（高到低）；再點反過來；第三次回到照地區排`" :style="{ left: `${(NAME_W + j * indW) * f}px`, width: `${indW * f}px` }"><b>{{ x[0] }}<i class="arr">{{ arrow(i) }}</i></b><a class="src" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`開啟來源：${SOURCES[x[1]].by}`">{{ SOURCES[x[1]].short }}</a></div>
         </div>
         <div v-else class="corner">
           <div class="head" :style="{ left: 0, width: `${YEAR_W * f}px`, bottom: 'auto', height: `${HEADS_BASE * f}px` }"><b>年</b></div>
@@ -88,7 +88,7 @@
               <b><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
               <i v-if="c.reg" class="reg" :class="c.reg.demo ? 'demo' : 'auto'">{{ c.reg.label }}</i>
             </div>
-            <span v-for="{ i } in inds" :key="i" class="ival" :class="c.ind[i][4]" :data-c="c.key" :title="c.ind[i][2]" :style="{ width: `${IND_W * f}px` }">{{ c.ind[i][1] ?? '—' }}</span>
+            <span v-for="{ i } in inds" :key="i" class="ival" :class="c.ind[i][4]" :data-c="c.key" :title="c.ind[i][2]" :style="{ width: `${indW * f}px` }">{{ c.ind[i][1] ?? '—' }}</span>
           </div>
         </div>
         <div v-else class="axis">
@@ -115,7 +115,7 @@
         <div class="foot-l">
           <template v-if="hz">
             <div class="fcell fname" :style="{ width: `${NAME_W * f}px` }"><b>資料來源</b></div>
-            <a v-for="{ x } in inds" :key="x[0]" class="fcell" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`${SOURCES[x[1]].name}（${SOURCES[x[1]].by}）${SOURCES[x[1]].year}`" :style="{ width: `${IND_W * f}px` }">{{ SOURCES[x[1]].short }}<small>{{ SOURCES[x[1]].year }}</small></a>
+            <a v-for="{ x } in inds" :key="x[0]" class="fcell" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`${SOURCES[x[1]].name}（${SOURCES[x[1]].by}）${SOURCES[x[1]].year}`" :style="{ width: `${indW * f}px` }">{{ SOURCES[x[1]].short }}<small>{{ SOURCES[x[1]].year }}</small></a>
           </template>
           <div v-else class="fcell fname"><b>資料來源</b><small>歷任領導人：各國職位的維基百科條目與歷任列表（點下面的條目名開啟）；大事：維基百科</small></div>
         </div>
@@ -169,7 +169,7 @@ const DIR_DEFAULT = 'v'
 const dir = ref(new URLSearchParams(location.search).get('dir') === 'h' ? 'h' : DIR_DEFAULT) // 網址加 ?dir=h 直接開水平模式
 const hz = computed(() => dir.value === 'h')
 // 水平模式左邊凍結的欄：國名（下面一行民主／威權）、各項指標一欄一個；上面一列是年份
-const NAME_W = 92, IND_W = 50, TOP_H = 34, MIN_ROW = 36, MIN_YEAR_W = 10
+const NAME_W = 92, TOP_H = 34, MIN_ROW = 36, MIN_YEAR_W = 10
 const IND_HEADS = [['政體', 'vdem', 'V-Dem 政體分類（Regimes of the World），最新一年'], ['自由民主', 'vdem', 'V-Dem 自由民主指數（0–1），最新一年'], ['民主指數', 'eiu', 'EIU 民主指數（0–10）'], ['自由度', 'fh', '自由之家 世界自由度（0–100）'], ['新聞自由', 'rsf', '無國界記者 世界新聞自由指數（名次）'], ['經濟自由', 'hf', '傳統基金會 經濟自由度指數（0–100）']]
 // V-Dem 政體的顏色：封閉威權、選舉威權、選舉民主、自由民主
 const ROW_COLOR = ['#8a3b1f', '#d08a3c', '#7cc79b', '#2e8b57']
@@ -248,9 +248,11 @@ const nav = ref(false) // 拖曳模式（預設關）：按住拖曳＝移動，
 const z = ref(1), zT = ref(1) // 現在的倍數、要去的倍數
 const f = computed(() => fs.value * Math.sqrt(z.value))
 // 左邊凍結欄的寬、上面凍結列的高（100%、預設字級時的 px）：直向＝年份＋大事、國名；水平＝國名＋指標、年份
-const LEFT0 = computed(() => (hz.value ? NAME_W + inds.value.length * IND_W : AXIS.value))
+const LEFT0 = computed(() => (hz.value ? NAME_W + inds.value.length * indW.value : AXIS.value))
 const TOP0 = computed(() => (hz.value ? TOP_H : HEADS.value))
 const axisW = computed(() => LEFT0.value * f.value), headH = computed(() => TOP0.value * f.value)
+// 水平模式一個指標欄的寬：畫面不寬（平板）時窄一點，時間軸多留一些
+const indW = computed(() => (size.w < 1100 ? 42 : 50))
 const footH = computed(() => (hz.value ? 40 : 150) * f.value) // 最下面資料來源那一列的高
 // 100% 時格子區的寬、高（畫面扣掉凍結的欄、列）。寬：畫面夠寬就剛好放進畫面（沒有橫的捲軸）；不夠寬時每一欄維持最小寬度（字放大，最小寬度跟著放大），改用橫的捲。高：太矮就用最小列高，上下捲
 const bw0 = computed(() => Math.max(hz.value ? (Y1 - Y0) * MIN_YEAR_W * fs.value : N.value * MIN_COL * fs.value, size.w - LEFT0.value * fs.value - 1))

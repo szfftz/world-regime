@@ -301,7 +301,9 @@ const layout = computed(() => {
   // 左上的摘要、右邊的歷任領導人蓋在地圖上：地圖的框避開右邊那一欄
   const right = w - pad - (wide.value ? HIST_W + 12 : 0)
   const top = view.value === 'world' ? pad : pad
-  const proj = geoNaturalEarth1().fitExtent([[pad, top], [Math.max(pad + 80, right), Math.max(top + 80, h - pad)]], frame)
+  // 直的畫面（手機）：地圖靠上，下面留給摘要卡，不要互相蓋住
+  const bottom = h > w * 1.1 ? Math.min(h - pad, top + (right - pad) * 0.62) : h - pad
+  const proj = geoNaturalEarth1().fitExtent([[pad, top], [Math.max(pad + 80, right), Math.max(top + 80, bottom)]], frame)
   const path = geoPath(proj)
   const list = OURS.map(({ key, f, pt }) => {
     const c = BY_KEY[key]

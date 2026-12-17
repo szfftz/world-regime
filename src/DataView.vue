@@ -21,25 +21,27 @@
         <p class="dim">EIU、自由之家、無國界記者、傳統基金會的數字取自英文維基百科整理的表（The Economist Democracy Index、List of freedom indices、World Press Freedom Index）；V-Dem 取自 Our World in Data。「目前」以 V-Dem 最新一年為準，V-Dem 沒評的國家用 EIU，再沒有用自由之家。點欄名排序。</p>
       </section>
 
+      <div class="twrap">
       <table class="dtable">
         <thead>
           <tr>
-            <th v-for="[k, l, t] in COLS" :key="k" :class="{ on: sort.k === k, num: NUM.has(k) }" :title="t" @click="sortBy(k)">{{ l }}<i class="arr">{{ sort.k === k ? (sort.desc ? '▼' : '▲') : '' }}</i></th>
+            <th v-for="[k, l, t] in COLS" :key="k" :class="{ on: sort.k === k, num: NUM.has(k), opt: OPT.has(k), cname: k === 'name' }" :title="t" @click="sortBy(k)">{{ l }}<i class="arr">{{ sort.k === k ? (sort.desc ? '▼' : '▲') : '' }}</i></th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="r in rows" :key="r.key">
             <td class="cname"><img v-if="flagOf(r.key)" class="flag" :src="flagOf(r.key)" alt="" /><a :href="countryUrl(r.c)" target="_blank" rel="noopener">{{ r.c.zh }}</a></td>
-            <td>{{ r.c.region }}</td>
-            <td>{{ r.c.office }}</td>
-            <td class="num">{{ r.n }}</td>
+            <td class="opt">{{ r.c.region }}</td>
+            <td class="opt">{{ r.c.office }}</td>
+            <td class="num opt">{{ r.n }}</td>
             <td><a :href="r.src.url" target="_blank" rel="noopener">{{ r.src.title }}</a><template v-if="r.src.en && r.src.site !== 'Wikipedia'"><br /><a class="en" :href="r.src.enUrl" target="_blank" rel="noopener">{{ r.src.en }}</a></template></td>
-            <td><a v-if="r.src.file" :href="`${REPO}/blob/main/data/verify/${r.src.file}.md`" target="_blank" rel="noopener">{{ r.src.file }}.md</a></td>
+            <td class="opt"><a v-if="r.src.file" :href="`${REPO}/blob/main/data/verify/${r.src.file}.md`" target="_blank" rel="noopener">{{ r.src.file }}.md</a></td>
             <td><i v-if="r.reg" class="reg" :class="r.reg.demo ? 'demo' : 'auto'" :title="r.reg.detail">{{ r.reg.label }}</i></td>
             <td v-for="(x, i) in r.ind" :key="i" class="num" :title="x[2]">{{ x[1] ?? '—' }}</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   </div>
 </template>
@@ -57,6 +59,7 @@ const COLS = [
   [0, '政體', 'V-Dem 政體分類，最新一年'], [1, '自由民主', 'V-Dem 自由民主指數（0–1）'], [2, '民主指數', 'EIU 民主指數 2025（0–10）'], [3, '自由度', '自由之家 2026（0–100）'], [4, '新聞自由', '無國界記者 2026（名次）'], [5, '經濟自由', '傳統基金會 2026（0–100）'],
 ]
 const NUM = new Set(['n', 0, 1, 2, 3, 4, 5])
+const OPT = new Set(['region', 'office', 'n', 'file']) // 手機版面不顯示的欄
 const ZH = new Intl.Collator('zh-Hant-TW-u-co-stroke')
 const ALL = COUNTRIES.map((c, i) => ({ key: c.key, c, i, n: c.runs.length, src: leaderSrc(c.key), reg: regimeNow(c.key), ind: indicators(c.key), val: indValues(c.key) }))
 
@@ -87,23 +90,35 @@ const rows = computed(() => {
 .pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .dq { width: 14em; }
 .cnt { color: var(--dim); font-size: 12px; white-space: nowrap; }
-.dscroll { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px 24px; }
-.srcs { max-width: 70em; margin-bottom: 14px; font-size: 13px; line-height: 1.6; }
+.dscroll { flex: 1; min-height: 0; min-width: 0; overflow: auto; padding: 12px 16px 24px; } /* 上下左右都在這裡捲：欄名固定在上面、國名固定在左邊 */
+/* 表格比畫面寬：表格自己左右捲，國名那一欄固定在左邊 */
+
+.srcs { position: sticky; left: 0; max-width: min(70em, calc(100vw - 32px)); margin-bottom: 14px; font-size: 13px; line-height: 1.6; }
 .srcs h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .srcs ul { margin: 0 0 6px; padding-left: 1.2em; }
 .srcs .dim { color: var(--dim); font-size: 12px; }
 .srcs a, .dtable a { color: var(--accent); text-decoration: none; }
 .srcs a:hover, .dtable a:hover { text-decoration: underline; }
 .dtable { border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
-.dtable th { position: sticky; top: -12px; z-index: 1; padding: 6px 8px; background: var(--chrome); border-bottom: 1px solid var(--grid-strong); font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; user-select: none; }
+.dtable th { position: sticky; top: 0; z-index: 1; padding: 6px 8px; background: var(--chrome); border-bottom: 1px solid var(--grid-strong); font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; user-select: none; }
 .dtable th:hover, .dtable th.on { color: var(--accent); }
 .dtable th .arr { margin-left: 2px; font-style: normal; font-size: 0.75em; }
 .dtable td { padding: 4px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
 .dtable tr:hover td { background: rgba(var(--fg), 0.04); }
 .dtable .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.dtable .cname { white-space: nowrap; font-weight: 600; }
+.dtable .cname { position: sticky; left: 0; z-index: 1; background: var(--bg); white-space: nowrap; font-weight: 600; }
+.dtable th.cname { z-index: 2; background: var(--chrome); }
+@media (max-width: 720px) {
+  .dscroll { padding: 10px 10px 20px; }
+  .srcs { max-width: calc(100vw - 20px); }
+  .srcs { font-size: 12px; }
+  .dq { width: 9em; }
+  .dtable { font-size: 12px; }
+  .dtable th, .dtable td { padding: 4px 6px; }
+  .dtable .opt { display: none; }
+}
 .dtable .cname a { color: var(--text); }
 .dtable .flag { height: 0.95em; margin-right: 0.4em; vertical-align: -0.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .dtable .en { color: var(--muted); font-size: 0.92em; }
-.dtable .reg { margin: 0; }
+.dtable .reg { margin: 0; white-space: nowrap; }
 </style>

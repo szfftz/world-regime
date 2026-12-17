@@ -1,7 +1,7 @@
 <template>
   <!-- 選要顯示哪些指標：一個按鈕（指標 已選/全部），按了掉出勾選框；全部／清除 -->
   <div class="ip" @click.stop>
-    <button ref="btn" type="button" class="btn btn-sm btn-tb" :class="{ active: open || n > 0 }" :aria-expanded="open" title="選要顯示哪些民主／自由指標" @click="toggleOpen">
+    <button ref="btn" type="button" class="btn btn-sm btn-tb" :class="{ active: open }" :aria-expanded="open" title="選要顯示哪些民主／自由指標" @click="toggleOpen">
       <span class="material-symbols-outlined">monitoring</span>指標 {{ n }}/{{ items.length }}
     </button>
     <div v-if="open" class="ip-pop kcard" role="dialog" aria-label="選要顯示哪些指標" :style="pos" @click.stop>
