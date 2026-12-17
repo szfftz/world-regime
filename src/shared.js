@@ -14,8 +14,9 @@ export function lines(terms) {
   const out = []
   for (const t of terms) {
     const last = out.at(-1)
-    if (last && sameRun(last, t)) last.end = t.end, last.cuts.push(t.start)
-    else out.push({ ...t, cuts: [] })
+    const renew = t.renew ?? [] // 同一筆裡的連任（新一屆）就任日
+    if (last && sameRun(last, t)) last.end = t.end, last.cuts.push(t.start, ...renew)
+    else out.push({ ...t, cuts: [...renew] })
   }
   return out
 }

@@ -134,7 +134,10 @@ def main():
                 t.pop('pcolor')
             if t.get('lean') not in LEANS + [None]:
                 problems.append(f"{k} {t['name']}：lean={t.get('lean')}")
-            terms.append({x: t[x] for x in ('start', 'end', 'name', 'en', 'party', 'pcolor', 'lean', 'auth', 'mil', 'acting', 'office', 'note') if t.get(x) not in (None, '', False)} | {'end': t.get('end')})
+            for d in t.get('renew') or []:  # 連任（新一屆）就任日：要在這一筆的任期裡面
+                if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) and t['start'] < d and (t.get('end') is None or d < t['end'])):
+                    problems.append(f"{k} {t['name']}：renew {d} 不在任期內")
+            terms.append({x: t[x] for x in ('start', 'end', 'name', 'en', 'party', 'pcolor', 'lean', 'auth', 'mil', 'acting', 'office', 'note', 'renew') if t.get(x) not in (None, '', False, [])} | {'end': t.get('end')})
         for a, b in zip(terms, terms[1:]):
             if a['end'] is None:
                 problems.append(f"{k} {a['name']}：中間的人沒有卸任日")

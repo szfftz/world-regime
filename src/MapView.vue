@@ -26,8 +26,13 @@
       </div>
       <div class="vr"></div>
       <div class="tb-grp" role="radiogroup" aria-label="顏色">
-        <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: paint === k }" :aria-checked="paint === k" :title="tip" @click="paint = k">{{ l }}</button>
+        <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: indSel == null && paint === k }" :aria-checked="indSel == null && paint === k" :title="tip" @click="paint = k; indSel = null">{{ l }}</button>
       </div>
+      <!-- 指標地圖：用某一項民主／自由指標替國家著色（V-Dem 兩項跟著日期逐年變） -->
+      <select class="form-select form-select-sm ind-sel" :class="{ on: indSel != null }" aria-label="指標地圖" title="用民主／自由指標替國家著色" :value="indSel ?? ''" @change="indSel = $event.target.value === '' ? null : +$event.target.value">
+        <option value="">指標地圖…</option>
+        <option v-for="o in IND_MAP" :key="o.i" :value="o.i">{{ o.label }}（{{ SOURCES[o.src].short }}）</option>
+      </select>
       <div class="vr"></div>
       <div class="tb-grp" role="group" aria-label="地圖上顯示什麼">
         <button v-for="[k, l] in SHOW" :key="k" type="button" class="btn btn-sm btn-tb" :class="{ active: show[k] }" :aria-pressed="show[k]" :title="`顯示${l}`" @click="show[k] = !show[k]">{{ l }}</button>
@@ -66,7 +71,7 @@
           <g class="land">
             <g v-for="s in shapes" :key="s.key" class="country" :class="{ none: !s.run }" :data-k="s.key">
               <path :d="s.d" :fill="s.fill" />
-              <path v-if="s.run?.auth" :d="s.d" fill="url(#hatch)" class="over" />
+              <path v-if="s.run?.auth && indSel == null" :d="s.d" fill="url(#hatch)" class="over" />
               <!-- 很小的國家（新加坡）：再畫一個點，才看得到、點得到 -->
               <circle v-if="s.dot" :cx="s.cx" :cy="s.cy" :r="view === 'world' ? 3.5 : 5" :fill="s.fill" class="dot-c" />
             </g>
@@ -89,12 +94,25 @@
           <!-- 滑鼠移到的那一國：在最上面再畫一份，變亮、浮起來 -->
           <g v-if="hot" :key="hot.key" class="lift">
             <path :d="hot.d" :fill="hot.fill" />
-            <path v-if="hot.run?.auth" :d="hot.d" fill="url(#hatch)" />
+            <path v-if="hot.run?.auth && indSel == null" :d="hot.d" fill="url(#hatch)" />
           </g>
           <use v-if="hot" :href="`#lab-${hot.key}`" class="lift-label" />
         </svg>
         <!-- 左上角：那一天的日期、各光譜幾國、平均落在哪裡 -->
-        <div ref="sumEl" class="sum kcard">
+        <!-- 指標地圖：圖例（政體＝四類各幾國；其他＝色階、最低／最高、平均），註明出處和年份 -->
+        <div v-if="indSel != null" ref="sumEl" class="sum kcard">
+          <div class="kcard-head"><b class="kcard-title">{{ indInfo.label }}</b><span class="kcard-sub">{{ indInfo.year }}・{{ indInfo.n }} 國有資料</span></div>
+          <template v-if="indSel === 0">
+            <div class="meter"><span v-for="(n, v) in indInfo.counts" :key="v" :style="{ flex: n, background: ROW_COLOR[v] }"></span></div>
+            <div class="sum-tally"><span v-for="(n, v) in indInfo.counts" :key="v"><i class="dot" :style="{ background: ROW_COLOR[v] }"></i>{{ ROW_LABEL[v] }} <b>{{ n }}</b></span></div>
+          </template>
+          <template v-else>
+            <div class="meter ramp" :style="{ background: `linear-gradient(90deg, ${RAMP.join(', ')})` }"></div>
+            <div class="meter-axis"><span>{{ indInfo.lo }}</span><span class="mid">平均 {{ indInfo.avg }}</span><span>{{ indInfo.hi }}</span></div>
+          </template>
+          <div class="ind-src">來源：<a :href="SOURCES[indInfo.src].url" target="_blank" rel="noopener">{{ SOURCES[indInfo.src].by }}</a><template v-if="indInfo.fixed">（只有 {{ indInfo.year }} 一年，不隨日期變）</template></div>
+        </div>
+        <div v-else ref="sumEl" class="sum kcard">
           <div class="kcard-head"><b class="kcard-title">{{ ymd(date) }}</b><span class="kcard-sub">{{ live }} 國有領導人・{{ authN }} 國威權</span></div>
           <div class="meter" :title="`平均：${avg.toFixed(2)}（-3 極左 … +3 極右）`">
             <span v-for="p in tallyBar" :key="p.key" :style="{ flex: p.n, background: p.color }"></span>
@@ -158,7 +176,7 @@ import CountryPicker from './CountryPicker.vue'
 import { vacant } from './theme.js'
 import { partyColor } from './partyColors.js'
 import { COLOR, LEANS, SCORE, UNKNOWN, colorOf, yr, ymd } from './parties.js'
-import { regimeNow, indicators, BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, loadPhotos, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
+import { regimeNow, indicators, indOf, SOURCES, ROW_LABEL, BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, loadPhotos, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
 
 const YEAR_W = 28, HEAD = 40
 const NARROW = 720
@@ -177,6 +195,36 @@ const show = reactive({ unit: false, name: true, photo: false })
 const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右派藍'], ['party', '政黨色', '顏色＝黨的代表色']]
 const paint = ref('lean')
 const tint = (t) => (paint.value === 'party' ? partyColor(t.country, t.party, t.pcolor) : colorOf(t))
+// ── 指標地圖：i＝第幾項（跟 shared.js 的 indicators() 同一個順序）；range＝色階的兩端（低＝褐、高＝綠）
+const IND_MAP = [
+  { i: 0, label: '政體', src: 'vdem', yearly: true }, { i: 1, label: '自由民主指數', src: 'vdem', yearly: true, range: [0, 0.9], fmt: (v) => v.toFixed(2) },
+  { i: 2, label: '民主指數', src: 'eiu', year: 2025, range: [0, 10], fmt: (v) => v.toFixed(2) }, { i: 3, label: '自由度', src: 'fh', year: 2026, range: [0, 100], fmt: (v) => v.toFixed(0) },
+  { i: 4, label: '新聞自由', src: 'rsf', year: 2026, range: [20, 95], fmt: (v) => v.toFixed(1) }, { i: 5, label: '經濟自由', src: 'hf', year: 2026, range: [35, 90], fmt: (v) => v.toFixed(1) },
+]
+const indSel = ref(null)
+const ROW_COLOR = ['#8a3b1f', '#d08a3c', '#7cc79b', '#2e8b57'] // 封閉威權、選舉威權、選舉民主、自由民主（跟編年表一樣）
+const RAMP = ['#8a3b1f', '#d08a3c', '#ece3b8', '#7cc79b', '#2e8b57'] // 低 → 高
+// V-Dem 用地圖那一天的年份（資料到 2025：之後用 2025）
+const indYear = computed(() => Math.min(2025, Math.max(1945, +date.value.slice(0, 4))))
+function indVal(key, i = indSel.value) {
+  const v = indOf(key), y = indYear.value
+  return [v.row?.[y], v.ldi?.[y], v.eiu?.score, v.fh?.score, v.rsf?.score, v.hf?.score][i] ?? null
+}
+function indColor(key) {
+  const v = indVal(key)
+  if (v == null) return null
+  if (indSel.value === 0) return ROW_COLOR[v]
+  const [lo, hi] = IND_MAP[indSel.value].range, t = Math.min(1, Math.max(0, (v - lo) / (hi - lo))) * (RAMP.length - 1), k = Math.min(RAMP.length - 2, Math.floor(t))
+  return mix(RAMP[k], RAMP[k + 1], t - k)
+}
+// 圖例：有資料的國家數、政體各類幾國、數值的最低／最高／平均
+const indInfo = computed(() => {
+  const o = IND_MAP[indSel.value ?? 0], vals = COUNTRIES.filter((c) => picked.value.has(c.key)).map((c) => indVal(c.key, o.i)).filter((v) => v != null)
+  const fmt = o.fmt ?? String
+  return { label: o.label, src: o.src, year: o.yearly ? indYear.value : o.year, fixed: !o.yearly, n: vals.length,
+    counts: [0, 1, 2, 3].map((v) => vals.filter((x) => x === v).length),
+    lo: o.range ? `${fmt(o.range[0])}（低）` : '', hi: o.range ? `${fmt(o.range[1])}（高）` : '', avg: vals.length && o.range ? fmt(vals.reduce((a, b) => a + b, 0) / vals.length) : '—' }
+})
 // 地圖範圍：經緯度的框（西、南、東、北）
 const VIEWS = [['world', '全球'], ['asia', '亞太'], ['europe', '歐洲'], ['americas', '美洲'], ['africa', '中東・非洲']]
 const BOX = { world: [-168, -56, 180, 78], asia: [24, -47, 179, 56], africa: [-20, -36, 55, 38], europe: [-24, 34.5, 42, 70.5], americas: [-128, -55, -34, 58] }
@@ -322,6 +370,11 @@ const shapes = computed(() => {
   const d = date.value
   return layout.value.list.map((s) => {
     const run = picked.value.has(s.key) ? runAt(s.c, d) : null // 沒勾的國家：灰色、不算
+    if (indSel.value != null) {
+      // 指標地圖：有勾、有資料的國家照指標著色，其他灰色
+      const ic = picked.value.has(s.key) ? indColor(s.key) : null
+      return { ...s, run, fill: ic ?? vacant(), tag: run ? termTags(run).filter((g) => g !== '現任').join('・') : '', ring: ic ?? vacant() }
+    }
     const col = run ? tint(run) : vacant()
     return { ...s, run, fill: run?.acting ? dim(col) : col, tag: run ? termTags(run).filter((g) => g !== '現任').join('・') : '', ring: run ? tint(run) : vacant() }
   })
@@ -478,6 +531,10 @@ onBeforeUnmount(() => {
 /* 左右的比例：一條長條（紅到藍），下面寫左、平均、右 */
 .meter { display: flex; height: 10px; margin-top: 8px; overflow: hidden; border-radius: 5px; background: var(--btn); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
 .meter span { min-width: 2px; transition: flex 0.25s; }
+.ind-src { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--card-line); color: var(--dim); font-size: 11px; pointer-events: auto; }
+.ind-src a { color: var(--accent); text-decoration: none; }
+.ind-sel { width: auto; height: 32px; padding-top: 0; padding-bottom: 0; border-radius: 999px; font-size: 13px; }
+.ind-sel.on { border-color: var(--accent); color: var(--accent); }
 .meter-axis { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .meter-axis .mid { color: var(--text); font-weight: 600; }
 .sum-tally { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--card-line); color: var(--muted); }
