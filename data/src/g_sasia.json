@@ -39,7 +39,7 @@
      "start": "1951-10-17",
      "end": "1953-04-17",
      "name": "納齊姆丁",
-     "en": "Khawaja Nazimuddin",
+     "en": "Khwaja Nazimuddin",
      "party": "穆斯林聯盟",
      "pcolor": "#006600",
      "lean": "cr",
@@ -121,7 +121,7 @@
      "start": "1977-07-05",
      "end": "1988-08-17",
      "name": "齊亞·哈克",
-     "en": "Muhammad Zia-ul-Haq",
+     "en": "Zia-ul-Haq",
      "party": "軍方",
      "lean": "fr",
      "auth": true,
@@ -188,7 +188,7 @@
      "start": "1993-07-18",
      "end": "1993-10-19",
      "name": "庫雷希",
-     "en": "Moeenuddin Ahmad Qureshi",
+     "en": "Moeen Qureshi",
      "party": "無黨籍",
      "lean": null,
      "auth": false,
@@ -255,7 +255,7 @@
      "start": "2008-03-25",
      "end": "2012-06-22",
      "name": "吉拉尼",
-     "en": "Yusuf Raza Gilani",
+     "en": "Yousaf Raza Gillani",
      "party": "人民黨",
      "pcolor": "#000000",
      "lean": "cl",
@@ -263,13 +263,13 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "2012 年被最高法院以藐視法庭取消資格"
+     "note": "2012-06-19 被最高法院取消資格，6 月 22 日由阿什拉夫接任"
     },
     {
      "start": "2012-06-22",
      "end": "2013-03-24",
      "name": "拉賈·佩爾韋茲·阿什拉夫",
-     "en": "Raja Pervaiz Ashraf",
+     "en": "Raja Pervez Ashraf",
      "party": "人民黨",
      "pcolor": "#000000",
      "lean": "cl",
@@ -283,7 +283,7 @@
      "start": "2013-03-24",
      "end": "2013-06-05",
      "name": "霍索",
-     "en": "Mir Hazar Khan Khoso",
+     "en": "Mir Hazar Khan Khosa",
      "party": "無黨籍",
      "lean": null,
      "auth": false,
@@ -304,7 +304,7 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "第三任；2017 年因巴拿馬文件案被最高法院取消資格"
+     "note": "第三任；2017-07-28 因巴拿馬文件案被取消資格，8 月 1 日由阿巴西接任"
     },
     {
      "start": "2017-08-01",
@@ -396,7 +396,7 @@
    "iso3": "BGD",
    "zh": "孟加拉",
    "office": "總理",
-   "zhwiki": "孟加拉國總理",
+   "zhwiki": "孟加拉總理",
    "terms": [
     {
      "start": "1971-12-16",
@@ -578,7 +578,7 @@
     },
     {
      "start": "2006-10-29",
-     "end": "2007-01-12",
+     "end": "2007-01-11",
      "name": "伊亞朱丁·艾哈邁德",
      "en": "Iajuddin Ahmed",
      "party": "無黨籍",
@@ -588,6 +588,19 @@
      "acting": true,
      "office": "總統兼看守政府首席顧問",
      "note": "2007-01-11 在軍方壓力下辭去首席顧問"
+    },
+    {
+     "start": "2007-01-11",
+     "end": "2007-01-12",
+     "name": "法茲盧勒·哈克",
+     "en": "Fazlul Haque (judge)",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": false,
+     "mil": false,
+     "acting": true,
+     "office": "代理看守政府首席顧問",
+     "note": "首席大法官代理一天"
     },
     {
      "start": "2007-01-12",
@@ -634,7 +647,7 @@
      "start": "2024-08-05",
      "end": "2024-08-08",
      "name": "瓦克爾-烏茲-扎曼",
-     "en": "Waker-uz-Zaman",
+     "en": "Waker-Uz-Zaman",
      "party": "軍方",
      "lean": null,
      "auth": true,
@@ -716,7 +729,7 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "末代拉納首相；1951 年革命後與大會黨組聯合政府，11 月辭職"
+     "note": "末代拉納首相；1951-11-12 辭職，11 月 16 日由柯伊拉臘接任"
     },
     {
      "start": "1951-11-16",
@@ -792,7 +805,7 @@
      "name": "昆瓦爾·因德拉吉特·辛格",
      "en": "Kunwar Indrajit Singh",
      "party": "聯合民主黨",
-     "pcolor": "#4054E0",
+     "pcolor": "#3f54dd",
      "lean": null,
      "auth": false,
      "mil": false,
@@ -1054,7 +1067,7 @@
      "name": "德烏帕",
      "en": "Sher Bahadur Deuba",
      "party": "尼泊爾大會黨（民主派）",
-     "pcolor": "#2d6b28",
+     "pcolor": "#90EE90",
      "lean": "cl",
      "auth": true,
      "mil": false,
@@ -1460,7 +1473,7 @@
    "iso3": "MDV",
    "zh": "馬爾地夫",
    "office": "總統",
-   "zhwiki": "馬爾代夫總統",
+   "zhwiki": "馬爾地夫總統",
    "terms": [
     {
      "start": "1965-07-26",
@@ -1521,7 +1534,7 @@
      "name": "納希德",
      "en": "Mohamed Nasheed",
      "party": "民主黨",
-     "pcolor": "#ffcc00",
+     "pcolor": "#ffcc33",
      "lean": "cl",
      "auth": false,
      "mil": false,
@@ -1563,7 +1576,7 @@
      "name": "索利",
      "en": "Ibrahim Mohamed Solih",
      "party": "民主黨",
-     "pcolor": "#ffcc00",
+     "pcolor": "#ffcc33",
      "lean": "cl",
      "auth": false,
      "mil": false,
@@ -1592,7 +1605,7 @@
    "iso3": "AFG",
    "zh": "阿富汗",
    "office": "國家領導人",
-   "zhwiki": "阿富汗領導人列表",
+   "zhwiki": "阿富汗國家元首列表",
    "terms": [
     {
      "start": "1933-11-08",
@@ -1613,7 +1626,7 @@
      "name": "達烏德",
      "en": "Mohammad Daoud Khan",
      "party": "無黨籍／民族革命黨",
-     "pcolor": "#FFCC00",
+     "pcolor": "#FFD700",
      "lean": null,
      "auth": true,
      "mil": true,

@@ -1,0 +1,463 @@
+# 自動檢查（2026-12-17）
+
+## 格式（0）
+
+## 簡體字（0）
+
+## 維基數據就任日比對：2976 筆裡 456 筆對不上（要人工看，維基數據本身不完整）
+- africa2/gh 恩克魯瑪（Kwame Nkrumah）1964-01-31：維基數據沒有接近的就任日（最接近 1965-10-21）
+- africa2/gh 羅林斯（Jerry Rawlings）1993-01-07：維基數據沒有接近的就任日（最接近 1981-12-31）
+- africa2/mu 阿內羅德·賈格納特（Anerood Jugnauth）1983-04-08：維基數據沒有接近的就任日（最接近 1982-06-30）
+- africa2/mu 納文·拉姆古蘭（Navin Ramgoolam）1995-12-27：維基數據沒有接近的就任日（最接近 2005-07-05）
+- africa2/mu 納文·拉姆古蘭（Navin Ramgoolam）2024-11-12：維基數據沒有接近的就任日（最接近 2005-07-05）
+- americas/ve 裴瑞茲·希門內斯（Marcos Pérez Jiménez）1952-12-02：維基數據沒有接近的就任日（最接近 1953-04-19）
+- americas/ve 拉臘薩瓦爾（Wolfgang Larrazábal）1958-01-23：維基數據沒有接近的就任日（最接近 —）
+- americas/ve 薩納夫里亞（Edgar Sanabria）1958-11-14：維基數據沒有接近的就任日（最接近 —）
+- americas/ve 卡爾德拉（Rafael Caldera）1969-03-11：維基數據沒有接近的就任日（最接近 1974-03-12）
+- americas/ve 查維茲（Hugo Chávez）2002-04-14：維基數據沒有接近的就任日（最接近 1999-02-02）
+- americas/cl 杜阿爾德（Alfredo Duhalde）1946-06-27：維基數據沒有接近的就任日（最接近 —）
+- americas/cl 梅里諾（Vicente Merino）1946-08-03：維基數據沒有接近的就任日（最接近 —）
+- americas/cl 杜阿爾德（Alfredo Duhalde）1946-08-13：維基數據沒有接近的就任日（最接近 —）
+- americas/cl 伊里巴倫（Juan Antonio Iribarren）1946-10-17：維基數據沒有接近的就任日（最接近 —）
+- americas/cl 皮諾契特（Augusto Pinochet）1973-09-11：維基數據沒有接近的就任日（最接近 1981-03-11）
+- americas/py 羅德里格斯（Andrés Rodríguez (politician)）1989-02-03：維基數據沒有接近的就任日（最接近 —）
+- americas/py 瓦斯莫西（Juan Carlos Wasmosy）1993-08-15：維基數據沒有接近的就任日（最接近 —）
+- americas/py 庫巴斯（Raúl Cubas Grau）1998-08-15：維基數據沒有接近的就任日（最接近 —）
+- americas/uy 路易斯·巴特列（Luis Batlle Berres）1955-03-01：維基數據沒有接近的就任日（最接近 1947-08-02）
+- americas/uy 博達貝里（Juan María Bordaberry）1973-06-27：維基數據沒有接近的就任日（最接近 1972-03-01）
+- americas2/pe 藤森（Alberto Fujimori）1992-04-05：維基數據沒有接近的就任日（最接近 1990-07-28）
+- americas2/cr 桑托斯·萊昂·埃雷拉（Santos León Herrera）1948-04-20：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 奇亞里（Roberto Francisco Chiari Remón）1949-11-20：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 阿爾西比亞德斯·阿羅塞梅納（Alcibíades Arosemena）1951-05-09：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 雷蒙（José Antonio Remón Cantera）1952-10-01：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 吉薩多（José Ramón Guizado）1955-01-02：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 德拉瓜迪亞（Ernesto de la Guardia）1956-10-01：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 奇亞里（Roberto Francisco Chiari Remón）1960-10-01：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 羅布萊斯（Marco Aurelio Robles）1964-10-01：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 羅約（Arístides Royo）1981-07-31：維基數據沒有接近的就任日（最接近 1978-10-11）
+- americas2/pa 里卡多·德拉埃斯普列利亞（Ricardo de la Espriella）1982-07-31：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 諾瑞嘉（Manuel Noriega）1983-08-12：維基數據沒有接近的就任日（最接近 —）
+- americas2/pa 佩雷斯·巴利亞達雷斯（Ernesto Pérez Balladares）1994-09-01：維基數據沒有接近的就任日（最接近 —）
+- americas2/do 巴拉格爾（Joaquín Balaguer）1961-05-30：維基數據沒有接近的就任日（最接近 1960-08-03）
+- americas2/do 邦內利（Rafael Filiberto Bonnelly）1962-01-18：維基數據沒有接近的就任日（最接近 —）
+- americas2/do 德洛斯桑托斯（Emilio de los Santos）1963-09-25：維基數據沒有接近的就任日（最接近 —）
+- americas2/do 里德·卡布拉爾（Donald Reid Cabral）1963-12-23：維基數據沒有接近的就任日（最接近 —）
+- americas2/do 加西亞－戈多伊（Héctor García-Godoy）1965-09-03：維基數據沒有接近的就任日（最接近 —）
+- americas2/do 馬胡盧塔（Jacobo Majluta）1982-07-04：維基數據沒有接近的就任日（最接近 —）
+- americas2/jm 布斯塔曼特（Alexander Bustamante）1962-08-06：維基數據沒有接近的就任日（最接近 1962-04-29）
+- americas2/jm 麥可·曼利（Michael Manley）1989-02-10：維基數據沒有接近的就任日（最接近 1972-03-02）
+- asia/cn 華國鋒（Hua Guofeng）1976-09-09：維基數據沒有接近的就任日（最接近 1976-10-07）
+- asia/cn 鄧小平（Deng Xiaoping）1978-12-18：維基數據沒有接近的就任日（最接近 1978-03-08）
+- asia/tw 蔣中正（Chiang Kai-shek）1945-10-25：維基數據沒有接近的就任日（最接近 1947-03-01）
+- asia/kr 李承晚（Syngman Rhee）1948-08-15：維基數據沒有接近的就任日（最接近 1948-07-24）
+- asia/kr 張勉（Chang Myon）1960-08-19：維基數據沒有接近的就任日（最接近 1956-05-15）
+- asia/kr 張都暎（Chang Do-yong）1961-05-16：維基數據沒有接近的就任日（最接近 1961-02-17）
+- asia/kr 朴正熙（Park Chung Hee）1961-07-03：維基數據沒有接近的就任日（最接近 1962-03-24）
+- asia/kr 朴正熙（Park Chung Hee）1972-11-21：維基數據沒有接近的就任日（最接近 1972-12-27）
+- asia/kr 高建（Goh Kun）2004-03-12：維基數據沒有接近的就任日（最接近 1997-03-04）
+- asia/kr 盧武鉉（Roh Moo-hyun）2004-05-14：維基數據沒有接近的就任日（最接近 2003-02-25）
+- asia/ph 馬可仕（Ferdinand Marcos）1972-09-21：維基數據沒有接近的就任日（最接近 1971-08-28）
+- asia/th 社尼·巴莫（Seni Pramoj）1945-09-17：維基數據沒有接近的就任日（最接近 1975-02-21）
+- asia/th 寬·阿派旺（Khuang Aphaiwong）1946-01-31：維基數據沒有接近的就任日（最接近 —）
+- asia/th 屏·春哈旺（Phin Choonhavan）1947-11-08：維基數據沒有接近的就任日（最接近 1948-05-18）
+- asia/th 寬·阿派旺（Khuang Aphaiwong）1947-11-10：維基數據沒有接近的就任日（最接近 —）
+- asia/th 沙立·他那叻（Sarit Thanarat）1957-09-16：維基數據沒有接近的就任日（最接近 1958-10-20）
+- asia/th 社尼·巴莫（Seni Pramoj）1976-04-20：維基數據沒有接近的就任日（最接近 1976-10-05）
+- asia/th 沙鄂·差羅如（Sangad Chaloryu）1977-10-20：維基數據沒有接近的就任日（最接近 1976-10-22）
+- asia/th 順通·空頌蓬（Sunthorn Kongsompong）1991-02-23：維基數據沒有接近的就任日（最接近 —）
+- asia/th 米猜·立初攀（Meechai Ruchuphan）1992-05-24：維基數據沒有接近的就任日（最接近 1992-06-28）
+- asia/th 齊猜·宛那沙田（Chitchai Wannasathit）2006-04-05：維基數據沒有接近的就任日（最接近 2005-03-11）
+- asia/th 塔克辛·欽那瓦（Thaksin Shinawatra）2006-05-23：維基數據沒有接近的就任日（最接近 2005-02-06）
+- asia/th 尼瓦探隆·汶頌派訕（Niwatthamrong Boonsongpaisan）2014-05-07：維基數據沒有接近的就任日（最接近 2013-06-30）
+- asia/th 帕拉育·詹歐差（Prayut Chan-o-cha）2014-05-22：維基數據沒有接近的就任日（最接近 2014-08-24）
+- asia/th 帕拉育·詹歐差（Prayut Chan-o-cha）2022-09-30：維基數據沒有接近的就任日（最接近 2023-11-29）
+- asia2/in 英迪拉·甘地（Indira Gandhi）1975-06-25：維基數據沒有接近的就任日（最接近 1975-11-30）
+- asia2/il 夏里特（Moshe Sharett）1953-12-07：維基數據沒有接近的就任日（最接近 1954-01-26）
+- asia2/il 夏隆（Ariel Sharon）2005-11-21：維基數據沒有接近的就任日（最接近 2003-02-28）
+- asia2/mn 貢嘎道爾吉（Sharavyn Gungaadorj）1990-03-21：維基數據沒有接近的就任日（最接近 —）
+- asia2/mn 巴雅爾（Sanjiin Bayar）2007-11-22：維基數據沒有接近的就任日（最接近 2009-10-29）
+- asia2/mn 額爾登巴特（Jargaltulgyn Erdenebat）2016-07-07：維基數據沒有接近的就任日（最接近 2016-06-08）
+- asia2/lk 唐·斯蒂芬·森納那亞克（D. S. Senanayake）1948-02-04：維基數據沒有接近的就任日（最接近 1947-10-14）
+- europe2/pt 阿爾梅達·伊·科斯塔（Vasco de Almeida e Costa）1976-06-23：維基數據沒有接近的就任日（最接近 1975-09-19）
+- europe2/cy 克萊里德斯（Glafcos Clerides）1974-07-23：維基數據沒有接近的就任日（最接近 1976-07-04）
+- europe2/cy 馬卡里奧斯三世（Makarios III）1974-12-07：維基數據沒有接近的就任日（最接近 1973-02-28）
+- europe2/cy 基普里亞努（Spyros Kyprianou）1977-08-03：維基數據沒有接近的就任日（最接近 1977-09-01）
+- europe2/si 佩特勒（Lojze Peterle）1991-06-25：維基數據沒有接近的就任日（最接近 1990-05-16）
+- europe2/si 沙雷茨（Marjan Šarec）2018-09-13：維基數據沒有接近的就任日（最接近 2018-08-17）
+- europe2/hr 屠吉曼（Franjo Tuđman）1991-06-25：維基數據沒有接近的就任日（最接近 —）
+- europe2/hr 馬特沙（Zlatko Mateša）1999-12-10：維基數據沒有接近的就任日（最接近 1995-11-07）
+- europe3/lv 戈德曼尼斯（Ivars Godmanis）1991-08-21：維基數據沒有接近的就任日（最接近 1990-05-07）
+- europe3/lt 什萊扎維丘斯（Adolfas Šleževičius）1993-03-31：維基數據沒有接近的就任日（最接近 1993-03-10）
+- europe3/lt 斯坦克維丘斯（Laurynas Stankevičius）1996-03-19：維基數據沒有接近的就任日（最接近 1996-02-15）
+- europe3/lt 帕克薩斯（Rolandas Paksas）1999-06-10：維基數據沒有接近的就任日（最接近 1999-05-18）
+- europe3/lt 布特克維丘斯（Algirdas Butkevičius）2012-12-13：維基數據沒有接近的就任日（最接近 2012-11-22）
+- europe3/lt 斯克維爾內利斯（Saulius Skvernelis）2016-12-13：維基數據沒有接近的就任日（最接近 2016-11-22）
+- europe3/lt 魯吉涅涅（Inga Ruginienė）2025-09-25：維基數據沒有接近的就任日（最接近 2025-08-26）
+- europe3/ro 喬治烏-德治（Gheorghe Gheorghiu-Dej）1947-12-30：維基數據沒有接近的就任日（最接近 1944-10-02）
+- europe3/ro 伊利埃斯庫（Ion Iliescu）1992-04-07：維基數據沒有接近的就任日（最接近 1990-06-20）
+- europe3/ro 弗克羅尤（Nicolae Văcăroiu）2007-04-20：維基數據沒有接近的就任日（最接近 2008-10-14）
+- europe3/ro 伯塞斯庫（Traian Băsescu）2007-05-23：維基數據沒有接近的就任日（最接近 2004-12-21）
+- europe3/ro 伯塞斯庫（Traian Băsescu）2012-08-27：維基數據沒有接近的就任日（最接近 2016-03-27）
+- europe3/bg 契爾文科夫（Valko Chervenkov）1949-07-02：維基數據沒有接近的就任日（最接近 1950-02-03）
+- europe3/bg 日夫科夫（Todor Zhivkov）1954-03-04：維基數據沒有接近的就任日（最接近 1949-05-27）
+- europe3/bg 姆拉德諾夫（Petar Mladenov）1989-11-10：維基數據沒有接近的就任日（最接近 1990-04-03）
+- g_balkan/by 庫茲涅佐夫（Vyacheslav Kuznetsov (politician)）1994-01-26：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/by 格里布（Myechyslaw Hryb）1994-01-28：維基數據沒有接近的就任日（最接近 1995-09-25）
+- g_balkan/md 斯涅古爾（Mircea Snegur）1991-08-27：維基數據沒有接近的就任日（最接近 1990-09-03）
+- g_balkan/rs 多龍斯基（Stevan Doronjski）1980-05-04：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 莫伊索夫（Lazar Mojsov）1980-10-20：維基數據沒有接近的就任日（最接近 1987-05-15）
+- g_balkan/rs 德拉戈薩瓦茨（Dušan Dragosavac）1981-10-20：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 里比契奇（Mitja Ribičič）1982-06-29：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 馬可維奇（Dragoslav Marković）1983-06-30：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 舒克里亞（Ali Šukrija）1984-06-26：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 扎爾科維奇（Vidoje Žarković）1985-06-25：維基數據沒有接近的就任日（最接近 1967-05-05）
+- g_balkan/rs 雷諾維察（Milanko Renovica）1986-06-28：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 克魯尼奇（Boško Krunić）1987-06-30：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 舒瓦爾（Stipe Šuvar）1988-06-30：維基數據沒有接近的就任日（最接近 —）
+- g_balkan/rs 喬維奇（Nebojša Čović）2003-03-12：維基數據沒有接近的就任日（最接近 2000-10-24）
+- g_balkan/rs 馬楚特（Đuro Macut）2026-09-27：維基數據沒有接近的就任日（最接近 2025-04-16）
+- g_balkan/ba 伊澤特貝戈維奇（Alija Izetbegović）1992-03-03：維基數據沒有接近的就任日（最接近 1990-12-20）
+- g_balkan/mk 克柳塞夫（Nikola Kljusev）1991-09-08：維基數據沒有接近的就任日（最接近 1991-01-27）
+- g_balkan/mk 茨爾文科夫斯基（Branko Crvenkovski）1992-09-04：維基數據沒有接近的就任日（最接近 2002-11-01）
+- g_balkan/xk 塔奇（Hashim Thaçi）2008-02-17：維基數據沒有接近的就任日（最接近 2008-01-09）
+- g_cafrica/cd 卡薩武布（Joseph Kasa-Vubu）1960-09-05：維基數據沒有接近的就任日（最接近 1960-07-01）
+- g_cafrica/cd 莫布杜（Mobutu Sese Seko）1967-05-20：維基數據沒有接近的就任日（最接近 1967-09-11）
+- g_cafrica/cd 約瑟夫·卡比拉（Joseph Kabila）2002-03-31：維基數據沒有接近的就任日（最接近 2001-01-26）
+- g_cafrica/cg 恩古瓦比（Marien Ngouabi）1969-12-31：維基數據沒有接近的就任日（最接近 1968-12-31）
+- g_cafrica/cg 薩蘇-恩格索（Denis Sassou Nguesso）1992-03-15：維基數據沒有接近的就任日（最接近 1997-10-25）
+- g_cafrica/ga 奧瑪·邦戈（Omar Bongo）1968-03-12：維基數據沒有接近的就任日（最接近 1967-12-02）
+- g_cafrica/ga 迪文吉（Didjob Divungi Di Ndinge）2009-05-06：維基數據沒有接近的就任日（最接近 2009-06-08）
+- g_cafrica/ga 奧利吉·恩圭瑪（Brice Oligui Nguema）2025-03-04：維基數據沒有接近的就任日（最接近 2023-09-04）
+- g_cafrica/ga 奧利吉·恩圭瑪（Brice Oligui Nguema）2025-06-23：維基數據沒有接近的就任日（最接近 2023-09-04）
+- g_cafrica/gq 馬西亞斯·恩圭瑪（Francisco Macías Nguema）1970-07-07：維基數據沒有接近的就任日（最接近 1968-10-12）
+- g_cafrica/gq 奧比昂（Teodoro Obiang Nguema Mbasogo）1982-10-12：維基數據沒有接近的就任日（最接近 1979-08-03）
+- g_cafrica/gq 奧比昂（Teodoro Obiang Nguema Mbasogo）1987-10-11：維基數據沒有接近的就任日（最接近 1993-12-22）
+- g_cafrica/cm 阿希喬（Ahmadou Ahidjo）1966-09-01：維基數據沒有接近的就任日（最接近 1969-09-06）
+- g_cafrica/cm 比亞（Paul Biya）1985-03-24：維基數據沒有接近的就任日（最接近 1982-11-06）
+- g_cafrica/cf 科林巴（André Kolingba）1985-09-21：維基數據沒有接近的就任日（最接近 1981-09-01）
+- g_cafrica/cf 博齊澤（François Bozizé）2005-06-11：維基數據沒有接近的就任日（最接近 2003-03-15）
+- g_cafrica/cf 圖瓦德拉（Faustin-Archange Touadéra）2018-11-08：維基數據沒有接近的就任日（最接近 2016-03-30）
+- g_cafrica/cf 圖瓦德拉（Faustin-Archange Touadéra）2021-03-30：維基數據沒有接近的就任日（最接近 2016-03-30）
+- g_cafrica/td 哈布雷（Hissène Habré）1984-06-24：維基數據沒有接近的就任日（最接近 1982-06-07）
+- g_cafrica/td 代比（Idriss Déby）1991-02-28：維基數據沒有接近的就任日（最接近 1990-12-02）
+- g_cafrica/td 馬哈馬特·代比（Mahamat Déby）2024-05-23：維基數據沒有接近的就任日（最接近 2021-04-20）
+- g_cafrica/st 特羅瓦達（Miguel Trovoada）1994-01-01：維基數據沒有接近的就任日（最接近 1995-08-21）
+- g_cafrica/st 維拉·諾瓦（Carlos Vila Nova）2026-01-01：維基數據沒有接近的就任日（最接近 2021-10-02）
+- g_camerica/gt 勞赫魯德（Kjell Eugenio Laugerud García）1974-07-01：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/gt 盧卡斯·加西亞（Fernando Romeo Lucas García）1978-07-01：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/hn 葉南德茲（Juan Orlando Hernández）2018-01-27：維基數據沒有接近的就任日（最接近 2014-01-27）
+- g_camerica/sv 革命政府委員會（Revolutionary Council of Government (El Salvador)）1948-12-14：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 奧索里奧（Óscar Osorio）1950-09-14：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 萊穆斯（José María Lemus）1956-09-14：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 政府委員會（Junta of Government (El Salvador)）1960-10-26：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 文武執政團（Civic-Military Directory）1961-01-25：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 科爾東（Eusebio Rodolfo Cordón Cea）1962-01-25：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 里維拉（Julio Adalberto Rivera Carballo）1962-07-01：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 羅梅羅（Carlos Humberto Romero）1977-07-01：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 革命政府委員會（Revolutionary Government Junta of El Salvador）1979-10-15：維基數據沒有接近的就任日（最接近 —）
+- g_camerica/sv 杜阿爾特（José Napoleón Duarte）1980-12-13：維基數據沒有接近的就任日（最接近 1984-06-01）
+- g_camerica/sv 布格磊（Nayib Bukele）2021-05-01：維基數據沒有接近的就任日（最接近 2019-06-01）
+- g_camerica/ni 奧蒂嘉（Daniel Ortega）1979-07-18：維基數據沒有接近的就任日（最接近 1985-01-10）
+- g_camerica/bz 普萊斯（George Cadle Price）1981-09-21：維基數據沒有接近的就任日（最接近 1989-09-07）
+- g_camerica/tt 錢伯斯（George Chambers）1981-03-29：維基數據沒有接近的就任日（最接近 —）
+- g_carib/bb 伯納德·聖約翰（Harold Bernard St. John）1985-03-11：維基數據沒有接近的就任日（最接近 —）
+- g_carib/lc 約翰·康普頓（John Compton）1982-05-03：維基數據沒有接近的就任日（最接近 1982-11-03）
+- g_carib/lc 史蒂芬森·金恩（Stephenson King）2007-09-07：維基數據沒有接近的就任日（最接近 2007-05-01）
+- g_carib/gd 伯納德·科爾德（Bernard Coard）1983-10-14：維基數據沒有接近的就任日（最接近 —）
+- g_carib/gd 保羅·斯昆（Paul Scoon）1983-10-31：維基數據沒有接近的就任日（最接近 1978-09-30）
+- g_carib/vc 戈德溫·傅萊迪（Godwin Friday）2025-11-28：維基數據沒有接近的就任日（最接近 —）
+- g_casia/kz 托卡耶夫（Kassym-Jomart Tokayev）2022-04-26：維基數據沒有接近的就任日（最接近 2022-01-28）
+- g_casia/uz 卡里莫夫（Islam Karimov）2007-12-23：維基數據沒有接近的就任日（最接近 1991-09-01）
+- g_casia/uz 米爾濟約耶夫（Shavkat Mirziyoyev）2023-07-09：維基數據沒有接近的就任日（最接近 2020-01-01）
+- g_casia/kg 阿卡耶夫（Askar Akayev）1991-08-31：維基數據沒有接近的就任日（最接近 1990-10-27）
+- g_casia/tj 拉赫蒙（Emomali Rahmon）1992-11-20：維基數據沒有接近的就任日（最接近 1994-11-19）
+- g_casia/tm 尼亞佐夫（Saparmurat Niyazov）1991-10-27：維基數據沒有接近的就任日（最接近 1990-10-27）
+- g_casia/tm 古爾班古力·別爾德穆哈梅多夫（Gurbanguly Berdimuhamedow）2013-08-13：維基數據沒有接近的就任日（最接近 2007-02-14）
+- g_casia/ge 約瑟利亞尼（Jaba Ioseliani）1992-01-06：維基數據沒有接近的就任日（最接近 —）
+- g_casia/ge 謝瓦納茲（Eduard Shevardnadze）1992-03-10：維基數據沒有接近的就任日（最接近 1991-11-19）
+- g_casia/ge 謝瓦納茲（Eduard Shevardnadze）1992-11-06：維基數據沒有接近的就任日（最接近 1993-08-06）
+- g_casia/ge 伊萬尼什維利（Bidzina Ivanishvili）2013-11-17：維基數據沒有接近的就任日（最接近 2012-10-25）
+- g_casia/ge 科巴希澤（Irakli Kobakhidze）2024-11-28：維基數據沒有接近的就任日（最接近 2024-02-08）
+- g_casia/am 特爾-彼得羅相（Levon Ter-Petrosyan）1991-09-21：維基數據沒有接近的就任日（最接近 1991-11-11）
+- g_casia/am 科恰良（Robert Kocharyan）1998-02-03：維基數據沒有接近的就任日（最接近 1998-04-09）
+- g_casia/az 穆塔利博夫（Ayaz Mutallibov）1991-10-18：維基數據沒有接近的就任日（最接近 1992-05-14）
+- g_eafrica/et 門格斯圖（Mengistu Haile Mariam）1987-09-10：維基數據沒有接近的就任日（最接近 1983-06-06）
+- g_eafrica/et 阿比（Abiy Ahmed）2019-12-01：維基數據沒有接近的就任日（最接近 2018-04-02）
+- g_eafrica/so 舍馬克（Abdirashid Shermarke）1967-06-10：維基數據沒有接近的就任日（最接近 1967-07-06）
+- g_eafrica/so 西亞德·巴雷（Siad Barre）1976-07-01：維基數據沒有接近的就任日（最接近 1974-06-12）
+- g_eafrica/so 阿里·馬赫迪·穆罕默德（Ali Mahdi Muhammad）1991-01-26：維基數據沒有接近的就任日（最接近 —）
+- g_eafrica/so 阿里·馬赫迪·穆罕默德（Ali Mahdi Muhammad）1997-01-03：維基數據沒有接近的就任日（最接近 —）
+- g_eafrica/ke 喬莫·肯亞塔（Jomo Kenyatta）1963-12-12：維基數據沒有接近的就任日（最接近 1964-12-12）
+- g_eafrica/ke 喬莫·肯亞塔（Jomo Kenyatta）1969-10-30：維基數據沒有接近的就任日（最接近 1964-12-12）
+- g_eafrica/ke 莫伊（Daniel arap Moi）1978-11-08：維基數據沒有接近的就任日（最接近 1978-08-22）
+- g_eafrica/ke 烏胡魯·肯亞塔（Uhuru Kenyatta）2016-09-08：維基數據沒有接近的就任日（最接近 2013-04-09）
+- g_eafrica/ug 奧博特（Milton Obote）1962-10-09：維基數據沒有接近的就任日（最接近 1962-04-30）
+- g_eafrica/ug 奧博特（Milton Obote）1966-04-15：維基數據沒有接近的就任日（最接近 1966-03-02）
+- g_eafrica/tz 尼雷爾（Julius Nyerere）1961-12-09：維基數據沒有接近的就任日（最接近 1961-05-01）
+- g_eafrica/tz 卡瓦瓦（Rashidi Kawawa）1962-01-22：維基數據沒有接近的就任日（最接近 1972-02-17）
+- g_eafrica/tz 尼雷爾（Julius Nyerere）1977-02-05：維基數據沒有接近的就任日（最接近 1984-11-12）
+- g_eafrica/rw 卡伊班達（Grégoire Kayibanda）1962-07-01：維基數據沒有接近的就任日（最接近 1961-10-26）
+- g_eafrica/rw 卡加梅（Paul Kagame）2000-03-23：維基數據沒有接近的就任日（最接近 2000-04-22）
+- g_eafrica/bi 穆希爾瓦（André Muhirwa）1962-07-01：維基數據沒有接近的就任日（最接近 1961-10-20）
+- g_eafrica/bi 恩蒂班通加尼亞（Sylvestre Ntibantunganya）1994-10-01：維基數據沒有接近的就任日（最接近 1994-04-06）
+- g_eafrica/bi 恩庫倫齊扎（Pierre Nkurunziza）2015-08-20：維基數據沒有接近的就任日（最接近 2005-08-26）
+- g_easia/mm 吳努（U Nu）1957-03-01：維基數據沒有接近的就任日（最接近 1948-01-04）
+- g_easia/mm 吳努（U Nu）1960-04-04：維基數據沒有接近的就任日（最接近 1948-01-04）
+- g_easia/mm 盛倫（Sein Lwin）1988-07-26：維基數據沒有接近的就任日（最接近 —）
+- g_easia/mm 埃戈（Aye Ko）1988-08-12：維基數據沒有接近的就任日（最接近 —）
+- g_easia/mm 敏昂萊（Min Aung Hlaing）2026-04-10：維基數據沒有接近的就任日（最接近 2024-07-22）
+- g_easia/mm 敏昂萊（Min Aung Hlaing）2026-09-20：維基數據沒有接近的就任日（最接近 2024-07-22）
+- g_easia/vn 黎筍（Lê Duẩn）1969-09-02：維基數據沒有接近的就任日（最接近 1960-09-10）
+- g_easia/vn 阮文靈（Nguyễn Văn Linh）1986-12-18：維基數據沒有接近的就任日（最接近 —）
+- g_easia/la 梭發那·富馬（Souvanna Phouma）1953-10-22：維基數據沒有接近的就任日（最接近 1951-11-21）
+- g_easia/la 卡代·敦·沙索里（Katay Don Sasorith）1954-10-25：維基數據沒有接近的就任日（最接近 —）
+- g_easia/la 培·薩納尼空（Phoui Sananikone）1958-08-17：維基數據沒有接近的就任日（最接近 —）
+- g_easia/la 孫通·巴坦馬旺（Sounthone Pathammavong）1959-12-31：維基數據沒有接近的就任日（最接近 —）
+- g_easia/la 庫·阿派（Kou Abhay）1960-01-07：維基數據沒有接近的就任日（最接近 —）
+- g_easia/la 宋沙尼·翁戈拉塔納（Somsanith Vongkotrattana）1960-06-03：維基數據沒有接近的就任日（最接近 —）
+- g_easia/kh 施亞努（Norodom Sihanouk）1953-11-09：維基數據沒有接近的就任日（最接近 1954-04-07）
+- g_easia/kh 施亞努（Norodom Sihanouk）1955-03-02：維基數據沒有接近的就任日（最接近 1955-10-03）
+- g_easia/kh 龍諾（Lon Nol）1970-03-18：維基數據沒有接近的就任日（最接近 1969-08-14）
+- g_easia/kh 蘇甘·科伊（Peter Khoy Saukam）1975-04-01：維基數據沒有接近的就任日（最接近 —）
+- g_easia/kh 波布（Pol Pot）1975-04-17：維基數據沒有接近的就任日（最接近 1976-04-14）
+- g_easia/kh 韓桑林（Heng Samrin）1979-01-07：維基數據沒有接近的就任日（最接近 —）
+- g_easia/kh 洪森（Hun Sen）1991-10-17：維基數據沒有接近的就任日（最接近 1993-09-21）
+- g_easia/kh 拉那烈（Norodom Ranariddh）1993-07-02：維基數據沒有接近的就任日（最接近 1993-09-24）
+- g_easia/kh 洪森（Hun Sen）1997-07-06：維基數據沒有接近的就任日（最接近 1998-11-30）
+- g_micro1/li 基伯（Walter Kieber）1974-03-27：維基數據沒有接近的就任日（最接近 —）
+- g_micro1/ad 洛佩斯·阿格拉斯（Pere López Agràs）2011-04-28：維基數據沒有接近的就任日（最接近 2009-06-08）
+- g_micro1/ad 薩博亞（Gilbert Saboya Sunyé）2015-03-23：維基數據沒有接近的就任日（最接近 2017-07-17）
+- g_micro1/ad 馬蒂（Antoni Martí）2015-04-01：維基數據沒有接近的就任日（最接近 2011-05-12）
+- g_micro1/sm 比吉（Federico Bigi）1957-10-11：維基數據查不到這個人
+- g_micro1/sm 吉龍齊（Giancarlo Ghironzi）1972-01-17：維基數據沒有接近的就任日（最接近 1969-10-01）
+- g_micro1/sm 貝爾蒂（Gian Luigi Berti）1973-03-27：維基數據沒有接近的就任日（最接近 1988-10-08）
+- g_micro1/sm 吉龍齊（Giancarlo Ghironzi）1976-03-11：維基數據沒有接近的就任日（最接近 1969-10-01）
+- g_micro1/sm 雷菲（Giordano Bruno Reffi）1978-07-18：維基數據查不到這個人
+- g_micro1/sm 加蒂（Gabriele Gatti）1986-07-26：維基數據沒有接近的就任日（最接近 2011-10-01）
+- g_micro1/sm 莫里（Romeo Morri）2002-05-21：維基數據沒有接近的就任日（最接近 1992-10-01）
+- g_micro1/sm 卡薩利（Augusto Casali）2002-06-25：維基數據查不到這個人
+- g_micro1/sm 貝拉爾迪（Fabio Berardi）2003-12-15：維基數據沒有接近的就任日（最接近 2001-04-01）
+- g_micro1/sm 穆拉羅尼（Antonella Mularoni）2008-12-03：維基數據沒有接近的就任日（最接近 2013-04-01）
+- g_micro1/va 馬塞拉（Benedetto Aloisi Masella）1958-10-09：維基數據沒有接近的就任日（最接近 1948-06-21）
+- g_micro1/va 馬塞拉（Benedetto Aloisi Masella）1963-06-03：維基數據沒有接近的就任日（最接近 1948-06-21）
+- g_micro1/va 維略（Jean-Marie Villot）1978-08-06：維基數據沒有接近的就任日（最接近 1969-05-02）
+- g_micro1/va 維略（Jean-Marie Villot）1978-09-28：維基數據沒有接近的就任日（最接近 1969-05-02）
+- g_micro1/va 馬丁內斯·索馬洛（Eduardo Martínez Somalo）2005-04-02：維基數據沒有接近的就任日（最接近 1993-04-05）
+- g_micro1/va 貝爾托內（Tarcisio Bertone）2013-02-28：維基數據沒有接近的就任日（最接近 2008-05-10）
+- g_micro1/va 法雷爾（Kevin Farrell）2025-04-21：維基數據沒有接近的就任日（最接近 2019-02-14）
+- g_micro1/pg 溫蒂（Paias Wingti）1985-11-21：維基數據沒有接近的就任日（最接近 —）
+- g_micro1/pg 納馬柳（Rabbie Namaliu）1988-07-04：維基數據沒有接近的就任日（最接近 —）
+- g_micro1/pg 溫蒂（Paias Wingti）1992-07-17：維基數據沒有接近的就任日（最接近 —）
+- g_micro1/pg 索馬雷（Michael Somare）2011-01-17：維基數據沒有接近的就任日（最接近 2002-08-05）
+- g_micro1/fj 加尼勞（Penaia Ganilau）1987-05-14：維基數據沒有接近的就任日（最接近 1987-12-08）
+- g_micro1/fj 蘭布卡（Sitiveni Rabuka）1987-09-25：維基數據沒有接近的就任日（最接近 1992-06-02）
+- g_micro1/fj 馬拉（Kamisese Mara）2000-05-27：維基數據沒有接近的就任日（最接近 1994-01-18）
+- g_micro1/fj 恩加拉塞（Laisenia Qarase）2000-07-04：維基數據沒有接近的就任日（最接近 2001-03-16）
+- g_micro1/fj 拜尼馬拉馬（Frank Bainimarama）2014-09-22：維基數據沒有接近的就任日（最接近 2016-09-09）
+- g_micro1/sb 西庫阿（Derek Sikua）2007-12-20：維基數據沒有接近的就任日（最接近 —）
+- g_micro1/vu 納塔佩（Edward Natapei）2001-04-13：維基數據沒有接近的就任日（最接近 1999-03-02）
+- g_micro1/vu 納塔佩（Edward Natapei）2008-09-22：維基數據沒有接近的就任日（最接近 2011-06-16）
+- g_micro1/vu 沃霍爾（Serge Vohor）2009-11-27：維基數據沒有接近的就任日（最接近 2011-04-24）
+- g_micro1/vu 納塔佩（Edward Natapei）2009-12-05：維基數據沒有接近的就任日（最接近 2011-06-16）
+- g_micro1/vu 基爾曼（Sato Kilman）2023-09-04：維基數據沒有接近的就任日（最接近 2022-11-04）
+- g_micro1/vu 薩爾瓦伊（Charlot Salwai）2023-10-06：維基數據沒有接近的就任日（最接近 2016-02-11）
+- g_micro1/vu 納帕特（Jotham Napat）2025-02-11：維基數據沒有接近的就任日（最接近 —）
+- g_mideast/iq 費瑟二世（Faisal II）1953-05-02：維基數據沒有接近的就任日（最接近 1939-04-04）
+- g_mideast/iq 布瑞默（Paul Bremer）2003-05-12：維基數據沒有接近的就任日（最接近 1986-10-16）
+- g_mideast/iq 阿拉威（Ayad Allawi）2004-06-28：維基數據沒有接近的就任日（最接近 2004-06-01）
+- g_mideast/sy 希沙克利（Adib Shishakli）1951-12-02：維基數據沒有接近的就任日（最接近 1953-07-19）
+- g_mideast/sy 庫茲巴里（Maamun al-Kuzbari）1954-02-25：維基數據沒有接近的就任日（最接近 1953-10-24）
+- g_mideast/sy 盧艾·阿塔西（Lu'ay al-Atassi）1963-03-08：維基數據沒有接近的就任日（最接近 —）
+- g_mideast/sy 阿明·哈菲茲（Amin al-Hafiz）1963-07-27：維基數據沒有接近的就任日（最接近 1964-10-04）
+- g_mideast/sy 賈迪德（Salah Jadid）1966-02-23：維基數據沒有接近的就任日（最接近 —）
+- g_mideast/jo 納伊夫（Prince Nayef bin Abdullah）1951-07-20：維基數據沒有接近的就任日（最接近 —）
+- g_mideast/jo 塔拉勒（Talal of Jordan）1951-09-05：維基數據沒有接近的就任日（最接近 1951-07-20）
+- g_mideast/lb 謝哈布（Fouad Chehab）1952-09-18：維基數據沒有接近的就任日（最接近 1958-09-23）
+- g_mideast/lb 米卡提（Najib Mikati）2022-10-31：維基數據沒有接近的就任日（最接近 2021-09-10）
+- g_mideast/kw 阿卜杜拉·薩利姆（Abdullah Al-Salim Al-Sabah）1961-06-19：維基數據沒有接近的就任日（最接近 1962-01-17）
+- g_mideast/qa 艾哈邁德·本·阿里（Ahmad bin Ali Al Thani）1971-09-03：維基數據沒有接近的就任日（最接近 1960-10-24）
+- g_mideast/bh 伊薩（Isa bin Salman Al Khalifa）1971-08-15：維基數據沒有接近的就任日（最接近 1961-12-16）
+- g_nafrica/ma 穆罕默德五世（Muhammad V of Morocco）1956-03-02：維基數據沒有接近的就任日（最接近 1955-11-16）
+- g_nafrica/dz 班貝拉（Ahmed Ben Bella）1962-09-27：維基數據沒有接近的就任日（最接近 1963-04-11）
+- g_nafrica/dz 布邁丁（Houari Boumédiène）1976-12-10：維基數據沒有接近的就任日（最接近 1973-09-05）
+- g_nafrica/dz 澤魯阿勒（Liamine Zéroual）1994-01-31：維基數據沒有接近的就任日（最接近 1993-07-10）
+- g_nafrica/tn 賽義德（Kais Saied）2021-07-25：維基數據沒有接近的就任日（最接近 2019-10-23）
+- g_nafrica/ly 賈利勒（Mustafa Abdul Jalil）2011-08-23：維基數據沒有接近的就任日（最接近 —）
+- g_nafrica/ly 基卜（Abdurrahim El-Keib）2012-08-08：維基數據沒有接近的就任日（最接近 2011-11-24）
+- g_nafrica/sd 阿扎里（Ismail al-Azhari）1956-01-01：維基數據沒有接近的就任日（最接近 —）
+- g_nafrica/sd 哈利勒（Abdallah Khalil）1956-07-05：維基數據沒有接近的就任日（最接近 —）
+- g_nafrica/sd 馬哈古卜（Muhammad Ahmad Mahgoub）1965-06-10：維基數據沒有接近的就任日（最接近 —）
+- g_nafrica/sd 馬哈古卜（Muhammad Ahmad Mahgoub）1967-05-18：維基數據沒有接近的就任日（最接近 —）
+- g_nafrica/ss 基爾（Salva Kiir）2011-07-09：維基數據沒有接近的就任日（最接近 2005-08-11）
+- g_nafrica/mr 塔亞（Maaouya Ould Sid'Ahmed Taya）1992-04-18：維基數據沒有接近的就任日（最接近 1984-12-12）
+- g_pacific/ws 馬塔阿法·穆利努烏二世（Fiamē Mataʻafa Faumuina Mulinuʻu II）1962-01-01：維基數據沒有接近的就任日（最接近 1959-10-01）
+- g_pacific/ws 瓦艾·科洛內（Vaʻai Kolone）1982-04-13：維基數據沒有接近的就任日（最接近 —）
+- g_pacific/ws 阿萊薩納（Tofilau Eti Alesana）1982-12-31：維基數據沒有接近的就任日（最接近 1988-04-08）
+- g_pacific/ws 瓦艾·科洛內（Vaʻai Kolone）1985-12-30：維基數據沒有接近的就任日（最接近 —）
+- g_pacific/ws 菲婭梅·娜奧米·馬塔阿法（Fiamē Naomi Mataʻafa）2025-01-15：維基數據沒有接近的就任日（最接近 2021-05-24）
+- g_pacific/ws 菲婭梅·娜奧米·馬塔阿法（Fiamē Naomi Mataʻafa）2025-05-30：維基數據沒有接近的就任日（最接近 2021-05-24）
+- g_pacific/to 陶法阿豪·圖普四世（Tāufaʻāhau Tupou IV）1970-06-04：維基數據沒有接近的就任日（最接近 1965-12-16）
+- g_pacific/to 瓦伊普盧（Samiu Vaipulu）2024-12-09：維基數據沒有接近的就任日（最接近 2022-03-28）
+- g_pacific/ki 奧諾里奧（Rota Onorio）1982-12-10：維基數據沒有接近的就任日（最接近 —）
+- g_pacific/ki 塔穆埃拉（Tekiree Tamuera）1994-05-24：維基數據沒有接近的就任日（最接近 —）
+- g_pacific/pw 中村國雄（Kuniwo Nakamura）1994-10-01：維基數據沒有接近的就任日（最接近 1993-01-01）
+- g_pacific/mh 阿瑪塔·卡布亞（Amata Kabua）1986-10-21：維基數據沒有接近的就任日（最接近 1979-11-17）
+- g_pacific/fm 中山托西沃（Tosiwo Nakayama）1986-11-03：維基數據沒有接近的就任日（最接近 1979-05-11）
+- g_safrica/zm 卡翁達（Kenneth Kaunda）1972-12-08：維基數據沒有接近的就任日（最接近 1970-09-08）
+- g_safrica/mw 賓古·瓦·穆塔里卡（Bingu wa Mutharika）2005-02-01：維基數據沒有接近的就任日（最接近 2004-05-24）
+- g_safrica/mz 莫三比克解放陣線政治局（Political Bureau of the Central Committee of FRELIMO）1986-10-19：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/mz 希薩諾（Joaquim Chissano）1990-12-01：維基數據沒有接近的就任日（最接近 1986-11-06）
+- g_safrica/mg 齊拉納納（Philibert Tsiranana）1960-06-26：維基數據沒有接近的就任日（最接近 1959-05-01）
+- g_safrica/mg 拉齊拉卡（Didier Ratsiraka）1975-12-30：維基數據沒有接近的就任日（最接近 1975-06-15）
+- g_safrica/mg 拉齊拉卡（Didier Ratsiraka）1992-01-12：維基數據沒有接近的就任日（最接近 1997-02-09）
+- g_safrica/mg 拉瓦盧馬納納（Marc Ravalomanana）2002-07-05：維基數據沒有接近的就任日（最接近 2002-05-06）
+- g_safrica/mg 恩察伊（Christian Ntsay）2023-09-09：維基數據沒有接近的就任日（最接近 2018-06-06）
+- g_safrica/mg 理查·拉瓦盧馬納納（Richard Ravalomanana）2023-10-27：維基數據沒有接近的就任日（最接近 2019-01-24）
+- g_safrica/ls 喬納森（Leabua Jonathan）1966-10-04：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 喬納森（Leabua Jonathan）1970-01-30：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 萊漢亞（Justin Lekhanya）1986-01-20：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 拉馬埃馬（Elias Phisoana Ramaema）1991-05-02：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 莫赫勒（Ntsu Mokhehle）1993-04-02：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 莫赫勒（Ntsu Mokhehle）1994-09-14：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 莫赫勒（Ntsu Mokhehle）1997-06-07：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/ls 莫西西利（Pakalitha Mosisili）2012-02-28：維基數據沒有接近的就任日（最接近 2015-03-17）
+- g_safrica/sz 索布札二世（Sobhuza II）1968-09-06：維基數據沒有接近的就任日（最接近 1899-12-10）
+- g_safrica/sz 澤莉薇王太后（Dzeliwe）1982-08-21：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/sz 恩通比王太后（Ntfombi）1983-08-10：維基數據沒有接近的就任日（最接近 —）
+- g_safrica/km 卓哈爾（Said Mohamed Djohar）1990-03-20：維基數據沒有接近的就任日（最接近 1989-11-27）
+- g_safrica/km 塔基（Mohamed Taki Abdoulkarim）1995-10-02：維基數據沒有接近的就任日（最接近 1996-03-25）
+- g_safrica/km 阿札利（Azali Assoumani）2002-05-26：維基數據沒有接近的就任日（最接近 2001-05-26）
+- g_safrica/km 阿札利（Azali Assoumani）2019-04-03：維基數據沒有接近的就任日（最接近 2019-05-26）
+- g_safrica/sc 勒內（France-Albert René）1993-07-23：維基數據沒有接近的就任日（最接近 1977-06-05）
+- g_safrica/sc 米歇爾（James Michel）2004-07-14：維基數據沒有接近的就任日（最接近 2004-04-16）
+- g_samerica/ec 卡洛斯·曼切諾（Carlos Mancheno Cajas）1947-08-23：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 馬里亞諾·蘇亞雷斯（Mariano Suárez）1947-09-02：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 卡洛斯·胡利奧·阿羅塞梅納·托拉（Carlos Julio Arosemena Tola）1947-09-17：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 何塞·瑪麗亞·貝拉斯科·伊瓦拉（José María Velasco Ibarra）1952-09-01：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 卡米洛·龐塞·恩里克斯（Camilo Ponce Enríquez (politician)）1956-09-01：維基數據沒有接近的就任日（最接近 1956-08-10）
+- g_samerica/ec 何塞·瑪麗亞·貝拉斯科·伊瓦拉（José María Velasco Ibarra）1960-09-01：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 拉蒙·卡斯特羅·希洪（Ramón Castro Jijón）1963-07-11：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 克萊門特·耶羅維（Clemente Yerovi）1966-03-29：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 何塞·瑪麗亞·貝拉斯科·伊瓦拉（José María Velasco Ibarra）1968-09-01：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 何塞·瑪麗亞·貝拉斯科·伊瓦拉（José María Velasco Ibarra）1970-06-22：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 吉列爾莫·羅德里格斯·拉拉（Guillermo Rodríguez (politician)）1972-02-15：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 阿爾弗雷多·波維達（Alfredo Poveda）1976-01-11：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ec 哈米爾·馬瓦德（Jamil Mahuad）1998-08-10：維基數據沒有接近的就任日（最接近 1997-08-10）
+- g_samerica/bo 埃爾南·西萊斯·蘇亞索（Hernán Siles Zuazo）1952-04-11：維基數據沒有接近的就任日（最接近 1956-08-06）
+- g_samerica/bo 雷內·巴里恩托斯（René Barrientos）1964-11-04：維基數據沒有接近的就任日（最接近 1964-08-06）
+- g_samerica/bo 軍事執政團（Junta of Commanders of the Armed Forces 1970 (Bolivia)）1970-10-06：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/bo 軍事執政團（Junta of Commanders of the Armed Forces 1981 (Bolivia)）1981-08-04：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/bo 軍事執政團（Junta of Commanders of the Armed Forces 1982 (Bolivia)）1982-07-19：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/gy 富比士·伯納姆（Forbes Burnham）1968-12-16：維基數據沒有接近的就任日（最接近 1966-05-26）
+- g_samerica/gy 切迪·賈根（Cheddi Jagan）1992-10-09：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/sr 亨克·阿龍（Henck Arron）1975-11-25：維基數據沒有接近的就任日（最接近 1973-12-24）
+- g_samerica/sr 德西·鮑特瑟（Dési Bouterse）1980-02-25：維基數據沒有接近的就任日（最接近 2010-08-12）
+- g_samerica/cu 菲德爾·卡斯楚（Fidel Castro）1959-01-01：維基數據沒有接近的就任日（最接近 1959-02-16）
+- g_samerica/ht 萊昂·岡塔夫（Léon Cantave）1957-04-02：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 行政政府委員會（Executive Government Council (Haiti)）1957-04-06：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 萊昂·岡塔夫（Léon Cantave）1957-05-20：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 普羅斯珀·阿夫里爾（Prosper Avril）1988-09-17：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 拉烏爾·塞德拉斯（Raoul Cédras）1991-09-29：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 埃文斯·保羅（Evans Paul）2016-02-07：維基數據沒有接近的就任日（最接近 2015-01-16）
+- g_samerica/ht 克勞德·約瑟夫（Claude Joseph）2021-07-07：維基數據沒有接近的就任日（最接近 2021-04-14）
+- g_samerica/ht 過渡總統委員會（Transitional Presidential Council）2024-04-25：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 艾德加·勒布朗（Edgard Leblanc Fils）2024-04-30：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 萊斯利·伏爾泰（Leslie Voltaire）2024-10-07：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 弗里茨·尚（Fritz Jean）2025-03-07：維基數據沒有接近的就任日（最接近 2016-02-26）
+- g_samerica/ht 洛朗·聖西爾（Laurent Saint-Cyr）2025-08-07：維基數據沒有接近的就任日（最接近 —）
+- g_samerica/ht 亞利克斯·迪迪耶·菲斯-艾梅（Alix Didier Fils-Aimé）2026-02-07：維基數據沒有接近的就任日（最接近 2024-11-11）
+- g_sasia/pk 利雅卡特·阿里·汗（Liaquat Ali Khan）1948-09-11：維基數據沒有接近的就任日（最接近 1947-08-15）
+- g_sasia/pk 古拉姆·穆罕默德（Malik Ghulam Muhammad）1953-04-17：維基數據沒有接近的就任日（最接近 1951-10-17）
+- g_sasia/pk 齊亞·哈克（Zia-ul-Haq）1977-07-05：維基數據沒有接近的就任日（最接近 1978-01-14）
+- g_sasia/bd 塔朱丁·艾哈邁德（Tajuddin Ahmad）1971-12-16：維基數據沒有接近的就任日（最接近 1971-04-11）
+- g_sasia/bd 艾爾沙德（Hussain Muhammad Ershad）1982-03-24：維基數據沒有接近的就任日（最接近 1983-12-11）
+- g_sasia/bd 哈比布爾·拉赫曼（Muhammad Habibur Rahman）1996-03-30：維基數據沒有接近的就任日（最接近 1995-02-01）
+- g_sasia/bd 拉蒂夫爾·拉赫曼（Latifur Rahman）2001-07-15：維基數據沒有接近的就任日（最接近 2000-01-01）
+- g_sasia/bd 瓦克爾-烏茲-扎曼（Waker-Uz-Zaman）2024-08-05：維基數據沒有接近的就任日（最接近 2024-06-23）
+- g_sasia/np 帕德瑪·沙姆謝爾·拉納（Padma Shumsher Jung Bahadur Rana）1945-11-29：維基數據沒有接近的就任日（最接近 —）
+- g_sasia/np 特里布萬國王（Tribhuvan of Nepal）1952-08-14：維基數據沒有接近的就任日（最接近 1951-02-18）
+- g_sasia/np 馬亨德拉國王（Mahendra of Nepal）1955-04-14：維基數據沒有接近的就任日（最接近 1955-03-13）
+- g_sasia/np 坦卡·普拉薩德·阿查里雅（Tanka Prasad Acharya）1956-01-27：維基數據沒有接近的就任日（最接近 —）
+- g_sasia/np 昆瓦爾·因德拉吉特·辛格（Kunwar Indrajit Singh）1957-07-26：維基數據沒有接近的就任日（最接近 —）
+- g_sasia/np 馬亨德拉國王（Mahendra of Nepal）1957-11-15：維基數據沒有接近的就任日（最接近 1955-03-13）
+- g_sasia/np 蘇巴爾納·沙姆謝爾·拉納（Subarna Shamsher Rana）1958-05-15：維基數據沒有接近的就任日（最接近 —）
+- g_sasia/np 畢什韋什瓦爾·柯伊拉臘（B. P. Koirala）1959-05-27：維基數據沒有接近的就任日（最接近 —）
+- g_sasia/np 馬亨德拉國王（Mahendra of Nepal）1960-12-15：維基數據沒有接近的就任日（最接近 1955-03-13）
+- g_sasia/np 蘇里亞·巴哈杜爾·塔帕（Surya Bahadur Thapa）1997-10-07：維基數據沒有接近的就任日（最接近 2003-06-05）
+- g_sasia/np 賈南德拉國王（Gyanendra of Nepal）2002-10-04：維基數據沒有接近的就任日（最接近 2001-06-04）
+- g_sasia/np 賈南德拉國王（Gyanendra of Nepal）2005-02-01：維基數據沒有接近的就任日（最接近 2001-06-04）
+- g_sasia/bt 吉格梅·多吉·旺楚克（Jigme Dorji Wangchuck）1952-03-30：維基數據沒有接近的就任日（最接近 1952-10-27）
+- g_sasia/mv 易卜拉欣·納西爾（Ibrahim Nasir）1965-07-26：維基數據沒有接近的就任日（最接近 1968-11-11）
+- g_sasia/mv 加尤姆（Maumoon Abdul Gayoom）2005-07-21：維基數據沒有接近的就任日（最接近 1978-11-11）
+- g_sasia/af 納吉布拉（Mohammad Najibullah）1986-05-04：維基數據沒有接近的就任日（最接近 1987-09-30）
+- g_sasia/af 卡賽（Hamid Karzai）2001-12-22：維基數據沒有接近的就任日（最接近 2004-12-07）
+- g_wafrica1/ne 迪奧里（Hamani Diori）1960-08-03：維基數據沒有接近的就任日（最接近 1958-12-09）
+- g_wafrica1/ne 巴雷·邁納薩拉（Ibrahim Baré Maïnassara）1996-01-27：維基數據沒有接近的就任日（最接近 1996-08-07）
+- g_wafrica1/ne 坦賈（Mamadou Tandja）2009-08-04：維基數據沒有接近的就任日（最接近 2005-01-19）
+- g_wafrica1/bj 克雷古（Mathieu Kérékou）1990-03-01：維基數據沒有接近的就任日（最接近 1996-04-04）
+- g_wafrica1/tg 埃亞德馬（Gnassingbé Eyadéma）1969-08-30：維基數據沒有接近的就任日（最接近 1967-04-14）
+- g_wafrica1/tg 福雷·納辛貝（Faure Gnassingbé）2012-04-14：維基數據沒有接近的就任日（最接近 2017-06-04）
+- g_wafrica1/bf 孔波雷（Blaise Compaoré）1991-12-24：維基數據沒有接近的就任日（最接近 1987-10-15）
+- g_wafrica1/ml 穆薩·特拉奧雷（Moussa Traoré）1979-06-19：維基數據沒有接近的就任日（最接近 1988-05-25）
+- g_wafrica1/ml 戈伊塔（Assimi Goita）2025-07-08：維基數據沒有接近的就任日（最接近 2024-07-06）
+- g_wafrica1/gm 賈瓦拉（Dawda Jawara）1965-02-18：維基數據沒有接近的就任日（最接近 1962-06-12）
+- g_wafrica1/gm 賈梅（Yahya Jammeh）1994-07-22：維基數據沒有接近的就任日（最接近 1996-09-29）
+- g_wafrica1/gm 賈梅（Yahya Jammeh）1996-11-06：維基數據沒有接近的就任日（最接近 1996-09-29）
+- g_wafrica1/gm 巴羅（Adama Barrow）2019-12-31：維基數據沒有接近的就任日（最接近 2017-01-19）
+- g_wafrica2/gw 維埃拉（João Bernardo Vieira）1994-09-29：維基數據沒有接近的就任日（最接近 1984-05-16）
+- g_wafrica2/gw 瓦斯（José Mário Vaz）2015-08-20：維基數據沒有接近的就任日（最接近 2014-06-23）
+- g_wafrica2/gw 卡薩馬（Cipriano Cassamá）2019-06-27：維基數據沒有接近的就任日（最接近 2014-06-16）
+- g_wafrica2/gw 瓦斯（José Mário Vaz）2019-06-29：維基數據沒有接近的就任日（最接近 2014-06-23）
+- g_wafrica2/gw 恩巴洛（Umaro Sissoco Embaló）2020-02-27：維基數據沒有接近的就任日（最接近 2020-01-03）
+- g_wafrica2/gw 因卡尼亞（Dinis Incanha）2025-11-26：維基數據沒有接近的就任日（最接近 —）
+- g_wafrica2/gn 杜爾（Ahmed Sékou Touré）1958-10-02：維基數據沒有接近的就任日（最接近 1956-01-02）
+- g_wafrica2/gn 孔戴（Lansana Conté）1992-01-01：維基數據沒有接近的就任日（最接近 1984-04-05）
+- g_wafrica2/gn 敦布亞（Mamady Doumbouya）2026-01-17：維基數據沒有接近的就任日（最接近 2021-10-01）
+- g_wafrica2/sl 米爾頓·馬爾蓋（Milton Margai）1961-04-27：維基數據沒有接近的就任日（最接近 —）
+- g_wafrica2/sl 艾伯特·馬爾蓋（Albert Margai）1964-04-28：維基數據沒有接近的就任日（最接近 —）
+- g_wafrica2/sl 李伊（Leslie William Leigh）1967-03-23：維基數據沒有接近的就任日（最接近 —）
+- g_wafrica2/sl 朱克森-史密斯（Andrew Juxon-Smith）1967-03-28：維基數據沒有接近的就任日（最接近 —）
+- g_wafrica2/sl 班古拉（John Amadu Bangura）1968-04-18：維基數據沒有接近的就任日（最接近 —）
+- g_wafrica2/sl 史蒂文斯（Siaka Stevens）1968-04-26：維基數據沒有接近的就任日（最接近 1971-04-21）
+- g_wafrica2/sl 史蒂文斯（Siaka Stevens）1978-06-15：維基數據沒有接近的就任日（最接近 1980-07-01）
+- g_wafrica2/sl 卡巴（Ahmad Tejan Kabbah）1998-02-13：維基數據沒有接近的就任日（最接近 1998-03-10）
+- g_wafrica2/lr 索耶（Amos Sawyer）1990-09-09：維基數據沒有接近的就任日（最接近 1990-11-22）
+- g_wafrica2/ci 歐塔拉（Alassane Ouattara）2018-07-16：維基數據沒有接近的就任日（最接近 2012-02-17）
+- g_wafrica2/cv 佩雷拉（Aristides Pereira）1981-01-20：維基數據沒有接近的就任日（最接近 1975-07-08）
+- g_wafrica2/ao 多斯桑托斯（José Eduardo dos Santos）1992-08-27：維基數據沒有接近的就任日（最接近 1979-09-21）
+- mideast/ru 赫魯雪夫（Nikita Khrushchev）1955-01-22：維基數據沒有接近的就任日（最接近 1953-09-14）
+- mideast/ru 葉爾欽（Boris Yeltsin）1991-12-25：維基數據沒有接近的就任日（最接近 1991-11-06）
+- mideast/tr 伊諾努（İsmet İnönü）1961-10-27：維基數據沒有接近的就任日（最接近 1961-11-20）
+- mideast/tr 梅倫（Ferit Melen）1972-04-17：維基數據沒有接近的就任日（最接近 1972-05-22）
+- mideast/tr 埃爾達爾·伊諾努（Erdal İnönü）1993-05-16：維基數據沒有接近的就任日（最接近 1994-01-24）
+- mideast/tr 艾爾段（Recep Tayyip Erdoğan）2018-07-09：維基數據沒有接近的就任日（最接近 2014-08-28）
+- mideast/ir 何梅尼（Ruhollah Khomeini）1979-02-11：維基數據沒有接近的就任日（最接近 1979-12-03）
+- mideast/ir 臨時領導委員會（Interim Leadership Council）2026-02-28：維基數據沒有接近的就任日（最接近 —）
+- mideast/eg 納瑟（Gamal Abdel Nasser）1954-11-14：維基數據沒有接近的就任日（最接近 1954-04-18）
+- mideast/za 維沃爾德（Hendrik Verwoerd）1958-08-24：維基數據沒有接近的就任日（最接近 —）
+- mideast/za 東格斯（Eben Dönges）1966-09-06：維基數據沒有接近的就任日（最接近 —）
+- neurope/no 布倫特蘭（Gro Harlem Brundtland）1981-02-04：維基數據沒有接近的就任日（最接近 1981-01-04）
+- neurope/fi 恩克爾（Carl Enckell）1946-03-09：維基數據沒有接近的就任日（最接近 1918-11-27）
+- neurope/fi 盧卡（Eemil Luukka）1961-07-03：維基數據沒有接近的就任日（最接近 —）
+- neurope/fi 烏西塔洛（Eino Uusitalo）1981-10-27：維基數據沒有接近的就任日（最接近 1979-05-26）
+- neurope/is 哈爾格里姆松（Geir Hallgrímsson）1974-08-28：維基數據沒有接近的就任日（最接近 1974-10-29）
+- neurope/pl 貝魯特（Bolesław Bierut）1948-09-03：維基數據沒有接近的就任日（最接近 1947-02-05）
+- neurope/pl 奧哈布（Edward Ochab）1956-03-20：維基數據沒有接近的就任日（最接近 1952-11-20）
+- neurope/pl 哥穆爾卡（Władysław Gomułka）1956-10-21：維基數據沒有接近的就任日（最接近 —）
+- neurope/pl 別萊茨基（Jan Krzysztof Bielecki）1991-01-04：維基數據沒有接近的就任日（最接近 1991-11-25）
+- neurope/hu 拉科西（Mátyás Rákosi）1946-02-01：維基數據沒有接近的就任日（最接近 1945-11-04）
+- neurope/hu 格羅（Ernő Gerő）1956-07-18：維基數據沒有接近的就任日（最接近 1953-07-04）
+- neurope/hu 格羅斯（Károly Grósz）1988-05-22：維基數據沒有接近的就任日（最接近 1988-10-05）
+- neurope/hu 內梅特（Miklós Németh）1989-06-26：維基數據沒有接近的就任日（最接近 1988-11-24）
+- neurope/cz 哥特瓦爾德（Klement Gottwald）1948-02-25：維基數據沒有接近的就任日（最接近 1948-06-14）
+- neurope/cz 諾沃提尼（Antonín Novotný）1953-03-14：維基數據沒有接近的就任日（最接近 1957-11-19）
+- neurope/cz 皮特哈特（Petr Pithart）1990-06-29：維基數據沒有接近的就任日（最接近 1996-11-23）
+- neurope/cz 菲舍爾（Jan Fischer (politician)）2009-05-08：維基數據沒有接近的就任日（最接近 2009-04-09）
+- neurope/sk 哥特瓦爾德（Klement Gottwald）1948-02-25：維基數據沒有接近的就任日（最接近 1948-06-14）
+- neurope/sk 諾沃提尼（Antonín Novotný）1953-03-14：維基數據沒有接近的就任日（最接近 1957-11-19）
+- neurope/gr 卡拉曼利斯（Konstantinos Karamanlis）1958-05-17：維基數據沒有接近的就任日（最接近 1958-03-17）
+- weurope/be 加斯東·艾斯肯斯（Gaston Eyskens）1968-06-17：維基數據沒有接近的就任日（最接近 1968-07-17）
+- weurope/ch 富格勒（Kurt Furgler）1981-01-01：維基數據沒有接近的就任日（最接近 1981-12-31）
+- weurope/at 克勞斯（Josef Klaus）1964-04-02：維基數據沒有接近的就任日（最接近 —）
+- weurope/at 西諾瓦茨（Fred Sinowatz）1983-05-24：維基數據沒有接近的就任日（最接近 —）
+- weurope/es 阿里亞斯·納瓦羅（Carlos Arias Navarro）1975-11-20：維基數據沒有接近的就任日（最接近 1973-12-31）

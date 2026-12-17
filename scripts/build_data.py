@@ -44,14 +44,19 @@ REGIONS = [
 LEANS = ['fl', 'l', 'cl', 'c', 'cr', 'r', 'fr']
 
 
-def get(url):
-    for i in range(10):
-        out = subprocess.run(['curl', '-sS', '--max-time', '120', '-A', UA, url], capture_output=True, text=True).stdout
-        try:
-            return json.loads(out)
-        except json.JSONDecodeError:
-            time.sleep(5 * (i + 1))  # 被限速（429）：等一下再試
-    raise RuntimeError(f'抓不到：{url[:120]}')
+def get(url, tries=8):
+    """GET JSON；被限速（429）或連不上就等久一點再試（5、10、20…秒，最多 2 分鐘），試完還是不行就回 None"""
+    for i in range(tries):
+        out = subprocess.run(['curl', '-sS', '--max-time', '120', '-A', UA, '-w', '\n%{http_code}', url], capture_output=True, text=True).stdout
+        body, _, code = out.rpartition('\n')
+        if code == '200':
+            try:
+                return json.loads(body)
+            except json.JSONDecodeError:
+                pass
+        time.sleep(min(120, 5 * 2 ** i))
+    print(f'  抓不到（先跳過，下次再抓）：{url[:100]}', file=sys.stderr)
+    return None
 
 
 def wiki_api(host, **params):
@@ -65,6 +70,8 @@ def enrich(titles, cache):
     for i in range(0, len(todo), 50):
         batch = todo[i:i + 50]
         r = wiki_api('en.wikipedia.org', action='query', titles='|'.join(batch), prop='pageimages|langlinks|pageprops', piprop='thumbnail', pithumbsize=240, lllang='zh', lllimit='max', ppprop='wikibase_item', redirects=1)
+        if r is None:
+            continue  # 這一批沒抓到：不寫進快取，下次再抓
         q = r.get('query', {})
         back = {}  # 轉址、正規化後的名字 → 原本的名字
         for m in q.get('normalized', []) + q.get('redirects', []):
@@ -85,7 +92,7 @@ def enrich(titles, cache):
             if p.get('pageprops', {}).get('wikibase_item'):
                 qids[p['pageprops']['wikibase_item']] = back2
         if qids:
-            w = get('https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({'action': 'wbgetentities', 'ids': '|'.join(qids), 'props': 'claims', 'format': 'json'}))
+            w = get('https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({'action': 'wbgetentities', 'ids': '|'.join(qids), 'props': 'claims', 'format': 'json'})) or {}
             for qid, ent in w.get('entities', {}).items():
                 e = cache[qids[qid]]
                 e['qid'] = qid

@@ -91,6 +91,7 @@
      "name": "尤爾達舍夫",
      "en": "Nigmatilla Yuldashev",
      "party": "民族復興民主黨",
+     "pcolor": "#3291CF",
      "lean": null,
      "auth": true,
      "mil": false,
@@ -100,7 +101,7 @@
     },
     {
      "start": "2016-09-08",
-     "end": null,
+     "end": "2023-07-09",
      "name": "米爾濟約耶夫",
      "en": "Shavkat Mirziyoyev",
      "party": "烏茲別克自由民主黨",
@@ -110,7 +111,20 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "2016-12-14 前為代理總統；2023 年起無黨籍"
+     "note": "2016-12-14 前為代理總統"
+    },
+    {
+     "start": "2023-07-09",
+     "end": null,
+     "name": "米爾濟約耶夫",
+     "en": "Shavkat Mirziyoyev",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": true,
+     "mil": false,
+     "acting": false,
+     "office": "",
+     "note": "2023-07-09 起無黨籍"
     }
    ]
   },
@@ -832,13 +846,14 @@
      "end": "1992-03-06",
      "name": "穆塔利博夫",
      "en": "Ayaz Mutallibov",
-     "party": "無黨籍",
+     "party": "亞塞拜然共產黨",
+     "pcolor": "#D40000",
      "lean": null,
      "auth": true,
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "1990-05-18 起任總統（原共產黨）；1991-10-18 獨立；霍賈利屠殺後辭職"
+     "note": "1990-05-18 起任總統；1991-10-18 獨立；霍賈利屠殺後辭職"
     },
     {
      "start": "1992-03-06",

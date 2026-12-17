@@ -118,14 +118,13 @@
      "end": "1988-04-08",
      "name": "瓦艾·科洛內",
      "en": "Vaʻai Kolone",
-     "party": "人權保護黨",
-     "pcolor": "#0047AB",
-     "lean": "cr",
+     "party": "無黨籍",
+     "lean": null,
      "auth": false,
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "與埃菲派結盟組閣"
+     "note": "1985 年退出人權保護黨，與埃菲的基督教民主黨結盟組閣；國家發展黨於卸任當日才成立"
     },
     {
      "start": "1988-04-08",
@@ -216,61 +215,34 @@
    "key": "to",
    "iso3": "TON",
    "zh": "東加",
-   "office": "總理",
+   "office": "國王／總理",
    "zhwiki": "東加總理",
    "terms": [
     {
      "start": "1970-06-04",
-     "end": "1991-08-22",
-     "name": "圖伊佩萊哈克親王",
-     "en": "Fatafehi Tuʻipelehake",
-     "party": "無黨籍",
+     "end": "2006-09-11",
+     "name": "陶法阿豪·圖普四世",
+     "en": "Tāufaʻāhau Tupou IV",
+     "party": "王室",
      "lean": null,
      "auth": true,
      "mil": false,
      "acting": false,
-     "office": "",
-     "note": "國王圖普四世之弟；2010 年前國王握實權、總理由國王任命"
+     "office": "國王",
+     "note": "1965 年即位；國王握行政權、任命總理（圖伊佩萊哈克親王 1965–1991、瓦埃亞男爵 1991–2000、拉瓦卡·阿塔王子 2000–2006、塞維萊 2006 起）；2006-09-10 逝世"
     },
     {
-     "start": "1991-08-22",
-     "end": "2000-01-03",
-     "name": "瓦埃亞男爵",
-     "en": "Baron Vaea",
-     "party": "無黨籍",
-     "lean": null,
-     "auth": true,
-     "mil": false,
-     "acting": false,
-     "office": "",
-     "note": "國王任命"
-    },
-    {
-     "start": "2000-01-03",
-     "end": "2006-02-11",
-     "name": "拉瓦卡·阿塔王子",
-     "en": "Tupou VI",
-     "party": "無黨籍",
-     "lean": null,
-     "auth": true,
-     "mil": false,
-     "acting": false,
-     "office": "",
-     "note": "國王之子，2012 年即位為圖普六世；2006 年辭職"
-    },
-    {
-     "start": "2006-02-11",
+     "start": "2006-09-11",
      "end": "2010-12-22",
-     "name": "塞維萊",
-     "en": "Feleti Sevele",
-     "party": "人權民主運動",
-     "pcolor": "#314A9E",
+     "name": "喬治·圖普五世",
+     "en": "George Tupou V",
+     "party": "王室",
      "lean": null,
      "auth": true,
      "mil": false,
      "acting": false,
-     "office": "",
-     "note": "首位平民總理（2-11 起代理，3-30 正式就任）；2006 努瓜婁發暴動後推動憲改"
+     "office": "國王",
+     "note": "總理為塞維萊；2008 年宣布放棄大部分行政權，2010 憲改後改由議會選出總理"
     },
     {
      "start": "2010-12-22",
@@ -718,7 +690,7 @@
     {
      "start": "2013-08-01",
      "end": "2019-09-19",
-     "name": "索波嘉",
+     "name": "索本嘉",
      "en": "Enele Sopoaga",
      "party": "無黨籍",
      "lean": null,
@@ -819,7 +791,7 @@
     {
      "start": "1986-09-17",
      "end": "1986-10-01",
-     "name": "肯南·阿登",
+     "name": "肯南·亞定",
      "en": "Kennan Adeang",
      "party": "諾魯黨",
      "pcolor": "#40E0D0",
@@ -846,7 +818,7 @@
     {
      "start": "1986-12-12",
      "end": "1986-12-22",
-     "name": "肯南·阿登",
+     "name": "肯南·亞定",
      "en": "Kennan Adeang",
      "party": "諾魯黨",
      "pcolor": "#40E0D0",
@@ -927,7 +899,7 @@
     {
      "start": "1996-11-26",
      "end": "1996-12-19",
-     "name": "肯南·阿登",
+     "name": "肯南·亞定",
      "en": "Kennan Adeang",
      "party": "諾魯民主黨",
      "pcolor": "#002B7F",
@@ -1193,7 +1165,7 @@
     {
      "start": "2023-10-30",
      "end": null,
-     "name": "阿杜英",
+     "name": "亞定",
      "en": "David Adeang",
      "party": "無黨籍",
      "lean": null,
@@ -1267,7 +1239,7 @@
     {
      "start": "2021-01-21",
      "end": null,
-     "name": "惠普斯",
+     "name": "惠恕仁",
      "en": "Surangel Whipps Jr.",
      "party": "無黨籍",
      "lean": null,

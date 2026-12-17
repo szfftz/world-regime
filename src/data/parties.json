@@ -1,1 +1,3988 @@
-{}
+{
+"ad|國家民主團體": {
+"qid": "Q6972221",
+"en": "National Democratic Group",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_AND_%281997%29.png?width=160"
+},
+"ad|安道爾民主黨": {
+"qid": "Q24863",
+"en": "Democrats for Andorra",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Dem%C3%B2crates_per_Andorra_old_logo.svg?width=160"
+},
+"ad|安道爾自由黨": {
+"qid": "Q1257276",
+"en": "Liberals of Andorra",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberals_d%27Andorra_logo_2023.png?width=160"
+},
+"ad|社會民主黨": {
+"qid": "Q24866",
+"en": "Social Democratic Party (Andorra)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Partit_Socialdem%C3%B2crata_d%27Andorra.png?width=160"
+},
+"af|人民民主黨（人民派）": {
+"qid": "Q1186355",
+"en": "People's Democratic Party of Afghanistan",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_People%27s_Democratic_Party_of_Afghanistan.svg?width=160"
+},
+"af|人民民主黨（旗幟派）": {
+"qid": "Q1186355",
+"en": "People's Democratic Party of Afghanistan",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_People%27s_Democratic_Party_of_Afghanistan.svg?width=160"
+},
+"af|伊斯蘭促進會": {
+"qid": "Q1261999",
+"en": "Jamiat-i Islami Afghanistan",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Jamiat-e_Islami.svg?width=160"
+},
+"af|塔利班": {
+"qid": "Q42418",
+"en": "Taliban",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_Taliban.svg/250px-Flag_of_the_Taliban.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ag|安地卡及巴布達工黨": {
+"qid": "Q1277738",
+"en": "Antigua and Barbuda Labour Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Antigua_and_Barbuda_Labour_Party_logo.png/250px-Antigua_and_Barbuda_Labour_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ag|聯合進步黨": {
+"qid": "Q1285399",
+"en": "United Progressive Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/United_Progressive_Party_logo.svg?width=160"
+},
+"al|阿爾巴尼亞勞動黨": {
+"qid": "Q161395",
+"en": "Party of Labour of Albania",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ppshsymbol1981.png?width=160"
+},
+"al|阿爾巴尼亞民主黨": {
+"qid": "Q845743",
+"en": "Democratic Party of Albania",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logoja_e_Partia_Demokratike.svg?width=160"
+},
+"al|阿爾巴尼亞社會黨": {
+"qid": "Q642882",
+"en": "Socialist Party of Albania",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partia_Socialiste.svg?width=160"
+},
+"am|亞美尼亞共和黨": {
+"qid": "Q1144610",
+"en": "Republican Party of Armenia",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Republican_Party_of_Armenia_seal.png/250px-Republican_Party_of_Armenia_seal.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"am|全亞美尼亞民族運動": {
+"qid": "Q284853",
+"en": "Armenian National Congress",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anc_logo.PNG?width=160"
+},
+"am|公民契約": {
+"qid": "Q17305307",
+"en": "Civil Contract (Armenia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Civil_Contract_%28Armenia%29_logo.png?width=160"
+},
+"ao|安哥拉人民解放運動": {
+"qid": "Q28551",
+"en": "MPLA",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_MPLA_%28Angola%29.svg?width=160"
+},
+"ar|不妥協激進公民聯盟": {
+"qid": "Q123585",
+"en": "Radical Civic Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ucr_modern_logo.svg?width=160"
+},
+"ar|人民激進公民聯盟": {
+"qid": "Q833728",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Escudo_de_la_UCR.svg?width=160"
+},
+"ar|共和國方案（變革聯盟）": {
+"qid": "Q1507720",
+"en": "Republican Proposal",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Propuesta_Republicana.png?width=160"
+},
+"ar|勞動黨→裴隆黨": {
+"qid": "Q1053668",
+"en": "Justicialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PJ-logo.png?width=160"
+},
+"ar|正義黨（裴隆主義）": {
+"qid": "Q1053668",
+"en": "Justicialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PJ-logo.png?width=160"
+},
+"ar|正義黨（裴隆主義）（全民陣線）": {
+"qid": "Q1053668",
+"en": "Justicialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PJ-logo.png?width=160"
+},
+"ar|正義黨（裴隆主義）（勝利陣線）": {
+"qid": "Q1072438",
+"en": "Front for Victory",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Frente_para_la_Victoria.svg?width=160"
+},
+"ar|激進公民聯盟": {
+"qid": "Q123585",
+"en": "Radical Civic Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ucr_modern_logo.svg?width=160"
+},
+"ar|自由前進黨": {
+"qid": "Q108454548",
+"en": "La Libertad Avanza",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_La_Libertad_Avanza_%28sin_%C3%A1guila%29.svg?width=160"
+},
+"at|人民黨（ÖVP）": {
+"qid": "Q186867",
+"en": "Austrian People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Volkspartei_Logo_2022.svg?width=160"
+},
+"at|社會民主黨（SPÖ）": {
+"qid": "Q179111",
+"en": "Social Democratic Party of Austria",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_SP%C3%96.svg?width=160"
+},
+"au|工黨": {
+"qid": "Q216082",
+"en": "Australian Labor Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Australian_Labor_Party_Logo_2015.svg?width=160"
+},
+"au|自由黨": {
+"qid": "Q241149",
+"en": "Liberal Party of Australia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberal_Party_of_Australia_Logo_2015.png?width=160"
+},
+"au|鄉村黨": {
+"qid": "Q946040",
+"en": "National Party of Australia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/The_National_Party_of_Australia_Logo.svg?width=160"
+},
+"az|亞塞拜然人民陣線黨": {
+"qid": "Q1751089",
+"en": "Azerbaijani Popular Front Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Azerbaijani_Popular_Front_Party.svg?width=160"
+},
+"az|亞塞拜然共產黨": {
+"qid": "Q79854",
+"en": "Communist Party of the Soviet Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%9F%D0%A1%D0%A1.svg?width=160"
+},
+"az|新亞塞拜然黨": {
+"qid": "Q876402",
+"en": "New Azerbaijan Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Logo_of_the_New_Azerbaijan_Party.svg/250px-Logo_of_the_New_Azerbaijan_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"az|穆薩瓦特黨": {
+"qid": "Q740271",
+"en": "Musavat",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_M%C3%BCsavat_Party.svg?width=160"
+},
+"ba|塞爾維亞民主黨（波赫）": {
+"qid": "Q1164533",
+"en": "Serb Democratic Party (Bosnia and Herzegovina)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7e/Logo_of_the_Serb_Democratic_Party_%28Bosnia_and_Herzegovina%29.svg/250px-Logo_of_the_Serb_Democratic_Party_%28Bosnia_and_Herzegovina%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ba|民主行動黨": {
+"qid": "Q1132677",
+"en": "Party of Democratic Action",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_de_Acci%C3%B3n_Democr%C3%A1tica.png?width=160"
+},
+"ba|民主進步黨（波赫）": {
+"qid": "Q1648272",
+"en": "Party of Democratic Progress",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/72/Logo_of_the_Party_of_Democratic_Progress.svg/250px-Logo_of_the_Party_of_Democratic_Progress.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ba|民主陣線": {
+"qid": "Q13231807",
+"en": "Democratic Front (Bosnia and Herzegovina)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8f/Logo_of_the_Democratic_Front_%28Bosnia_and_Herzegovina%29.svg/250px-Logo_of_the_Democratic_Front_%28Bosnia_and_Herzegovina%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ba|波赫克羅埃西亞民主共同體": {
+"qid": "Q16792",
+"en": "Croatian Democratic Union of Bosnia and Herzegovina",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_HDZ_BiH.svg?width=160"
+},
+"ba|波赫社會民主黨": {
+"qid": "Q1143161",
+"en": "Social Democratic Party of Bosnia and Herzegovina",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_SDP_BiH.svg?width=160"
+},
+"ba|波赫黨": {
+"qid": "Q290118",
+"en": "Party for Bosnia and Herzegovina",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Party_for_BiH_logo.jpg?width=160"
+},
+"ba|獨立社會民主黨人聯盟": {
+"qid": "Q1258283",
+"en": "Alliance of Independent Social Democrats",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Savez_nezavisnih_socijaldemokrata_logo.svg?width=160"
+},
+"ba|社會黨（塞族共和國）": {
+"qid": "Q1276922",
+"en": "Socialist Party (Bosnia and Herzegovina)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Socijalisti%C4%8Dka_Partija_logo_2021.png?width=160"
+},
+"bb|巴貝多工黨": {
+"qid": "Q740420",
+"en": "Barbados Labour Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/92/Logo_of_the_Barbados_Labour_Party.svg/250px-Logo_of_the_Barbados_Labour_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bb|民主工黨": {
+"qid": "Q956182",
+"en": "Democratic Labour Party (Barbados)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/be/Logo_of_the_Democratic_Labour_Party_%28Barbados%29.svg/250px-Logo_of_the_Democratic_Labour_Party_%28Barbados%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bd|人民聯盟": {
+"qid": "Q1281480",
+"en": "Awami League",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%86%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%80_%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9C.svg?width=160"
+},
+"bd|人民聯盟（政變派）": {
+"qid": "Q1281480",
+"en": "Awami League",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%86%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%80_%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9C.svg?width=160"
+},
+"bd|孟加拉農工人民聯盟": {
+"qid": "Q1281480",
+"en": "Awami League",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%86%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%80_%E0%A6%B2%E0%A7%80%E0%A6%97%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9C.svg?width=160"
+},
+"bd|民族主義黨": {
+"qid": "Q496810",
+"en": "Bangladesh Nationalist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/BNP_logo.png?width=160"
+},
+"be|基督教民主與弗拉芒黨（CD&V）": {
+"qid": "Q750673",
+"en": "Christian Democratic and Flemish",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Christen-Democratisch_en_Vlaams_Logo.svg?width=160"
+},
+"be|基督教社會黨（CVP/PSC）": {
+"qid": "Q3366715",
+"en": "Christian Social Party (Belgium, 1945–68)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Logo_of_the_Christian_Social_Party_%28Belgium%2C_defunct%29.jpg/250px-Logo_of_the_Christian_Social_Party_%28Belgium%2C_defunct%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"be|弗拉芒自由民主黨（VLD）": {
+"qid": "Q1160192",
+"en": "Anders (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Open_VLD.svg?width=160"
+},
+"be|新弗拉芒聯盟（N-VA）": {
+"qid": "Q28982",
+"en": "New Flemish Alliance",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/N-VA_logo.svg?width=160"
+},
+"be|社會黨（BSP/PSB）": {
+"qid": "Q2532509",
+"en": "Belgian Socialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_du_Parti_socialiste_belge_%281945-1978%29.png?width=160"
+},
+"be|社會黨（PS）": {
+"qid": "Q645787",
+"en": "Socialist Party (Belgium)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Socialist_Party_%28Belgium%29_logo.svg?width=160"
+},
+"be|開放弗拉芒自由民主黨（Open VLD）": {
+"qid": "Q1160192",
+"en": "Anders (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Open_VLD.svg?width=160"
+},
+"be|革新運動（MR）": {
+"qid": "Q533384",
+"en": "Reformist Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logonew-retina.png?width=160"
+},
+"bf|上伏塔民主聯盟－非洲民主聯盟": {
+"qid": "Q16147080",
+"en": "African Democratic Rally (Burkina Faso)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Coat_of_arms_of_Burkina_Faso_%282025-present%29.svg/250px-Coat_of_arms_of_Burkina_Faso_%282025-present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bf|人民進步運動": {
+"qid": "Q21604403",
+"en": "People's Movement for Progress",
+"logo": "https://upload.wikimedia.org/wikipedia/en/2/22/Mouvement_du_Peuple_pour_le_Progr%C3%A8s_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"bf|民主進步大會": {
+"qid": "Q592045",
+"en": "Congress for Democracy and Progress",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/Congr%C3%A8s_pour_la_D%C3%A9mocratie_et_le_Progr%C3%A8s_logo.svg/250px-Congr%C3%A8s_pour_la_D%C3%A9mocratie_et_le_Progr%C3%A8s_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bg|GERB": {
+"qid": "Q133968",
+"en": "GERB",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_GERB.svg?width=160"
+},
+"bg|保加利亞共產黨": {
+"qid": "Q155000",
+"en": "Bulgarian Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/LogoBKP.svg?width=160"
+},
+"bg|保加利亞社會黨": {
+"qid": "Q752259",
+"en": "Bulgarian Socialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_del_Partito_socialista_bulgaro.png?width=160"
+},
+"bg|保加利亞社會黨（原共產黨）": {
+"qid": "Q155000",
+"en": "Bulgarian Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/LogoBKP.svg?width=160"
+},
+"bg|我們繼續改變": {
+"qid": "Q108601789",
+"en": "We Continue the Change",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_We_Continue_the_Change_%282023%29.svg?width=160"
+},
+"bg|民主力量聯盟": {
+"qid": "Q841253",
+"en": "Union of Democratic Forces (Bulgaria)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e7/Union_of_Democratic_Forces_%28Bulgaria%29_logo.svg/250px-Union_of_Democratic_Forces_%28Bulgaria%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bg|祖國陣線（環節派）": {
+"qid": "Q1507295",
+"en": "Zveno",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_People%27s_Union_%22Zveno%22.png?width=160"
+},
+"bg|西美昂二世全國運動": {
+"qid": "Q928435",
+"en": "National Movement for Stability and Progress",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nationale_Bewegung_Simeon_der_Zweite.PNG?width=160"
+},
+"bg|進步保加利亞": {
+"qid": "Q138546752",
+"en": "Progressive Bulgaria",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Progressive_Bulgaria.svg?width=160"
+},
+"bi|保衛民主全國委員會－保衛民主力量": {
+"qid": "Q2271402",
+"en": "National Council for the Defense of Democracy – Forces for the Defense of Democracy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_CNDD-FDD.svg?width=160"
+},
+"bi|民族進步聯盟": {
+"qid": "Q633163",
+"en": "Union for National Progress",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_UPRONA.svg?width=160"
+},
+"bi|民族進步聯盟（軍方）": {
+"qid": "Q633163",
+"en": "Union for National Progress",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_UPRONA.svg?width=160"
+},
+"bi|蒲隆地民主陣線": {
+"qid": "Q647532",
+"en": "Front for Democracy in Burundi",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_FRODEBU.svg?width=160"
+},
+"bj|貝南人民革命黨": {
+"qid": "Q478120",
+"en": "People's Revolutionary Party of Benin",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_PRPB.svg/250px-Flag_of_PRPB.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bj|達荷美民主黨": {
+"qid": "Q18349964",
+"en": "Dahomeyan Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coat_of_arms_of_Benin.svg/250px-Coat_of_arms_of_Benin.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bj|達荷美統一黨": {
+"qid": "Q1162619",
+"en": "Dahomeyan Democratic Rally",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coat_of_arms_of_Benin.svg/250px-Coat_of_arms_of_Benin.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bo|共和社會主義聯合黨": {
+"qid": "Q7314703",
+"en": "Socialist Republican Union Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Socialist_red_flag.svg/250px-Socialist_red_flag.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bo|基督教人民運動": {
+"qid": "Q7229670",
+"en": "Popular Christian Movement"
+},
+"bo|左派革命運動": {
+"qid": "Q1951202",
+"en": "Revolutionary Left Movement (Bolivia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_wordmark_Movimiento_de_Izquierda_Revolucionaria_%28Bolivia%29.png?width=160"
+},
+"bo|左翼民族革命運動": {
+"qid": "Q1536051",
+"en": "Revolutionary Nationalist Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimiento_Nacionalista_Revolucionario.svg?width=160"
+},
+"bo|民族左派革命黨": {
+"qid": "Q1536051",
+"en": "Revolutionary Nationalist Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimiento_Nacionalista_Revolucionario.svg?width=160"
+},
+"bo|民族民主行動": {
+"qid": "Q2823680",
+"en": "Nationalist Democratic Action",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Accion_Democratica_Nacionalista.png?width=160"
+},
+"bo|民族革命運動": {
+"qid": "Q1536051",
+"en": "Revolutionary Nationalist Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimiento_Nacionalista_Revolucionario.svg?width=160"
+},
+"bo|爭取社會主義運動": {
+"qid": "Q1142239",
+"en": "Movimiento al Socialismo",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimiento_al_Socialismo_%E2%80%93_Instrumento_Pol%C3%ADtico_por_la_Soberan%C3%ADa_de_los_Pueblos.svg?width=160"
+},
+"bo|真正革命黨": {
+"qid": "Q1536051",
+"en": "Revolutionary Nationalist Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimiento_Nacionalista_Revolucionario.svg?width=160"
+},
+"bo|社會民主運動": {
+"qid": "Q3021809",
+"en": "Social Democratic Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Democrat_Social_Movement_logo.png/250px-Democrat_Social_Movement_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bo|社會民主黨": {
+"qid": "Q7550546",
+"en": "Social Democratic Party (Bolivia)"
+},
+"br|勞工黨": {
+"qid": "Q657089",
+"en": "Workers' Party (Brazil)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PT_%28Brazil%29_logo_2021.svg?width=160"
+},
+"br|國家革新聯盟（軍方）": {
+"qid": "Q2745857",
+"en": "National Renewal Alliance",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Alian%C3%A7a_Renovadora_Nacional_logo.svg?width=160"
+},
+"br|國家革新聯盟／社會民主黨（PDS）": {
+"qid": "Q2745857",
+"en": "National Renewal Alliance",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Alian%C3%A7a_Renovadora_Nacional_logo.svg?width=160"
+},
+"br|巴西工黨（PTB）": {
+"qid": "Q15980784",
+"en": "Brazilian Labour Party (1945)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PTB%281945%29_simbolo.png?width=160"
+},
+"br|巴西民主運動黨": {
+"qid": "Q1322751",
+"en": "Brazilian Democratic Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimento_Democr%C3%A1tico_Brasileiro_%282017%29.svg?width=160"
+},
+"br|巴西社會民主黨": {
+"qid": "Q1322897",
+"en": "Brazilian Social Democracy Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PSDB_wordmark.svg?width=160"
+},
+"br|社會民主黨（PSD）": {
+"qid": "Q1322897",
+"en": "Brazilian Social Democracy Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PSDB_wordmark.svg?width=160"
+},
+"br|社會自由黨→自由黨": {
+"qid": "Q2366265",
+"en": "Social Liberal Party (Brazil)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Social_Liberal_logo.svg?width=160"
+},
+"br|社會進步黨": {
+"qid": "Q7550752",
+"en": "Social Progressive Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Partido_Social_Progressista_%28Brazil%29_logo_%281946%E2%80%931965%29.png/250px-Partido_Social_Progressista_%28Brazil%29_logo_%281946%E2%80%931965%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bs|自由民族運動": {
+"qid": "Q2566343",
+"en": "Free National Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/FNM_Logo.jpg?width=160"
+},
+"bs|進步自由黨": {
+"qid": "Q2566823",
+"en": "Progressive Liberal Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Flag_of_the_Progressive_Liberal_Party.png/250px-Flag_of_the_Progressive_Liberal_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bt|不丹團結黨": {
+"qid": "Q15980883",
+"en": "Druk Nyamrup Tshogpa",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/62/Druk_Nyamrup_Tshogpa_logo.png/250px-Druk_Nyamrup_Tshogpa_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bt|不丹繁榮進步黨": {
+"qid": "Q2035999",
+"en": "Druk Phuensum Tshogpa",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/Bhutan_Peace_and_Prosperity_Party_logo.png/250px-Bhutan_Peace_and_Prosperity_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bt|人民民主黨": {
+"qid": "Q2578342",
+"en": "People's Democratic Party (Bhutan)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f6/Pdp_official_logo.png/250px-Pdp_official_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bw|民主變革聯盟（波札那國民陣線）": {
+"qid": "Q18347306",
+"en": "Umbrella for Democratic Change"
+},
+"bw|波札那民主黨": {
+"qid": "Q859825",
+"en": "Botswana Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Flag_of_the_Botswana_Democratic_Party.svg/250px-Flag_of_the_Botswana_Democratic_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bz|人民聯合黨": {
+"qid": "Q1759613",
+"en": "People's United Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_the_Belize_People%27s_United_Party.svg/250px-Flag_of_the_Belize_People%27s_United_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"bz|聯合民主黨": {
+"qid": "Q1809323",
+"en": "United Democratic Party (Belize)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_the_Belize_United_Democratic_Party.svg/250px-Flag_of_the_Belize_United_Democratic_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ca|保守黨": {
+"qid": "Q488523",
+"en": "Conservative Party of Canada",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Conservative_Party_of_Canada_Logo_Eng_%26_Fr.svg?width=160"
+},
+"ca|自由黨": {
+"qid": "Q138345",
+"en": "Liberal Party of Canada",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberale_Partei_Kanadas_Logo.svg?width=160"
+},
+"ca|進步保守黨": {
+"qid": "Q1292617",
+"en": "Progressive Conservative Party of Canada",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PC_1996_logo.png?width=160"
+},
+"cd|人民革命運動": {
+"qid": "Q1670999",
+"en": "Popular Movement of the Revolution",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Popular_Movement_of_the_Revolution.svg?width=160"
+},
+"cd|剛果民族運動": {
+"qid": "Q1856755",
+"en": "Congolese National Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Democratic_Republic_of_the_Congo_%281966%E2%80%931971%29.svg?width=160"
+},
+"cd|巴剛果聯盟（ABAKO）": {
+"qid": "Q1666735",
+"en": "ABAKO"
+},
+"cd|民主與社會進步聯盟": {
+"qid": "Q1629663",
+"en": "Union for Democracy and Social Progress",
+"logo": "https://upload.wikimedia.org/wikipedia/en/7/76/Union_for_Democracy_and_Social_Progress.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cd|重建與民主人民黨": {
+"qid": "Q1235589",
+"en": "People's Party for Reconstruction and Democracy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_map_of_the_Democratic_Republic_of_the_Congo.svg?width=160"
+},
+"cf|中非人民解放運動": {
+"qid": "Q3326601",
+"en": "Movement for the Liberation of the Central African People",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ae/Movement_for_the_Liberation_of_the_Central_African_People.png/250px-Movement_for_the_Liberation_of_the_Central_African_People.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cf|中非民主聯合會": {
+"qid": "Q429170",
+"en": "Rassemblement Démocratique Africain"
+},
+"cf|中非民主聯盟": {
+"qid": "Q1951132",
+"en": "Movement for the Social Evolution of Black Africa",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Mesan.svg?width=160"
+},
+"cf|團結之心運動": {
+"qid": "Q104581386",
+"en": "United Hearts Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/United_Hearts_Movement_logo.png/250px-United_Hearts_Movement_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cf|塞雷卡": {
+"qid": "Q7666027",
+"en": "Séléka",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Seleka_fighter_in_Kaga-Bandoro.png/250px-Seleka_fighter_in_Kaga-Bandoro.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cf|黑非洲社會進步運動": {
+"qid": "Q1951132",
+"en": "Movement for the Social Evolution of Black Africa",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Mesan.svg?width=160"
+},
+"cg|全國革命運動": {
+"qid": "Q6974417",
+"en": "National Movement of the Revolution",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mouvement_National_de_la_R%C3%A9volution_logo.svg/250px-Mouvement_National_de_la_R%C3%A9volution_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cg|剛果勞動黨": {
+"qid": "Q1785816",
+"en": "Congolese Party of Labour",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Roundel_of_the_Republic_of_the_Congo_%281970%E2%80%931992%29.svg?width=160"
+},
+"cg|泛非社會民主聯盟": {
+"qid": "Q3550401",
+"en": "Pan-African Union for Social Democracy",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4b/UPADS_logo.png/250px-UPADS_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ch|中間黨": {
+"qid": "Q100934025",
+"en": "The Centre (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/DieMitte-logo.svg?width=160"
+},
+"ch|保守民主黨": {
+"qid": "Q151768",
+"en": "Conservative Democratic Party of Switzerland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/BDP_Schweiz_%28logo%29.svg?width=160"
+},
+"ch|基督教民主人民黨": {
+"qid": "Q659461",
+"en": "Christian Democratic People's Party of Switzerland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-CVP.svg?width=160"
+},
+"ch|天主教保守黨": {
+"qid": "Q659461",
+"en": "Christian Democratic People's Party of Switzerland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-CVP.svg?width=160"
+},
+"ch|瑞士人民黨": {
+"qid": "Q385258",
+"en": "Swiss People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SVP_UDC_Logo.svg?width=160"
+},
+"ch|社會民主黨": {
+"qid": "Q303745",
+"en": "Social Democratic Party of Switzerland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_der_Sozialdemokratischen_Partei_der_Schweiz_2009%2C_single.svg?width=160"
+},
+"ch|自由民主黨": {
+"qid": "Q13850128",
+"en": "Free Democratic Party of Switzerland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Freisinnig-Demokratische_Partei_-_logo_%28Switzerland%29.svg?width=160"
+},
+"ch|農工市民黨": {
+"qid": "Q385258",
+"en": "Swiss People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SVP_UDC_Logo.svg?width=160"
+},
+"ci|象牙海岸民主黨": {
+"qid": "Q1455532",
+"en": "Democratic Party of Ivory Coast – African Democratic Rally",
+"logo": "https://upload.wikimedia.org/wikipedia/en/c/c7/PDCI_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cl|國家革新黨": {
+"qid": "Q1422826",
+"en": "National Renewal (Chile)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_del_Partido_pol%C3%ADtico_Renovaci%C3%B3n_Nacional_%28RN%29%2C_Chile.svg?width=160"
+},
+"cl|基督教民主黨": {
+"qid": "Q1395049",
+"en": "Christian Democratic Party (Chile)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Christian_Democrat_Party_of_Chile.svg?width=160"
+},
+"cl|激進黨": {
+"qid": "Q1759368",
+"en": "Radical Party of Chile",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Radical_de_Chile.png?width=160"
+},
+"cl|爭取民主黨／社會黨": {
+"qid": "Q1759292",
+"en": "Party for Democracy (Chile)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_por_la_Democracia_emblema.svg?width=160"
+},
+"cl|社會匯合黨／廣泛陣線": {
+"qid": "Q63565503",
+"en": "Social Convergence",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Social_Convergence.svg?width=160"
+},
+"cl|社會黨": {
+"qid": "Q823648",
+"en": "Socialist Party of Chile",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Socialist_Party_of_Chile.svg?width=160"
+},
+"cl|社會黨（人民團結）": {
+"qid": "Q823648",
+"en": "Socialist Party of Chile",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Socialist_Party_of_Chile.svg?width=160"
+},
+"cm|喀麥隆人民民主聯盟": {
+"qid": "Q953447",
+"en": "Cameroon People's Democratic Movement",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Cameroon_People%27s_Democratic_Movement.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cm|喀麥隆民族聯盟": {
+"qid": "Q953447",
+"en": "Cameroon People's Democratic Movement",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Cameroon_People%27s_Democratic_Movement.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cm|喀麥隆聯盟": {
+"qid": "Q953447",
+"en": "Cameroon People's Democratic Movement",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Cameroon_People%27s_Democratic_Movement.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cn|中國共產黨": {
+"qid": "Q17427",
+"en": "Chinese Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Danghui.svg?width=160"
+},
+"cn|中國國民黨": {
+"qid": "Q31113",
+"en": "Kuomintang",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Kuomintang.svg?width=160"
+},
+"co|人道哥倫比亞（歷史公約）": {
+"qid": "Q6025219",
+"en": "Humane Colombia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Colombia_Humana_logo.svg?width=160"
+},
+"co|保守黨": {
+"qid": "Q747333",
+"en": "Colombian Conservative Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_del_Partido_Conservador_Colombiano.svg?width=160"
+},
+"co|哥倫比亞優先": {
+"qid": "Q1993239",
+"en": "Colombia First",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Movimiento_Primero_Colombia.png/250px-Movimiento_Primero_Colombia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"co|國家團結社會黨": {
+"qid": "Q973542",
+"en": "Union Party for the People",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Partido_U_Colombia.png?width=160"
+},
+"co|民主中心黨": {
+"qid": "Q15909095",
+"en": "Democratic Centre (Colombia)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Centro_Democr%C3%A1tico_%28Colombia%29_logo.svg/250px-Centro_Democr%C3%A1tico_%28Colombia%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"co|自由黨": {
+"qid": "Q939021",
+"en": "Colombian Liberal Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_del_Partido_Liberal_Colombiano.svg?width=160"
+},
+"cr|主權人民黨": {
+"qid": "Q135553930",
+"en": "Sovereign People's Party (Costa Rica)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logotipo_del_Partido_Pueblo_Soberano_%28Costa_Rica%29.png?width=160"
+},
+"cr|公民行動黨": {
+"qid": "Q2033977",
+"en": "Citizens' Action Party (Costa Rica)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_del_Partido_Acci%C3%B3n_Ciudadana_%282026%29.svg?width=160"
+},
+"cr|國家共和黨": {
+"qid": "Q6064303",
+"en": "National Republican Party (Costa Rica)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bandera_Partido_Republicano_Nacional_%281932-1952%29_Costa_Rica.svg/250px-Bandera_Partido_Republicano_Nacional_%281932-1952%29_Costa_Rica.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cr|國家統一黨": {
+"qid": "Q3896654",
+"en": "National Unification Party (Costa Rica)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_Partido_Unificaci%C3%B3n_Nacional_Costa_Rica.svg?width=160"
+},
+"cr|國家聯盟黨": {
+"qid": "Q3366267",
+"en": "National Union Party (Costa Rica)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Bandera_Partido_Uni%C3%B3n_Nacional_Costa_Rica.svg/250px-Bandera_Partido_Uni%C3%B3n_Nacional_Costa_Rica.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cr|團結聯盟": {
+"qid": "Q1056879",
+"en": "Social Christian Unity Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bandera_del_Partido_Unidad_Social_Cristiana.svg/250px-Bandera_del_Partido_Unidad_Social_Cristiana.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cr|基督教社會團結黨": {
+"qid": "Q1056879",
+"en": "Social Christian Unity Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bandera_del_Partido_Unidad_Social_Cristiana.svg/250px-Bandera_del_Partido_Unidad_Social_Cristiana.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cr|民族解放黨": {
+"qid": "Q82591",
+"en": "National Liberation Party (Costa Rica)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bandera_de_Partido_Liberaci%C3%B3n_Nacional.svg/250px-Bandera_de_Partido_Liberaci%C3%B3n_Nacional.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cr|社會民主進步黨": {
+"qid": "Q109717771",
+"en": "Social Democratic Progress Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/84/Logo_of_the_Social_Democratic_Progress_Party.png/250px-Logo_of_the_Social_Democratic_Progress_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cu|古巴共產黨": {
+"qid": "Q371402",
+"en": "Communist Party of Cuba",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Congreso_PCC_display.jpg?width=160"
+},
+"cu|古巴革命黨（真正黨）": {
+"qid": "Q32752",
+"en": "Partido Auténtico",
+"logo": "https://upload.wikimedia.org/wikipedia/en/6/6d/Cuban_Revolutionary_Party_%E2%80%93_Authentic_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cu|進步行動黨": {
+"qid": "Q15980912",
+"en": "Progressive Action Party"
+},
+"cv|幾內亞和維德角非洲獨立黨": {
+"qid": "Q776352",
+"en": "African Party for the Independence of Guinea and Cape Verde",
+"logo": "https://upload.wikimedia.org/wikipedia/en/0/03/African_Party_for_the_Independence_of_Guinea_and_Cape_Verde.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"cv|爭取民主運動": {
+"qid": "Q1951190",
+"en": "Movement for Democracy (Cape Verde)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/MpD_Logo.svg?width=160"
+},
+"cv|維德角非洲獨立黨": {
+"qid": "Q497464",
+"en": "African Party for the Independence of Cape Verde",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_PAICV.svg?width=160"
+},
+"cy|勞動人民進步黨": {
+"qid": "Q212158",
+"en": "Progressive Party of Working People",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/AKEL_Logo.png?width=160"
+},
+"cy|民主大會黨": {
+"qid": "Q644973",
+"en": "Democratic Rally",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Democratic_Rally_of_Cyprus_%28wordmark%29.svg?width=160"
+},
+"cy|民主黨": {
+"qid": "Q816863",
+"en": "Democratic Party (Cyprus)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_partido_dem%C3%B3crata_%28Chipre%29.png?width=160"
+},
+"cy|統一黨": {
+"qid": "Q3563375",
+"en": "Eniaion",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Coat_of_arms_of_Cyprus_%282006%29.svg/250px-Coat_of_arms_of_Cyprus_%282006%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"cy|進步陣線": {
+"qid": "Q16967783",
+"en": "Progressive Front"
+},
+"cz|ANO 2011": {
+"qid": "Q10728124",
+"en": "ANO 2011",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/ANO_Logo.svg?width=160"
+},
+"cz|公民民主黨": {
+"qid": "Q828099",
+"en": "Civic Democratic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_ODS_inverse_version.svg?width=160"
+},
+"cz|公民論壇": {
+"qid": "Q1755236",
+"en": "Civic Forum",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/OF_logo_vectorized.svg?width=160"
+},
+"cz|捷克斯洛伐克共產黨": {
+"qid": "Q727724",
+"en": "Communist Party of Czechoslovakia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Communist_Party_of_Czechoslovakia.svg?width=160"
+},
+"cz|捷克斯洛伐克共產黨→公眾反暴力": {
+"qid": "Q727724",
+"en": "Communist Party of Czechoslovakia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Communist_Party_of_Czechoslovakia.svg?width=160"
+},
+"cz|捷克斯洛伐克社會民主黨": {
+"qid": "Q341148",
+"en": "Social Democracy (Czech Republic)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Social_Democracy_%28Czech_Republic%29.svg?width=160"
+},
+"cz|捷克社會民主黨": {
+"qid": "Q341148",
+"en": "Social Democracy (Czech Republic)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Social_Democracy_%28Czech_Republic%29.svg?width=160"
+},
+"de|基督教民主聯盟（CDU）": {
+"qid": "Q49762",
+"en": "Christian Democratic Union of Germany",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cdu-logo.svg?width=160"
+},
+"de|社會民主黨（SPD）": {
+"qid": "Q49768",
+"en": "Social Democratic Party of Germany",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sozialdemokratische_Partei_Deutschlands%2C_Logo_um_2000.svg?width=160"
+},
+"de|自由民主黨（FDP）": {
+"qid": "Q13124",
+"en": "Free Democratic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_der_FDP_2026.svg?width=160"
+},
+"dj|爭取進步人民聯盟": {
+"qid": "Q1817797",
+"en": "People's Rally for Progress",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/People%27s_Rally_for_Progress.png/250px-People%27s_Rally_for_Progress.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"dk|保守人民黨": {
+"qid": "Q902619",
+"en": "Conservative People's Party (Denmark)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Det_Konservative_Folkepartis_logo.svg?width=160"
+},
+"dk|社會民主黨": {
+"qid": "Q212101",
+"en": "Social Democrats (Denmark)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Socialdemokratiet_symbol_%282014%E2%80%93present%29.svg?width=160"
+},
+"dk|社會自由黨": {
+"qid": "Q916161",
+"en": "Danish Social Liberal Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Radikale_Venstre_logo_%282017%E2%80%932021%29.svg?width=160"
+},
+"dk|自由黨（Venstre）": {
+"qid": "Q217321",
+"en": "Venstre (Denmark)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Venstre_logo_%282019%E2%80%93present%29.svg?width=160"
+},
+"dm|多米尼克工黨": {
+"qid": "Q1287573",
+"en": "Dominica Labour Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/c/ce/Dominica_Labour_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"dm|多米尼克民主工黨": {
+"qid": "Q1287573",
+"en": "Dominica Labour Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/c/ce/Dominica_Labour_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"dm|多米尼克自由黨": {
+"qid": "Q1254046",
+"en": "Dominica Freedom Party"
+},
+"dm|聯合工人黨": {
+"qid": "Q1253956",
+"en": "United Workers' Party (Dominica)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/United_Workers%27_Party_%28Dominica%29_logo.png/250px-United_Workers%27_Party_%28Dominica%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"do|多明尼加解放黨": {
+"qid": "Q2511535",
+"en": "Dominican Liberation Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_de_la_Liberaci%C3%B3n_Dominicana.svg?width=160"
+},
+"do|多明尼加革命黨": {
+"qid": "Q31284",
+"en": "Dominican Revolutionary Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cb/2023_logo_of_the_Dominican_Revolutionary_Party.png/250px-2023_logo_of_the_Dominican_Revolutionary_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"do|多明尼加黨": {
+"qid": "Q3366373",
+"en": "Dominican Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A9raldique_meuble_Palmier_3.svg?width=160"
+},
+"do|現代革命黨": {
+"qid": "Q17515858",
+"en": "Modern Revolutionary Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PRM_%28Dominican_Republic%29_logo.png?width=160"
+},
+"dz|民族解放陣線": {
+"qid": "Q204543",
+"en": "National Liberation Front (Algeria)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/FLN_Logo.png?width=160"
+},
+"ec|主權祖國聯盟": {
+"qid": "Q289078",
+"en": "Mover (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/MOVER-35.svg?width=160"
+},
+"ec|人民力量集中黨": {
+"qid": "Q1123742",
+"en": "Concentration of People's Forces",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bandera_de_Concentraci%C3%B3n_de_Fuerzas_Populares.svg/250px-Bandera_de_Concentraci%C3%B3n_de_Fuerzas_Populares.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ec|保守黨": {
+"qid": "Q1523085",
+"en": "Conservative Party (Ecuador)"
+},
+"ec|創造機會運動": {
+"qid": "Q3894843",
+"en": "Creating Opportunities",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pol%C3%ADtica_de_Ecuador_-_Movimiento_CREO_Logo_2021.svg?width=160"
+},
+"ec|厄瓜多羅爾多斯黨": {
+"qid": "Q580666",
+"en": "Ecuadorian Roldosist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Roldosista_Ecuatoriano_01.svg?width=160"
+},
+"ec|國家民主行動": {
+"qid": "Q120971997",
+"en": "National Democratic Action (Ecuador)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Acci%C3%B3n_Democr%C3%A1tica_Nacional_Logo.svg?width=160"
+},
+"ec|基督教社會黨": {
+"qid": "Q499377",
+"en": "Christian Social Party (Ecuador)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Partido_Social_Cristiano_2024.png?width=160"
+},
+"ec|愛國社會黨": {
+"qid": "Q570082",
+"en": "Patriotic Society Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_-_Partido_Sociedad_Patri%C3%B3tica.svg?width=160"
+},
+"ec|民主左派": {
+"qid": "Q915562",
+"en": "Democratic Left (Ecuador)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Izquierdademocratica-ec.png?width=160"
+},
+"ec|阿爾法羅激進陣線": {
+"qid": "Q1455526",
+"en": "Alfarista Radical Front",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fra_ecuador.png?width=160"
+},
+"ee|中間黨": {
+"qid": "Q928652",
+"en": "Estonian Centre Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Eesti_Keskerakond_Teillogo.svg?width=160"
+},
+"ee|共和黨（Res Publica）": {
+"qid": "Q1471814",
+"en": "Res Publica Party"
+},
+"ee|愛沙尼亞人民陣線": {
+"qid": "Q599281",
+"en": "Popular Front of Estonia",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/14/Popular_Front_of_Estonia_logo.png/250px-Popular_Front_of_Estonia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ee|改革黨": {
+"qid": "Q738947",
+"en": "Estonian Reform Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/Estonian_Reform_Party_logo_2019.svg/250px-Estonian_Reform_Party_logo_2019.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ee|祖國聯盟": {
+"qid": "Q1428217",
+"en": "Pro Patria Union"
+},
+"ee|聯合黨": {
+"qid": "Q1370312",
+"en": "Estonian Coalition Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Estonian_Coalition_Party_Logo.svg/250px-Estonian_Coalition_Party_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"eg|民族民主黨": {
+"qid": "Q841133",
+"en": "National Democratic Party (Egypt)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8b/National_Democratic_Party_%28Egypt%29.svg/250px-National_Democratic_Party_%28Egypt%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"eg|自由與正義黨": {
+"qid": "Q685715",
+"en": "Freedom and Justice Party (Egypt)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/3/39/Freedom_and_Justice_Party_%28Egypt%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"eg|阿拉伯社會主義聯盟": {
+"qid": "Q624111",
+"en": "Arab Socialist Union (Egypt)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Emblem_of_the_Arab_Socialist_Union_%28Egypt%29.svg/250px-Emblem_of_the_Arab_Socialist_Union_%28Egypt%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"eg|阿拉伯社會主義聯盟／民族民主黨": {
+"qid": "Q624111",
+"en": "Arab Socialist Union (Egypt)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Emblem_of_the_Arab_Socialist_Union_%28Egypt%29.svg/250px-Emblem_of_the_Arab_Socialist_Union_%28Egypt%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"er|民主正義人民陣線": {
+"qid": "Q863376",
+"en": "People's Front for Democracy and Justice",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Logo_of_the_People%27s_Front_for_Democracy_and_Justice.png/250px-Logo_of_the_People%27s_Front_for_Democracy_and_Justice.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"es|人民黨（PP）": {
+"qid": "Q185088",
+"en": "People's Party (Spain)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_del_PP_%282022%29.svg?width=160"
+},
+"es|國民運動（佛朗哥黨）": {
+"qid": "Q1249339",
+"en": "FET y de las JONS",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoke_and_Arrows.svg?width=160"
+},
+"es|民主中間聯盟（UCD）": {
+"qid": "Q549209",
+"en": "Union of the Democratic Centre (Spain)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Union_de_Centro_Democratico_%28logo%29.svg?width=160"
+},
+"es|社會勞工黨（PSOE）": {
+"qid": "Q138198",
+"en": "Spanish Socialist Workers' Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_PSOE_41_Congreso.svg?width=160"
+},
+"et|繁榮黨": {
+"qid": "Q78108696",
+"en": "Prosperity Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f7/Prosperity_Party_logo.svg/250px-Prosperity_Party_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"et|衣索比亞人民革命民主陣線（南方人民民主運動）": {
+"qid": "Q1186157",
+"en": "Southern Ethiopian People's Democratic Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/31/Southern_Ethiopian_People%27s_Democratic_Movement.png/250px-Southern_Ethiopian_People%27s_Democratic_Movement.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"et|衣索比亞人民革命民主陣線（奧羅莫民主黨）": {
+"qid": "Q1186219",
+"en": "Oromo Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d3/Oromo_Democratic_Party_logo.png/250px-Oromo_Democratic_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"et|衣索比亞人民革命民主陣線（提格雷人民解放陣線）": {
+"qid": "Q1145280",
+"en": "Ethiopian People's Revolutionary Democratic Front",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/EPRDFsymbol.PNG/250px-EPRDFsymbol.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"et|衣索比亞工人黨": {
+"qid": "Q627213",
+"en": "Workers' Party of Ethiopia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Workers%27_Party_of_Ethiopia_Logo.svg?width=160"
+},
+"fi|中間黨": {
+"qid": "Q506591",
+"en": "Centre Party (Finland)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Keskusta_2026.svg?width=160"
+},
+"fi|民族聯合黨": {
+"qid": "Q304191",
+"en": "National Coalition Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nationale_Sammlungspartei_%28Finnland%29_logo.svg?width=160"
+},
+"fi|瑞典人民黨": {
+"qid": "Q845537",
+"en": "Swedish People's Party of Finland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ruotsalainen_kansanpuolue_Teillogo.svg?width=160"
+},
+"fi|社會民主黨": {
+"qid": "Q499029",
+"en": "Social Democratic Party of Finland",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sozialdemokratische_Partei_Finnlands_Logo.svg?width=160"
+},
+"fi|芬蘭人民民主聯盟": {
+"qid": "Q585735",
+"en": "Finnish People's Democratic League",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/de/Logo_of_the_Finnish_People%27s_Democratic_League.svg/250px-Logo_of_the_Finnish_People%27s_Democratic_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fi|農民聯盟": {
+"qid": "Q506591",
+"en": "Centre Party (Finland)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Keskusta_2026.svg?width=160"
+},
+"fj|人民聯盟": {
+"qid": "Q110677493",
+"en": "People's Alliance (Fiji)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b4/Logo_of_the_People%27s_Alliance_%28Fiji%29.png/250px-Logo_of_the_People%27s_Alliance_%28Fiji%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fj|斐濟優先黨": {
+"qid": "Q17069868",
+"en": "FijiFirst"
+},
+"fj|斐濟工黨": {
+"qid": "Q612939",
+"en": "Fiji Labour Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/da/Fiji_Labour_Party_Logo.jpg/250px-Fiji_Labour_Party_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fj|斐濟政黨（SVT）": {
+"qid": "Q7563246",
+"en": "Soqosoqo ni Vakavulewa ni Taukei",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Coat_of_arms_of_Fiji.svg/250px-Coat_of_arms_of_Fiji.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fj|聯合斐濟黨（SDL）": {
+"qid": "Q640308",
+"en": "Soqosoqo Duavata ni Lewenivanua",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Logo_of_the_Soqosoqo_Duavata_ni_Lewenivanua.png/250px-Logo_of_the_Soqosoqo_Duavata_ni_Lewenivanua.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fj|聯盟黨": {
+"qid": "Q2515030",
+"en": "Alliance Party (Fiji)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Coat_of_arms_of_Fiji.svg/250px-Coat_of_arms_of_Fiji.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fr|人民共和運動（MRP）": {
+"qid": "Q1236315",
+"en": "Popular Republican Movement",
+"logo": "https://upload.wikimedia.org/wikipedia/en/3/33/Popular_Republican_Movement_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"fr|人民運動聯盟（UMP）": {
+"qid": "Q173152",
+"en": "Union for a Popular Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d0/UMP.svg/250px-UMP.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fr|全國獨立農民中心（CNIP）": {
+"qid": "Q761433",
+"en": "National Centre of Independents and Peasants",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/30/Logo_of_National_Centre_of_Independents_and_Peasants.png/250px-Logo_of_National_Centre_of_Independents_and_Peasants.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fr|共和前進／復興黨": {
+"qid": "Q23731823",
+"en": "Renaissance (French political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/En_marche_logo.png?width=160"
+},
+"fr|共和民主人士聯盟（UDR）": {
+"qid": "Q1904825",
+"en": "Union of Democrats for the Republic",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-UDR.png?width=160"
+},
+"fr|共和聯盟（RPR）／人民運動聯盟（UMP）": {
+"qid": "Q1052584",
+"en": "Rally for the Republic",
+"logo": "https://upload.wikimedia.org/wikipedia/en/4/4a/Rassemblement_pour_la_R%C3%A9publique_%28logo%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"fr|工人國際法國支部（SFIO）": {
+"qid": "Q1332068",
+"en": "French Section of the Workers' International",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SFIO.svg?width=160"
+},
+"fr|抵抗運動民主社會聯盟（UDSR）": {
+"qid": "Q2164587",
+"en": "Democratic and Socialist Union of the Resistance"
+},
+"fr|新共和聯盟（UNR）": {
+"qid": "Q1904825",
+"en": "Union of Democrats for the Republic",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-UDR.png?width=160"
+},
+"fr|新共和聯盟（UNR）／共和民主人士聯盟（UDR）": {
+"qid": "Q1904825",
+"en": "Union of Democrats for the Republic",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-UDR.png?width=160"
+},
+"fr|民主中間派": {
+"qid": "Q2037506",
+"en": "Democratic Centre (France)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/9/95/CD-DC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"fr|激進黨": {
+"qid": "Q3141290",
+"en": "Republican, Radical and Radical-Socialist Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b4/Logo_of_the_Radical_Party_%28France%2C_2021%29.png/250px-Logo_of_the_Radical_Party_%28France%2C_2021%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"fr|獨立共和人士／法國民主聯盟（UDF）": {
+"qid": "Q827415",
+"en": "Union for French Democracy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/UDF_logo%2C_1978.jpg?width=160"
+},
+"fr|社會黨": {
+"qid": "Q170972",
+"en": "Socialist Party (France)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/Socialist_Party_%28France%29_2024_logo.svg/250px-Socialist_Party_%28France%29_2024_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ga|加彭民主集團": {
+"qid": "Q1762536",
+"en": "Gabonese Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Gabonese_Democratic_Party.png/250px-Gabonese_Democratic_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ga|加彭民主黨": {
+"qid": "Q1762536",
+"en": "Gabonese Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ce/Gabonese_Democratic_Party.png/250px-Gabonese_Democratic_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ga|民主建設者聯盟": {
+"qid": "Q134311805",
+"en": "Democratic Union of Builders",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/83/Union_d%C3%A9mocratique_des_b%C3%A2tisseurs.png/250px-Union_d%C3%A9mocratique_des_b%C3%A2tisseurs.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gb|保守黨": {
+"qid": "Q9626",
+"en": "Conservative Party (UK)"
+},
+"gb|工黨": {
+"qid": "Q9630",
+"en": "Labour Party (UK)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Labour_Party_Wordmark.svg?width=160"
+},
+"gd|全國民主大會黨": {
+"qid": "Q1254278",
+"en": "National Democratic Congress (Grenada)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ndc_logo_final-02.png?width=160"
+},
+"gd|新國家黨": {
+"qid": "Q1288287",
+"en": "New National Party (Grenada)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Logo_of_the_New_National_Party_%28Grenada%29.png/250px-Logo_of_the_New_National_Party_%28Grenada%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gd|新寶石運動": {
+"qid": "Q1267080",
+"en": "New JEWEL Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/New_JEWEL_Movement_logo.png/250px-New_JEWEL_Movement_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gd|格瑞那達聯合工黨": {
+"qid": "Q5607378",
+"en": "Grenada United Labour Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Pinwheeled_Red_Star.svg/250px-Pinwheeled_Red_Star.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ge|喬治亞公民聯盟": {
+"qid": "Q639395",
+"en": "Union of Citizens of Georgia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Union_of_Citizens_of_Georgia.svg?width=160"
+},
+"ge|喬治亞夢想": {
+"qid": "Q46516",
+"en": "Georgian Dream",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Georgian_Dream.svg?width=160"
+},
+"ge|圓桌會議—自由喬治亞": {
+"qid": "Q12867161",
+"en": "Round Table—Free Georgia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Round_Table%E2%80%94Free_Georgia_logo.png?width=160"
+},
+"ge|統一國民運動": {
+"qid": "Q2607801",
+"en": "Democratic Movement – United Georgia",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Georgian_Party_-_Democratic_Movement_United_Georgia.png/250px-Georgian_Party_-_Democratic_Movement_United_Georgia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gh|人民國家黨": {
+"qid": "Q2069633",
+"en": "People's National Party (Ghana)"
+},
+"gh|人民大會黨": {
+"qid": "Q1129392",
+"en": "Convention People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/CPP_%E2%80%92_Convention_People%27s_Party_logo.jpg?width=160"
+},
+"gh|全國民主大會黨": {
+"qid": "Q200875",
+"en": "National Democratic Congress (Ghana)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_National_Democratic_Congress_%28Ghana%29.svg?width=160"
+},
+"gh|新愛國黨": {
+"qid": "Q1148441",
+"en": "New Patriotic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/NewPatrioticParty_logo.svg?width=160"
+},
+"gh|進步黨": {
+"qid": "Q2112227",
+"en": "Progress Party (Ghana)"
+},
+"gm|人民進步黨": {
+"qid": "Q1752906",
+"en": "People's Progressive Party (The Gambia)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/People%27s_Progressive_Party_%28Gambia%29_logo.png/250px-People%27s_Progressive_Party_%28Gambia%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gm|國家人民黨": {
+"qid": "Q97180861",
+"en": "National People's Party (The Gambia)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/76/NPP_Gambia_logo.png/250px-NPP_Gambia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gm|愛國重新定向與建設聯盟": {
+"qid": "Q2143319",
+"en": "Alliance for Patriotic Reorientation and Construction",
+"logo": "https://upload.wikimedia.org/wikipedia/en/4/42/APRC_Gambia_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"gn|團結進步黨": {
+"qid": "Q1583061",
+"en": "Unity and Progress Party"
+},
+"gn|幾內亞人民聯盟": {
+"qid": "Q2663294",
+"en": "Rally of the Guinean People",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/48/Rally_of_the_Guinean_People_logo.png/250px-Rally_of_the_Guinean_People_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gn|幾內亞民主黨": {
+"qid": "Q1186265",
+"en": "Democratic Party of Guinea – African Democratic Rally"
+},
+"gq|全國工人統一黨": {
+"qid": "Q1606430",
+"en": "United National Workers' Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/a/a2/Logo_of_the_United_National_Workers%27_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"gq|赤道幾內亞人民理念": {
+"qid": "Q9006697",
+"en": "Popular Idea of Equatorial Guinea",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Flag_of_Equatorial_Guinea_%28without_coat_of_arms%29.svg/250px-Flag_of_Equatorial_Guinea_%28without_coat_of_arms%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gq|赤道幾內亞民主黨": {
+"qid": "Q945167",
+"en": "Democratic Party of Equatorial Guinea",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Democratic_Party_of_Equatorial_Guinea_%28PDGE%29.svg?width=160"
+},
+"gr|中間聯盟": {
+"qid": "Q1343608",
+"en": "Centre Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%CE%88%CE%BD%CF%89%CF%83%CE%B9%CF%82_%CE%9A%CE%AD%CE%BD%CF%84%CF%81%CE%BF%CF%85-01.svg?width=160"
+},
+"gr|中間聯盟脫黨派": {
+"qid": "Q1343608",
+"en": "Centre Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%CE%88%CE%BD%CF%89%CF%83%CE%B9%CF%82_%CE%9A%CE%AD%CE%BD%CF%84%CF%81%CE%BF%CF%85-01.svg?width=160"
+},
+"gr|人民黨": {
+"qid": "Q185088",
+"en": "People's Party (Spain)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_del_PP_%282022%29.svg?width=160"
+},
+"gr|全國激進聯盟": {
+"qid": "Q1371314",
+"en": "National Radical Union"
+},
+"gr|全希臘社會主義運動": {
+"qid": "Q203934",
+"en": "PASOK",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Panellinio_Sosialistiko_Kinima_Logo.svg?width=160"
+},
+"gr|希臘聯盟": {
+"qid": "Q3563354",
+"en": "Greek Rally"
+},
+"gr|希臘聯盟／全國激進聯盟": {
+"qid": "Q223153",
+"en": "New Democracy (Greece)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Democracy_Logo_2018.svg?width=160"
+},
+"gr|新民主黨": {
+"qid": "Q223153",
+"en": "New Democracy (Greece)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Democracy_Logo_2018.svg?width=160"
+},
+"gr|民族進步中間聯盟": {
+"qid": "Q3558610",
+"en": "National Progressive Center Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%CE%95%CE%A0%CE%95%CE%9A-01.svg?width=160"
+},
+"gr|激進左翼聯盟": {
+"qid": "Q222897",
+"en": "Syriza",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SYRIZA_logo_2020.svg?width=160"
+},
+"gr|自由民主中間黨": {
+"qid": "Q1343608",
+"en": "Centre Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%CE%88%CE%BD%CF%89%CF%83%CE%B9%CF%82_%CE%9A%CE%AD%CE%BD%CF%84%CF%81%CE%BF%CF%85-01.svg?width=160"
+},
+"gr|自由黨": {
+"qid": "Q937927",
+"en": "Liberal Party (Greece)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberal_Party_%28Greece%29_emblem_1910.svg?width=160"
+},
+"gr|進步黨": {
+"qid": "Q1371314",
+"en": "National Radical Union"
+},
+"gt|全國希望聯盟": {
+"qid": "Q1237557",
+"en": "National Unity of Hope"
+},
+"gt|制度民主黨": {
+"qid": "Q6041139",
+"en": "Institutional Democratic Party"
+},
+"gt|前進黨": {
+"qid": "Q54263394",
+"en": "Vamos (Guatemala)"
+},
+"gt|國家融合陣線": {
+"qid": "Q5869416",
+"en": "National Convergence Front",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Simbolo_FCN_Naci%C3%B3n.png?width=160"
+},
+"gt|國家進步黨": {
+"qid": "Q2073191",
+"en": "National Advancement Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PAN_Logo.svg?width=160"
+},
+"gt|團結行動運動": {
+"qid": "Q80380629",
+"en": "Solidarity Action Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_MAS_Guatemala_%281986-1996%29.svg?width=160"
+},
+"gt|愛國黨": {
+"qid": "Q1803640",
+"en": "Patriotic Party (Guatemala)"
+},
+"gt|民族民主和解黨": {
+"qid": "Q6972246",
+"en": "National Democratic Reconciliation Party"
+},
+"gt|民族解放運動": {
+"qid": "Q2185969",
+"en": "National Liberation Movement (Guatemala)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/MLN_Logo.svg?width=160"
+},
+"gt|瓜地馬拉共和陣線": {
+"qid": "Q731414",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/FRG_Logo.svg?width=160"
+},
+"gt|瓜地馬拉基督教民主黨": {
+"qid": "Q2297948",
+"en": "Guatemalan Christian Democracy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/DCG_Logo.svg?width=160"
+},
+"gt|種子運動": {
+"qid": "Q56274977",
+"en": "Movimiento Semilla",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Movimiento_Semilla.svg?width=160"
+},
+"gt|革命行動黨": {
+"qid": "Q7318726",
+"en": "Revolutionary Action Party"
+},
+"gw|幾內亞和維德角非洲獨立黨": {
+"qid": "Q776352",
+"en": "African Party for the Independence of Guinea and Cape Verde",
+"logo": "https://upload.wikimedia.org/wikipedia/en/0/03/African_Party_for_the_Independence_of_Guinea_and_Cape_Verde.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"gw|民主輪替運動G15": {
+"qid": "Q62258541",
+"en": "Madem G15",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/Madem-G15_logo.png/250px-Madem-G15_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gw|社會革新黨": {
+"qid": "Q461351",
+"en": "Party for Social Renewal",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/18/Flag_of_the_Party_for_Social_Renewal.svg/250px-Flag_of_the_Party_for_Social_Renewal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gy|人民全國大會黨": {
+"qid": "Q647210",
+"en": "People's National Congress Reform",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/People%27s_National_Congress-Reform_Flag_%28Guyana%29.svg/250px-People%27s_National_Congress-Reform_Flag_%28Guyana%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gy|人民全國大會黨改革派": {
+"qid": "Q647210",
+"en": "People's National Congress Reform",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/People%27s_National_Congress-Reform_Flag_%28Guyana%29.svg/250px-People%27s_National_Congress-Reform_Flag_%28Guyana%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"gy|人民進步黨／公民": {
+"qid": "Q1972521",
+"en": "People's Progressive Party/Civic",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/14/People%27s_Progressive_Party_Civic.png/250px-People%27s_Progressive_Party_Civic.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"hn|國民黨": {
+"qid": "Q1579466",
+"en": "National Party of Honduras",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PNH_2016_logo.svg?width=160"
+},
+"hn|自由與重建黨": {
+"qid": "Q970952",
+"en": "Liberty and Refoundation",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_LIBRE.svg?width=160"
+},
+"hn|自由黨": {
+"qid": "Q538272",
+"en": "Liberal Party of Honduras",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberal_Party_of_Honduras_flag.svg?width=160"
+},
+"hr|克羅埃西亞民主聯盟": {
+"qid": "Q738439",
+"en": "Croatian Democratic Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/HDZ_logo.svg?width=160"
+},
+"hr|社會民主黨": {
+"qid": "Q830323",
+"en": "Social Democratic Party of Croatia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Socijaldemokratska_Partija_Hrvatske_Logo.svg?width=160"
+},
+"ht|人民鬥爭組織": {
+"qid": "Q3356033",
+"en": "Struggling People's Organization",
+"logo": "https://upload.wikimedia.org/wikipedia/en/f/f8/Struggling_People%27s_Organization.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ht|全國團結黨": {
+"qid": "Q16587373",
+"en": "National Unity Party (Haiti)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_National_Unity_Party_%28Haiti%29.svg?width=160"
+},
+"ht|團結黨": {
+"qid": "Q22032417",
+"en": "Inite",
+"logo": "https://upload.wikimedia.org/wikipedia/en/3/3a/Inite_Haiti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ht|希望黨（Lespwa）／團結黨（Inite）": {
+"qid": "Q3088455",
+"en": "Lespwa"
+},
+"ht|拉瓦拉斯家族": {
+"qid": "Q1395689",
+"en": "Fanmi Lavalas",
+"logo": "https://upload.wikimedia.org/wikipedia/en/6/6a/Fanmi_Lavalas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ht|民主聯盟黨": {
+"qid": "Q5255547",
+"en": "Democratic Alliance (Haiti)"
+},
+"ht|海地光頭黨": {
+"qid": "Q21207600",
+"en": "Haitian Tèt Kale Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/Logo_of_the_Haitian_T%C3%A8t_Kale_Party.svg/250px-Logo_of_the_Haitian_T%C3%A8t_Kale_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ht|農民回應黨": {
+"qid": "Q3456317",
+"en": "Repons Peyizan",
+"logo": "https://upload.wikimedia.org/wikipedia/en/c/cc/Repons_Peyizan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ht|進步國家民主人士聯盟": {
+"qid": "Q3419888",
+"en": "Rally of Progressive National Democrats",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/e1/Rally_of_Progressive_National_Democrats.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"hu|匈牙利共產黨": {
+"qid": "Q537649",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Party_of_Communists_in_Hungary.svg?width=160"
+},
+"hu|匈牙利勞動人民黨": {
+"qid": "Q925418",
+"en": "Hungarian Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Hungarian_Communist_Party.svg?width=160"
+},
+"hu|匈牙利民主論壇": {
+"qid": "Q766275",
+"en": "Hungarian Democratic Forum"
+},
+"hu|匈牙利社會主義工人黨": {
+"qid": "Q925418",
+"en": "Hungarian Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Hungarian_Communist_Party.svg?width=160"
+},
+"hu|匈牙利社會主義工人黨→匈牙利社會黨": {
+"qid": "Q16412",
+"en": "Hungarian Socialist Workers' Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_star.svg?width=160"
+},
+"hu|匈牙利社會黨": {
+"qid": "Q753223",
+"en": "Hungarian Socialist Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Logo_of_the_Hungarian_Socialist_Party.svg/250px-Logo_of_the_Hungarian_Socialist_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"hu|尊重與自由黨（提薩黨）": {
+"qid": "Q125418097",
+"en": "Tisza Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Tisza_Logo%2C_2026.svg?width=160"
+},
+"hu|獨立小農黨": {
+"qid": "Q1006287",
+"en": "Independent Smallholders, Agrarian Workers and Civic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/FKGP_logo.png/250px-FKGP_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"hu|青年民主主義者聯盟": {
+"qid": "Q387006",
+"en": "Fidesz",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fiatal.Demokrat%C3%A1k.Sz%C3%B6vets%C3%A9ge_1990-1998.png?width=160"
+},
+"hu|青民盟－基督教民主人民黨": {
+"qid": "Q387006",
+"en": "Fidesz",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fiatal.Demokrat%C3%A1k.Sz%C3%B6vets%C3%A9ge_1990-1998.png?width=160"
+},
+"id|印尼民主奮鬥黨": {
+"qid": "Q1186306",
+"en": "Indonesian Democratic Party of Struggle",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/COLLECTIE_TROPENMUSEUM_Vlag_van_de_Partai_Demokrasi_Indonesia_Perjuangan_TMnr_6195-1.jpg?width=160"
+},
+"id|大印尼運動黨": {
+"qid": "Q4261459",
+"en": "Gerindra Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partai_Gerindra_logo.jpg?width=160"
+},
+"id|專業集團": {
+"qid": "Q1536552",
+"en": "Golkar",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Golkar.svg?width=160"
+},
+"id|專業集團（軍方）": {
+"qid": "Q1536552",
+"en": "Golkar",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Golkar.svg?width=160"
+},
+"id|民主黨": {
+"qid": "Q1186227",
+"en": "Democratic Party (Indonesia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Democratic_Party_%28Indonesia%29.svg?width=160"
+},
+"id|民族覺醒黨": {
+"qid": "Q1257317",
+"en": "National Awakening Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pkbdiy.jpg?width=160"
+},
+"ie|共和黨（Fianna Fáil）": {
+"qid": "Q216517",
+"en": "Fianna Fáil",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fianna_F%C3%A1il_logo.png?width=160"
+},
+"ie|統一黨（Fine Gael）": {
+"qid": "Q247135",
+"en": "Fine Gael",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fine_Gael_logo.png?width=160"
+},
+"il|亞米納（新右翼）": {
+"qid": "Q60226041",
+"en": "New Right (Israel)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_HaYamin_HeHadash.svg?width=160"
+},
+"il|以色列地工人黨": {
+"qid": "Q1453052",
+"en": "Mapai",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mapai_Logo_1950.svg?width=160"
+},
+"il|以色列工黨": {
+"qid": "Q210703",
+"en": "Israeli Labor Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/HaAvoda_Logo.svg?width=160"
+},
+"il|利庫德集團": {
+"qid": "Q187009",
+"en": "Likud",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Likud_Logo.svg?width=160"
+},
+"il|前進黨": {
+"qid": "Q39655",
+"en": "Kadima",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Kadima.svg?width=160"
+},
+"il|未來黨": {
+"qid": "Q622716",
+"en": "Yesh Atid",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/YeshAtidLogo.svg?width=160"
+},
+"il|正直黨": {
+"qid": "Q136306684",
+"en": "Yashar (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yashar_party_logo.png?width=160"
+},
+"in|人民黨": {
+"qid": "Q2352638",
+"en": "Janata Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f3/Janata_Party_symbol.png/250px-Janata_Party_symbol.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"in|人民黨（世俗）": {
+"qid": "Q6150842",
+"en": "Janata Party (Secular)"
+},
+"in|人民黨（新）": {
+"qid": "Q1601619",
+"en": "Janata Dal (Secular)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Indian_election_symbol_female_farmer.svg/250px-Indian_election_symbol_female_farmer.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"in|印度人民黨": {
+"qid": "Q10230",
+"en": "Bharatiya Janata Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/898-8987765_bharatiya-janata-party-bjp-symbol-1.png?width=160"
+},
+"in|印度國民大會黨": {
+"qid": "Q10225",
+"en": "Indian National Congress",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_National_Congress_hand_logo.svg?width=160"
+},
+"in|社會主義人民黨（國家）": {
+"qid": "Q10660839",
+"en": "Samajwadi Janata Party (Rashtriya)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Indian_Election_Symbol_Tree.png/250px-Indian_Election_Symbol_Tree.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"iq|伊拉克民族和諧運動": {
+"qid": "Q1572765",
+"en": "Iraqi National Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/Iraqi_National_Movement_logo.svg/250px-Iraqi_National_Movement_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"iq|伊斯蘭達瓦黨": {
+"qid": "Q1048242",
+"en": "Islamic Dawa Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Islamic_Dawa_Party_Emblem.svg?width=160"
+},
+"iq|伊斯蘭達瓦黨／勝利聯盟": {
+"qid": "Q1048242",
+"en": "Islamic Dawa Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Islamic_Dawa_Party_Emblem.svg?width=160"
+},
+"iq|阿拉伯復興社會黨": {
+"qid": "Q1878844",
+"en": "Arab Socialist Ba'ath Party – Iraq Region",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Baath_Eagle_Arabia.jpg?width=160"
+},
+"iq|阿拉伯社會主義聯盟": {
+"qid": "Q179933",
+"en": "Ba'ath Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Syrian_Baath_Logo.svg?width=160"
+},
+"is|左翼綠色運動": {
+"qid": "Q1130754",
+"en": "Left-Green Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Vinstri_Gr%C3%A6n_Logo_%282021%29.png?width=160"
+},
+"is|獨立黨": {
+"qid": "Q218303",
+"en": "Independence Party (Iceland)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Party_%28Iceland%29%2C_2017_logo.svg?width=160"
+},
+"is|社會民主聯盟": {
+"qid": "Q1141127",
+"en": "Social Democratic Alliance",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Merki_samfylkingarinnar.svg?width=160"
+},
+"is|社會民主黨": {
+"qid": "Q1753703",
+"en": "Social Democratic Party (Iceland)"
+},
+"is|進步黨": {
+"qid": "Q1046777",
+"en": "Progressive Party (Iceland)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Merki_Framsoknar_%282021%29.svg?width=160"
+},
+"it|共和黨（PRI）": {
+"qid": "Q767560",
+"en": "Italian Republican Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partito_Repubblicano_Italiano_-_logo_%28Italy%2C_1946%29.svg?width=160"
+},
+"it|天主教民主黨（DC）": {
+"qid": "Q815348",
+"en": "Christian Democracy (Italy)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/DC_Party_Logo_%281968-1992%29.svg?width=160"
+},
+"it|左派民主黨（DS）": {
+"qid": "Q541679",
+"en": "Democrats of the Left",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/Democratici_di_Sinistra.svg/250px-Democratici_di_Sinistra.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"it|民主黨（PD）": {
+"qid": "Q47729",
+"en": "Democratic Party (Italy)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partito_Democratico_Italy.svg?width=160"
+},
+"it|社會黨（PSI）": {
+"qid": "Q590750",
+"en": "Italian Socialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_PSI_%281978-1987%29.svg?width=160"
+},
+"it|義大利兄弟黨（FdI）": {
+"qid": "Q1757843",
+"en": "Brothers of Italy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Results_of_the_2024_European_Parliament_Election_in_Italy_by_Comune_%28cropped%29.svg?width=160"
+},
+"it|義大利力量黨（FI）": {
+"qid": "Q215350",
+"en": "Forza Italia (1994)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Forza_Italia_-_logo_%28Italy%2C_1993-2009%29.svg?width=160"
+},
+"it|自由人民黨（PdL）": {
+"qid": "Q47720",
+"en": "The People of Freedom",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Il_Popolo_della_Libert%C3%A0.svg?width=160"
+},
+"it|行動黨": {
+"qid": "Q764125",
+"en": "Action Party (Italy)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partito_d%27Azione_-_logo_%28Italy%2C_1942-1947%29.svg?width=160"
+},
+"jm|人民民族黨": {
+"qid": "Q1162691",
+"en": "People's National Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/People%27s_National_Party_%28Jamaica%29_logo.svg?width=160"
+},
+"jm|牙買加工黨": {
+"qid": "Q1539301",
+"en": "Jamaica Labour Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jamaica_Labour_Party_Logo_%282024-present%29.svg?width=160"
+},
+"jp|新生黨": {
+"qid": "Q60169",
+"en": "Japan Renewal Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Japan_Renewal_Party_Logo.svg?width=160"
+},
+"jp|日本新黨": {
+"qid": "Q1403968",
+"en": "Japan New Party"
+},
+"jp|日本民主黨／自由民主黨": {
+"qid": "Q232595",
+"en": "Liberal Democratic Party (Japan)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%87%AA%E6%B0%91%E5%85%9ALogo.svg?width=160"
+},
+"jp|日本社會黨": {
+"qid": "Q1144146",
+"en": "Japan Socialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_Socialist_Party_logo.svg?width=160"
+},
+"jp|日本自由黨": {
+"qid": "Q232595",
+"en": "Liberal Democratic Party (Japan)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%87%AA%E6%B0%91%E5%85%9ALogo.svg?width=160"
+},
+"jp|民主自由黨／自由黨": {
+"qid": "Q232595",
+"en": "Liberal Democratic Party (Japan)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%87%AA%E6%B0%91%E5%85%9ALogo.svg?width=160"
+},
+"jp|民主黨": {
+"qid": "Q200314",
+"en": "Democratic Party of Japan",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Democratic_Party_of_Japan_Logo.svg?width=160"
+},
+"jp|自由民主黨": {
+"qid": "Q232595",
+"en": "Liberal Democratic Party (Japan)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%87%AA%E6%B0%91%E5%85%9ALogo.svg?width=160"
+},
+"ke|全國聯盟（銀禧聯盟）": {
+"qid": "Q27963537",
+"en": "Jubilee Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Logo_for_the_Kenyan_polticial_party_Jubilee%2C_taken_from_its_official_website_jubileeparty.ke.svg/250px-Logo_for_the_Kenyan_polticial_party_Jubilee%2C_taken_from_its_official_website_jubileeparty.ke.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ke|民族團結黨": {
+"qid": "Q2559675",
+"en": "Party of National Unity (Kenya)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/ef/Logo_of_Party_of_National_Unity_Kenya.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ke|聯合民主聯盟": {
+"qid": "Q7889105",
+"en": "United Republican Party (Kenya)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fa/United_Republican_Party_%28Kenya%29_Logo.jpg/250px-United_Republican_Party_%28Kenya%29_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ke|肯亞非洲民族聯盟": {
+"qid": "Q1422517",
+"en": "Kenya African National Union",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Kenya_African_National_Union_flag.png/250px-Kenya_African_National_Union_flag.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ke|銀禧黨": {
+"qid": "Q27963537",
+"en": "Jubilee Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Logo_for_the_Kenyan_polticial_party_Jubilee%2C_taken_from_its_official_website_jubileeparty.ke.svg/250px-Logo_for_the_Kenyan_polticial_party_Jubilee%2C_taken_from_its_official_website_jubileeparty.ke.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"kg|光明道路黨": {
+"qid": "Q413561",
+"en": "Ak Jol",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/e6/Logo_of_the_Ak_Jol.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"kg|吉爾吉斯人民運動": {
+"qid": "Q7165632",
+"en": "People's Movement of Kyrgyzstan"
+},
+"kg|吉爾吉斯社會民主黨": {
+"qid": "Q24511",
+"en": "Social Democratic Party of Kyrgyzstan",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SDPK.svg?width=160"
+},
+"kg|吉爾吉斯黨": {
+"qid": "Q24482",
+"en": "Respublika–Ata Zhurt",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/LogoRAJ.svg?width=160"
+},
+"kg|愛國者黨": {
+"qid": "Q104778590",
+"en": "Mekenchil",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e1/Mekenchil_logo.png/250px-Mekenchil_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"kh|人民社會同盟": {
+"qid": "Q2401103",
+"en": "Sangkum",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Royal_arms_of_Cambodia.svg/250px-Royal_arms_of_Cambodia.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"kh|奉辛比克黨": {
+"qid": "Q117815",
+"en": "FUNCINPEC",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/FUNCINPEC_logo.png?width=160"
+},
+"kh|柬埔寨人民革命黨": {
+"qid": "Q769308",
+"en": "Cambodian People's Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/19/Cambodian_People%27s_Party_%28emblem%29.png/250px-Cambodian_People%27s_Party_%28emblem%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"kh|柬埔寨人民黨": {
+"qid": "Q769308",
+"en": "Cambodian People's Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/19/Cambodian_People%27s_Party_%28emblem%29.png/250px-Cambodian_People%27s_Party_%28emblem%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"kh|柬埔寨共產黨": {
+"qid": "Q8711543",
+"en": "Communist Party of Kampuchea",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Communist_Party_of_Kampuchea.svg?width=160"
+},
+"kh|社會共和黨": {
+"qid": "Q4921442",
+"en": "Social Republican Party"
+},
+"ki|國家進步黨": {
+"qid": "Q3366396",
+"en": "National Progressive Party (Kiribati)"
+},
+"ki|守護議事堂黨": {
+"qid": "Q1254124",
+"en": "Protect the Maneaba",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Coat_of_arms_of_Kiribati.svg/250px-Coat_of_arms_of_Kiribati.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ki|擁抱吉里巴斯黨": {
+"qid": "Q23058731",
+"en": "Tobwaan Kiribati Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f6/Tobwaan_Kiribati.png/250px-Tobwaan_Kiribati.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ki|真理之柱黨": {
+"qid": "Q546130",
+"en": "Pillars of Truth",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a4/Pillars_of_Truth_-_Kiribati.png/250px-Pillars_of_Truth_-_Kiribati.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"km|葛摩復興大會": {
+"qid": "Q5166253",
+"en": "Convention for the Renewal of the Comoros",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/66/Logo_of_the_Convention_for_the_Renewal_of_the_Comoros.png/250px-Logo_of_the_Convention_for_the_Renewal_of_the_Comoros.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"km|葛摩民主聯盟": {
+"qid": "Q5155192",
+"en": "Comorian Union for Progress"
+},
+"km|葛摩進步聯盟": {
+"qid": "Q5155192",
+"en": "Comorian Union for Progress"
+},
+"kn|人民工黨（團結團隊）": {
+"qid": "Q22080592",
+"en": "People's Labour Party (Saint Kitts and Nevis)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1d/People%27s_Labour_Party_SK%26N.png/250px-People%27s_Labour_Party_SK%26N.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"kn|人民行動運動": {
+"qid": "Q3102757",
+"en": "People's Action Movement",
+"logo": "https://upload.wikimedia.org/wikipedia/en/8/8c/People%27s_Action_Movement_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"kn|聖克里斯多福及尼維斯工黨": {
+"qid": "Q250738",
+"en": "Saint Kitts and Nevis Labour Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Kitts_and_Nevis_Labour_Party.png?width=160"
+},
+"kp|朝鮮勞動黨": {
+"qid": "Q49623",
+"en": "Workers' Party of Korea",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/WPK_symbol.svg?width=160"
+},
+"kr|共同民主黨": {
+"qid": "Q15978686",
+"en": "Democratic Party of Korea",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Logo_of_the_Democratic_Party_of_Korea.svg?width=160"
+},
+"kr|國民力量": {
+"qid": "Q85412437",
+"en": "People Power Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_People_Power_Party_of_Korea.svg?width=160"
+},
+"kr|大國家黨／新世界黨": {
+"qid": "Q20916",
+"en": "Liberty Korea Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Liberty_Korea_Party.svg?width=160"
+},
+"kr|新世界黨": {
+"qid": "Q20916",
+"en": "Liberty Korea Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Liberty_Korea_Party.svg?width=160"
+},
+"kr|新千年民主黨／開放我們的黨": {
+"qid": "Q488952",
+"en": "Democratic Party (South Korea, 2000)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Millennium_Democratic_Party.svg?width=160"
+},
+"kr|新政治國民會議／新千年民主黨": {
+"qid": "Q488952",
+"en": "Democratic Party (South Korea, 2000)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Millennium_Democratic_Party.svg?width=160"
+},
+"kr|民主共和黨": {
+"qid": "Q483127",
+"en": "Democratic Republican Party (South Korea)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%AF%BC%EC%A3%BC%EA%B3%B5%ED%99%94%EB%8B%B9_%EC%9B%8C%EB%93%9C%EB%A7%88%ED%81%AC.svg?width=160"
+},
+"kr|民主正義黨": {
+"qid": "Q489162",
+"en": "Democratic Justice Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Democratic_Justice_Party_%281987-1990%29.svg?width=160"
+},
+"kr|民主正義黨／民主自由黨": {
+"qid": "Q489162",
+"en": "Democratic Justice Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Democratic_Justice_Party_%281987-1990%29.svg?width=160"
+},
+"kr|民主自由黨／新韓國黨": {
+"qid": "Q7009697",
+"en": "New Korea Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%AF%BC%EC%A3%BC%EC%9E%90%EC%9C%A0%EB%8B%B9_%EC%8B%AC%EB%B3%BC.svg?width=160"
+},
+"kr|自由黨": {
+"qid": "Q497541",
+"en": "Liberal Party (South Korea)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9E%90%EC%9C%A0%EB%8B%B9_%EB%A1%9C%EA%B3%A0.svg?width=160"
+},
+"kr|開放我們的黨": {
+"qid": "Q489124",
+"en": "Uri Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Uri_Party.svg?width=160"
+},
+"kz|祖國之光黨": {
+"qid": "Q1195092"
+},
+"kz|祖國之光黨／阿瑪納特黨": {
+"qid": "Q1195092"
+},
+"la|保衛國家利益委員會": {
+"qid": "Q5152972",
+"en": "Committee for the Defence of National Interests"
+},
+"la|國家進步黨": {
+"qid": "Q6669707",
+"en": "National Progressive Party (Laos)"
+},
+"la|寮國人民革命黨": {
+"qid": "Q756180",
+"en": "Lao People's Revolutionary Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/LPRP_logo.svg/250px-LPRP_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lb|憲政集團": {
+"qid": "Q12191666",
+"en": "Constitutional Bloc (Lebanon)"
+},
+"lb|憲政集團／國家自由黨": {
+"qid": "Q1851961",
+"en": "National Liberal Party (Lebanon)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Liberal_Party_%28Lebanon%29_Logo.svg?width=160"
+},
+"lb|未來運動": {
+"qid": "Q228720",
+"en": "Future Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Future_Movement.svg?width=160"
+},
+"lb|自由愛國運動": {
+"qid": "Q1454007",
+"en": "Free Patriotic Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Free_Patriotic_Movement.svg?width=160"
+},
+"lb|長槍黨": {
+"qid": "Q502276",
+"en": "Kataeb Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kataeb_Party_logo.svg?width=160"
+},
+"lb|阿茲姆運動": {
+"qid": "Q55604591",
+"en": "Azm Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/84/AzmTayyar-logo.png/250px-AzmTayyar-logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lb|馬拉達運動": {
+"qid": "Q1892248",
+"en": "Marada Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Marada_Movement_logo.png/250px-Marada_Movement_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lc|聖露西亞工黨": {
+"qid": "Q1292804",
+"en": "Saint Lucia Labour Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Lucia_Labour_Party_logo.png?width=160"
+},
+"lc|聯合工人黨": {
+"qid": "Q1292795",
+"en": "United Workers Party (Saint Lucia)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/7/75/United_Workers_Party_%28Saint_Lucia%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"li|祖國聯盟": {
+"qid": "Q49673",
+"en": "Patriotic Union (Liechtenstein)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaterl%C3%A4ndische_Union_Logo.svg?width=160"
+},
+"li|進步市民黨": {
+"qid": "Q49670",
+"en": "Progressive Citizens' Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Fortschrittliche_B%C3%BCrgerpartei_in_Liechtenstein.svg?width=160"
+},
+"lk|全國人民力量": {
+"qid": "Q104901719",
+"en": "National People's Power",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/NPP_Logo.png?width=160"
+},
+"lk|斯里蘭卡人民陣線": {
+"qid": "Q28456145",
+"en": "Sri Lanka Podujana Peramuna",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/Sri_Lanka_Podujana_Peramuna_logo.png/250px-Sri_Lanka_Podujana_Peramuna_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lk|斯里蘭卡自由黨": {
+"qid": "Q1591064",
+"en": "Sri Lanka Freedom Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9b/Sri_Lanka_Freedom_Party_logo.png/250px-Sri_Lanka_Freedom_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lk|聯合國民黨": {
+"qid": "Q1321770",
+"en": "United National Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/United_National_Party_logo.png/250px-United_National_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lr|全國愛國黨": {
+"qid": "Q1142176",
+"en": "National Patriotic Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/3/30/National_Patriotic_Party_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"lr|團結黨": {
+"qid": "Q550159",
+"en": "Unity Party (Liberia)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Logo_of_the_Unity_Party_%28Liberia%29.png/250px-Logo_of_the_Unity_Party_%28Liberia%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lr|民主變革大會": {
+"qid": "Q1125914",
+"en": "Congress for Democratic Change",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Congress_for_Democratic_Change_logo.png/250px-Congress_for_Democratic_Change_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lr|真輝格黨": {
+"qid": "Q2164376",
+"en": "True Whig Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/True_Whig_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"lr|賴比瑞亞人民黨": {
+"qid": "Q6541131",
+"en": "Liberian People's Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/Liberian_People%27s_Party_logo.png/250px-Liberian_People%27s_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lr|賴比瑞亞國家民主黨": {
+"qid": "Q1520172",
+"en": "National Democratic Party of Liberia",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/15/Logo_of_the_National_Democratic_Party_of_Liberia.png/250px-Logo_of_the_National_Democratic_Party_of_Liberia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lr|賴比瑞亞行動黨": {
+"qid": "Q6541113",
+"en": "Liberian Action Party"
+},
+"ls|全巴蘇托大會": {
+"qid": "Q1346132",
+"en": "All Basotho Convention",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Logo_of_the_All_Basotho_Convention.png/250px-Logo_of_the_All_Basotho_Convention.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ls|巴蘇托國民黨": {
+"qid": "Q304032",
+"en": "Basotho National Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_the_Basotho_National_Party.svg/250px-Flag_of_the_Basotho_National_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ls|巴蘇托蘭大會黨": {
+"qid": "Q939391",
+"en": "Lesotho Congress for Democracy",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/LCD_Lesotho_flag.gif/250px-LCD_Lesotho_flag.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ls|民主大會": {
+"qid": "Q1185836",
+"en": "Democratic Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/81/Logo_of_the_Democratic_Congress.png/250px-Logo_of_the_Democratic_Congress.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ls|繁榮革命黨": {
+"qid": "Q114562488",
+"en": "Revolution for Prosperity",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Revolution_for_Prosperity.png?width=160"
+},
+"ls|賴索托民主大會": {
+"qid": "Q939391",
+"en": "Lesotho Congress for Democracy",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/LCD_Lesotho_flag.gif/250px-LCD_Lesotho_flag.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lt|民主勞動黨": {
+"qid": "Q63755",
+"en": "Democratic Labour Party of Lithuania",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/LDDP-logo.svg?width=160"
+},
+"lt|社會民主黨": {
+"qid": "Q4362",
+"en": "Social Democratic Party of Lithuania"
+},
+"lt|祖國聯盟": {
+"qid": "Q81556",
+"en": "Homeland Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/TS-LKD%2C_sin_logo.svg?width=160"
+},
+"lt|立陶宛自由聯盟": {
+"qid": "Q1465376",
+"en": "Communist Party of Lithuania",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%9F%D0%A1%D0%A1.svg?width=160"
+},
+"lu|基督教社會人民黨": {
+"qid": "Q1344670",
+"en": "Christian Social People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_CSV.svg?width=160"
+},
+"lu|民主黨": {
+"qid": "Q1029792",
+"en": "Democratic Party (Luxembourg)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Demokratesch_Partei_Logo.svg?width=160"
+},
+"lv|人民黨": {
+"qid": "Q1250133",
+"en": "People's Party (Latvia)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/a/ac/People%27s_Party_%28Latvia%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"lv|利耶帕亞黨（綠農聯盟）": {
+"qid": "Q11813060",
+"en": "Liepāja Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Liep%C4%81ja_Party.svg?width=160"
+},
+"lv|團結": {
+"qid": "Q992046",
+"en": "Unity (Latvia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/New_logo_of_the_Unity_%28Latvia%29.svg?width=160"
+},
+"lv|拉脫維亞之路": {
+"qid": "Q1507032",
+"en": "Latvian Way",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Latvian_Way_logo.png/250px-Latvian_Way_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lv|拉脫維亞人民陣線": {
+"qid": "Q1507032",
+"en": "Latvian Way",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Latvian_Way_logo.png/250px-Latvian_Way_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lv|拉脫維亞第一黨/拉脫維亞之路": {
+"qid": "Q1507032",
+"en": "Latvian Way",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Latvian_Way_logo.png/250px-Latvian_Way_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"lv|拉脫維亞綠黨": {
+"qid": "Q1135496",
+"en": "Latvian Green Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lv_logo_zp.svg?width=160"
+},
+"lv|新團結": {
+"qid": "Q992046",
+"en": "Unity (Latvia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/New_logo_of_the_Unity_%28Latvia%29.svg?width=160"
+},
+"lv|新時代黨": {
+"qid": "Q1357342",
+"en": "New Era Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jaunais_laiks_Logo.png?width=160"
+},
+"lv|祖國與自由/LNNK": {
+"qid": "Q1479723",
+"en": "For Fatherland and Freedom/LNNK",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Party_For_Fatherland_and_Freedom.svg?width=160"
+},
+"md|摩爾多瓦共和國共產黨人黨": {
+"qid": "Q750116",
+"en": "Party of Communists of the Republic of Moldova",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Party_of_Communists_of_the_Republic_of_Moldova.svg?width=160"
+},
+"md|摩爾多瓦民主農業黨": {
+"qid": "Q3776593",
+"en": "Agrarian Party of Moldova",
+"logo": "https://upload.wikimedia.org/wikipedia/en/2/22/Agrarian_Party_of_Moldova_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"md|摩爾多瓦民主黨": {
+"qid": "Q750116",
+"en": "Party of Communists of the Republic of Moldova",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Party_of_Communists_of_the_Republic_of_Moldova.svg?width=160"
+},
+"md|社會主義者黨": {
+"qid": "Q2603304",
+"en": "Party of Socialists of the Republic of Moldova",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Party_of_Socialists_of_the_Republic_of_Moldova.svg?width=160"
+},
+"md|自由民主黨": {
+"qid": "Q663461",
+"en": "Liberal Democratic Party of Moldova",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/Logo_of_the_Liberal_Democratic_Party_of_Moldova.svg/250px-Logo_of_the_Liberal_Democratic_Party_of_Moldova.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"md|自由黨": {
+"qid": "Q1822918",
+"en": "Liberal Party (Moldova)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/37/Liberal_Party_of_Moldova_logo.png/250px-Liberal_Party_of_Moldova_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"md|行動與團結黨": {
+"qid": "Q24909066",
+"en": "Party of Action and Solidarity",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Party_of_Action_and_Solidarity.svg?width=160"
+},
+"me|歐洲現在運動": {
+"qid": "Q113453660",
+"en": "Europe Now!",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/16/Logo_of_the_Europe_Now.png/250px-Logo_of_the_Europe_Now.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"me|社會主義者民主黨": {
+"qid": "Q648211",
+"en": "Democratic Party of Socialists of Montenegro",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Democratic_Party_of_Socialists_logo_2021.svg?width=160"
+},
+"me|聯合改革行動": {
+"qid": "Q21029989",
+"en": "United Reform Action",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ujedinjenareformskaakcija.png?width=160"
+},
+"mg|以工作評判黨": {
+"qid": "Q2783589",
+"en": "Judged by Your Work Party"
+},
+"mg|我愛馬達加斯加": {
+"qid": "Q7800104",
+"en": "Tiako i Madagasikara",
+"logo": "https://upload.wikimedia.org/wikipedia/en/c/ce/Tiako_I_Madagasikara_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"mg|社會民主黨": {
+"qid": "Q7550585",
+"en": "Social Democratic Party of Madagascar",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7f/Logo_of_the_Social_Democratic_Party_of_Madagascar.png/250px-Logo_of_the_Social_Democratic_Party_of_Madagascar.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mg|馬達加斯加青年決心黨": {
+"qid": "Q8058262",
+"en": "Young Malagasies Determined",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanora_Malagasy_Vonona_logo.png?width=160"
+},
+"mg|馬達加斯加革命先鋒": {
+"qid": "Q514599",
+"en": "Malagasy Revolutionary Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/de/Malagasy_Revolutionary_Party_logo.png/250px-Malagasy_Revolutionary_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mh|我們的島嶼黨": {
+"qid": "Q4687713",
+"en": "Aelon̄ Kein Ad"
+},
+"mh|聯合人民黨": {
+"qid": "Q1566850",
+"en": "United Democratic Party (Marshall Islands)"
+},
+"mh|聯合民主黨": {
+"qid": "Q1566850",
+"en": "United Democratic Party (Marshall Islands)"
+},
+"mk|VMRO-DPMNE": {
+"qid": "Q945717",
+"en": "VMRO-DPMNE"
+},
+"mk|民主整合聯盟": {
+"qid": "Q1186346",
+"en": "Democratic Union for Integration",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Bashkimi_Demokratik_p%C3%ABr_Integrim.svg/250px-Bashkimi_Demokratik_p%C3%ABr_Integrim.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mk|馬其頓社會民主聯盟": {
+"qid": "Q160188",
+"en": "Social Democratic Union of Macedonia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B0_%D0%A1%D0%BE%D1%86%D0%B8%D1%98%D0%B0%D0%BB%D0%B4%D0%B5%D0%BC%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D1%81%D0%BA%D0%B8_%D0%A1%D0%BE%D1%98%D1%83%D0%B7_%D0%BD%D0%B0_%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%98%D0%B0_%28%D0%A1%D0%94%D0%A1%D0%9C%29.svg?width=160"
+},
+"ml|蘇丹聯盟－非洲民主聯盟": {
+"qid": "Q1163319",
+"en": "Sudanese Union – African Democratic Rally",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Coat_of_arms_of_Mali.svg/250px-Coat_of_arms_of_Mali.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ml|馬利人民民主聯盟": {
+"qid": "Q4157657",
+"en": "Democratic Union of the Malian People"
+},
+"ml|馬利民主聯盟": {
+"qid": "Q2838240",
+"en": "Alliance for Democracy in Mali",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/ADEMA-PASJ_logo.png/250px-ADEMA-PASJ_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ml|馬利聯盟": {
+"qid": "Q2838240",
+"en": "Alliance for Democracy in Mali",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9e/ADEMA-PASJ_logo.png/250px-ADEMA-PASJ_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mm|全國民主聯盟": {
+"qid": "Q849603",
+"en": "National League for Democracy",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_National_League_for_Democracy.svg/250px-Flag_of_National_League_for_Democracy.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mm|反法西斯人民自由同盟": {
+"qid": "Q574639",
+"en": "Anti-Fascist People's Freedom League",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_the_AFPFL.svg/250px-Flag_of_the_AFPFL.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mm|緬甸社會主義綱領黨": {
+"qid": "Q2464703",
+"en": "Burma Socialist Programme Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Burma_Socialist_Programme_Party.png?width=160"
+},
+"mm|聯邦鞏固與發展黨": {
+"qid": "Q1318070",
+"en": "Union Solidarity and Development Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/Union_Solidarity_and_Development_Party_logo.png/250px-Union_Solidarity_and_Development_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mn|民主黨": {
+"qid": "Q1186234",
+"en": "Democratic Party (Mongolia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Democratic_Party_of_Mongolia_emblem_since_2026.svg?width=160"
+},
+"mn|蒙古人民革命黨": {
+"qid": "Q1127178",
+"en": "Mongolian People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Mongolian_People%27s_Party.svg?width=160"
+},
+"mn|蒙古人民革命黨（2010）": {
+"qid": "Q1186234",
+"en": "Democratic Party (Mongolia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Democratic_Party_of_Mongolia_emblem_since_2026.svg?width=160"
+},
+"mn|蒙古人民黨": {
+"qid": "Q1127178",
+"en": "Mongolian People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Mongolian_People%27s_Party.svg?width=160"
+},
+"mr|共和聯盟": {
+"qid": "Q7886485",
+"en": "Union for the Republic (Mauritania)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7d/Union_for_the_Republic_%28Mauritania%29_Logo.svg/250px-Union_for_the_Republic_%28Mauritania%29_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mr|共和聯盟／公平黨": {
+"qid": "Q7886485",
+"en": "Union for the Republic (Mauritania)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7d/Union_for_the_Republic_%28Mauritania%29_Logo.svg/250px-Union_for_the_Republic_%28Mauritania%29_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mr|民主社會共和黨": {
+"qid": "Q3366690",
+"en": "Republican Party for Democracy and Renewal",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/Logo_of_PRDR_%28Mauritania%29.png/250px-Logo_of_PRDR_%28Mauritania%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mr|茅利塔尼亞人民黨": {
+"qid": "Q1698098",
+"en": "Mauritanian People's Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/National_Seal_of_Mauritania.svg/250px-National_Seal_of_Mauritania.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mt|國民黨": {
+"qid": "Q594056",
+"en": "Nationalist Party (Malta)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logotipo_Partido_Nacionalista_de_Malta.png?width=160"
+},
+"mt|工黨": {
+"qid": "Q684886",
+"en": "Labour Party (Malta)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblema_tal-Partit_tal-%C4%A6addiema.png?width=160"
+},
+"mu|工黨": {
+"qid": "Q3366796",
+"en": "Labour Party (Mauritius)"
+},
+"mu|戰鬥社會主義運動": {
+"qid": "Q6851928",
+"en": "Militant Socialist Movement"
+},
+"mu|模里西斯戰鬥運動": {
+"qid": "Q3326727",
+"en": "Mauritian Militant Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_MMM.jpg?width=160"
+},
+"mv|人民國民大會黨": {
+"qid": "Q61750742",
+"en": "People's National Congress (Maldives)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6a/PNC_Maldives_logo.svg/250px-PNC_Maldives_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mv|人民黨": {
+"qid": "Q2477147",
+"en": "Dhivehi Rayyithunge Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d5/DRP_Logo_2011.svg/250px-DRP_Logo_2011.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mv|民主黨": {
+"qid": "Q1778600",
+"en": "Maldivian Democratic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mdp-logo-original.svg?width=160"
+},
+"mv|民族團結黨": {
+"qid": "Q5527681",
+"en": "Gaumee Itthihaad",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fc/Gaumee_Itthihaad_logo.png/250px-Gaumee_Itthihaad_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mv|進步黨": {
+"qid": "Q7248786",
+"en": "Progressive Party of Maldives",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f4/Progressive_Party_of_Maldives_logo.svg/250px-Progressive_Party_of_Maldives_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mw|人民黨": {
+"qid": "Q2069639",
+"en": "People's Party (Malawi)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/PP_Malawi_flag.jpg/250px-PP_Malawi_flag.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mw|民主進步黨": {
+"qid": "Q1185876",
+"en": "Democratic Progressive Party (Malawi)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/DPP_Malawi_Logo.png/250px-DPP_Malawi_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mw|聯合民主陣線": {
+"qid": "Q775844",
+"en": "United Democratic Front (Malawi)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/60/Logo_of_the_United_Democratic_Front_%28Malawi%29.png/250px-Logo_of_the_United_Democratic_Front_%28Malawi%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mw|馬拉威大會黨": {
+"qid": "Q1037389",
+"en": "Malawi Congress Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b0/Logo_of_the_Malawi_Congress_Party.svg/250px-Logo_of_the_Malawi_Congress_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"mx|國家復興運動黨": {
+"qid": "Q15717618",
+"en": "Morena (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Morena_logo_%28Mexico%29.svg?width=160"
+},
+"mx|國家行動黨": {
+"qid": "Q851087",
+"en": "National Action Party (Mexico)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PAN_logo_%28Mexico%29.svg?width=160"
+},
+"mx|墨西哥革命黨（革命制度黨前身）": {
+"qid": "Q682969",
+"en": "Institutional Revolutionary Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PRI_logo_%28Mexico%29.svg?width=160"
+},
+"mx|革命制度黨": {
+"qid": "Q682969",
+"en": "Institutional Revolutionary Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PRI_logo_%28Mexico%29.svg?width=160"
+},
+"my|人民公正黨（希望聯盟）": {
+"qid": "Q1756601",
+"en": "People's Justice Party (Malaysia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Parti_Keadilan_Rakyat_logo.svg?width=160"
+},
+"my|土著團結黨（國民聯盟）": {
+"qid": "Q26871088",
+"en": "Malaysian United Indigenous Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Parti_Pribumi_Bersatu_Malaysia_Logo.svg/250px-Parti_Pribumi_Bersatu_Malaysia_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"my|土著團結黨（希望聯盟）": {
+"qid": "Q26871088",
+"en": "Malaysian United Indigenous Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Parti_Pribumi_Bersatu_Malaysia_Logo.svg/250px-Parti_Pribumi_Bersatu_Malaysia_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"my|巫統（國民陣線）": {
+"qid": "Q1668154",
+"en": "UMNO",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/UMNO_logo.svg?width=160"
+},
+"my|巫統（聯盟）": {
+"qid": "Q1668154",
+"en": "UMNO",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/UMNO_logo.svg?width=160"
+},
+"mz|莫三比克解放陣線": {
+"qid": "Q504564",
+"en": "FRELIMO",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/FRELIMO_Emblem.svg?width=160"
+},
+"na|西南非人民組織": {
+"qid": "Q467711",
+"en": "SWAPO",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/79/Logo_of_the_SWAPO_Party_of_Namibia.png/250px-Logo_of_the_SWAPO_Party_of_Namibia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ne|全國社會發展運動": {
+"qid": "Q1968011",
+"en": "National Movement for the Society of Development",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/97/Mouvement_National_de_la_Soci%C3%A9t%C3%A9_de_D%C3%A9veloppement-Nassara_%28logo%29.png/250px-Mouvement_National_de_la_Soci%C3%A9t%C3%A9_de_D%C3%A9veloppement-Nassara_%28logo%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ne|尼日民主社會主義黨": {
+"qid": "Q1968253",
+"en": "Nigerien Party for Democracy and Socialism",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b8/PNDS_Niger_logo.png/250px-PNDS_Niger_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ne|尼日進步黨－非洲民主聯盟": {
+"qid": "Q429170",
+"en": "Rassemblement Démocratique Africain"
+},
+"ne|民主社會大會": {
+"qid": "Q1186361",
+"en": "Democratic and Social Convention",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Coat_of_arms_of_Niger.svg/250px-Coat_of_arms_of_Niger.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ng|人民民主黨": {
+"qid": "Q1551163",
+"en": "Peoples Democratic Party (Nigeria)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/62/Logo_of_the_Peoples_Democratic_Party_%28Nigeria%29.png/250px-Logo_of_the_Peoples_Democratic_Party_%28Nigeria%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ng|全進步大會黨": {
+"qid": "Q4729266",
+"en": "All Progressives Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/All_Progressives_Congress_logo.png/250px-All_Progressives_Congress_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ng|北方人民大會黨": {
+"qid": "Q7058854",
+"en": "Northern People's Congress"
+},
+"ng|奈及利亞國家黨": {
+"qid": "Q6974818",
+"en": "National Party of Nigeria",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Coat_of_arms_of_Nigeria.svg/250px-Coat_of_arms_of_Nigeria.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ni|全國反對派聯盟": {
+"qid": "Q3784387",
+"en": "National Opposition Union (Nicaragua, 1990)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Bandera_Union_Nacional_Opositora.png/250px-Bandera_Union_Nacional_Opositora.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ni|憲政自由黨": {
+"qid": "Q1422066",
+"en": "Constitutionalist Liberal Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bandera_PLC_Nicaragua.svg/250px-Bandera_PLC_Nicaragua.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ni|桑定民族解放陣線": {
+"qid": "Q27389",
+"en": "Sandinista National Liberation Front",
+"logo": "https://upload.wikimedia.org/wikipedia/en/5/59/FSLN_%28Nicaragua%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ni|民族主義自由黨": {
+"qid": "Q2054654",
+"en": "Nationalist Liberal Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/23Flag%28Plain%29R.svg/250px-23Flag%28Plain%29R.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"nl|反革命黨（ARP）": {
+"qid": "Q574747",
+"en": "Anti-Revolutionary Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anti-Revolutionaire_Partij_logo_%281968-1980%29.svg?width=160"
+},
+"nl|基督教民主聯盟（CDA）": {
+"qid": "Q273749",
+"en": "Christian Democratic Appeal",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/CDA_logo_2021.svg?width=160"
+},
+"nl|天主教人民黨（KVP）": {
+"qid": "Q1548365",
+"en": "Catholic People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Katholieke_Volkspartij_logo_%281970%29.svg?width=160"
+},
+"nl|工黨（PvdA）": {
+"qid": "Q275441",
+"en": "Labour Party (Netherlands)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PvdA_logo_%282018%E2%80%932026%29.svg?width=160"
+},
+"nl|民主66（D66）": {
+"qid": "Q747910",
+"en": "Democrats 66",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/D66_logo_%282019%E2%80%93present%29.svg?width=160"
+},
+"nl|自由思想民主聯盟→工黨": {
+"qid": "Q275441",
+"en": "Labour Party (Netherlands)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PvdA_logo_%282018%E2%80%932026%29.svg?width=160"
+},
+"nl|自由民主人民黨（VVD）": {
+"qid": "Q239333",
+"en": "People's Party for Freedom and Democracy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/VVD_logo_%282020%E2%80%93present%29.svg?width=160"
+},
+"no|中間黨": {
+"qid": "Q493685",
+"en": "Centre Party (Norway)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Senterpartiets_logo.png?width=160"
+},
+"no|保守黨": {
+"qid": "Q586364",
+"en": "Conservative Party (Norway)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_del_Partido_Conservador_de_Noruega.png?width=160"
+},
+"no|基督教民主黨": {
+"qid": "Q1166025",
+"en": "Christian Democratic Party (Norway)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/2025_logo_of_the_Christian_Democratic_Party_%28Norway%29.svg?width=160"
+},
+"no|工黨": {
+"qid": "Q190219",
+"en": "Labour Party (Norway)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Arbeidarpartiet.svg?width=160"
+},
+"np|國家民主黨": {
+"qid": "Q2632719",
+"en": "Rastriya Prajatantra Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Rppnepalflagnewversion.png?width=160"
+},
+"np|國家獨立黨": {
+"qid": "Q112895056",
+"en": "Rastriya Swatantra Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/e9/Logo_of_the_Rastriya_Swatantra_Party.svg/250px-Logo_of_the_Rastriya_Swatantra_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"np|尼泊爾人民議會黨": {
+"qid": "Q6994386"
+},
+"np|尼泊爾共產黨（毛主義中心）": {
+"qid": "Q506537",
+"en": "Communist Party of Nepal (Maoist Centre)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Communist_Party_of_Nepal_%28Maoist_Centre%29.svg?width=160"
+},
+"np|尼泊爾共產黨（聯合馬列）": {
+"qid": "Q426963",
+"en": "Communist Party of Nepal (Unified Marxist–Leninist)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/CPN-UML.svg?width=160"
+},
+"np|尼泊爾大會黨": {
+"qid": "Q216660",
+"en": "Nepali Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Nepali_Congress_flag.svg/250px-Nepali_Congress_flag.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"np|尼泊爾大會黨（民主派）": {
+"qid": "Q216660",
+"en": "Nepali Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Nepali_Congress_flag.svg/250px-Nepali_Congress_flag.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"np|尼泊爾聯合共產黨（毛主義）": {
+"qid": "Q506537",
+"en": "Communist Party of Nepal (Maoist Centre)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Communist_Party_of_Nepal_%28Maoist_Centre%29.svg?width=160"
+},
+"nr|中間黨": {
+"qid": "Q1934307",
+"en": "Centre Party (Nauru)"
+},
+"nr|諾魯民主黨": {
+"qid": "Q1186291",
+"en": "Democratic Party of Nauru"
+},
+"nr|諾魯黨": {
+"qid": "Q1186291",
+"en": "Democratic Party of Nauru"
+},
+"nz|國家黨": {
+"qid": "Q204716",
+"en": "New Zealand National Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Zealand_National_Party_logo_%282017%E2%80%93present%29.svg?width=160"
+},
+"nz|工黨": {
+"qid": "Q1048192",
+"en": "New Zealand Labour Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Labour_Party_NZ_logo.png?width=160"
+},
+"pa|國家愛國聯盟": {
+"qid": "Q6974827",
+"en": "National Patriotic Coalition"
+},
+"pa|國家自由黨": {
+"qid": "Q6974101",
+"en": "National Liberal Party (Panama)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/F1_red_flag.svg/250px-F1_red_flag.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pa|實現目標黨": {
+"qid": "Q106319619",
+"en": "Realizing Goals",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Logo_of_the_Realizing_Goals.png/250px-Logo_of_the_Realizing_Goals.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pa|巴拿馬主義黨": {
+"qid": "Q628468",
+"en": "Panameñista Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/3/33/Paname%C3%B1ista_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"pa|民主變革黨": {
+"qid": "Q5255581",
+"en": "Democratic Change (Panama)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_-_Cambio_Democr%C3%A1tico_%28Panam%C3%A1%29.svg?width=160"
+},
+"pa|民主革命黨": {
+"qid": "Q1630365",
+"en": "Democratic Revolutionary Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PRD_panama_Party.png?width=160"
+},
+"pe|人民力量黨": {
+"qid": "Q1472820",
+"en": "Popular Force",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fuerza_popular.svg?width=160"
+},
+"pe|人民行動黨": {
+"qid": "Q599149",
+"en": "Popular Action (Peru)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Acci%C3%B3n_Popular.png?width=160"
+},
+"pe|全國民主陣線": {
+"qid": "Q5391172",
+"en": "National Democratic Front (Peru)"
+},
+"pe|可能的秘魯": {
+"qid": "Q1420702",
+"en": "Possible Peru",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/04/Logo_of_the_Possible_Peru.png/250px-Logo_of_the_Possible_Peru.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pe|我們是秘魯": {
+"qid": "Q5255708",
+"en": "We Are Peru",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Partido_Democr%C3%A1tico_Somos_Per%C3%BA.svg?width=160"
+},
+"pe|改變90": {
+"qid": "Q5025084",
+"en": "Cambio 90",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_cambio_90.svg?width=160"
+},
+"pe|改變90－新多數": {
+"qid": "Q5025084",
+"en": "Cambio 90",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_cambio_90.svg?width=160"
+},
+"pe|秘魯人要改變": {
+"qid": "Q23783750",
+"en": "Peruvians for Change",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Peruanos_Por_el_Kambio.png?width=160"
+},
+"pe|秘魯民主運動": {
+"qid": "Q5948160",
+"en": "Peruvian Democratic Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Movimiento_Democr%C3%A1tico_Peruano_emblema.png/250px-Movimiento_Democr%C3%A1tico_Peruano_emblema.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pe|秘魯民族主義黨": {
+"qid": "Q669307",
+"en": "Peruvian Nationalist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_-_Partido_Nacionalista_Peruano.svg?width=160"
+},
+"pe|紫色黨": {
+"qid": "Q48796385",
+"en": "Purple Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Morado_logo.svg?width=160"
+},
+"pe|自由秘魯": {
+"qid": "Q102333715",
+"en": "Free Peru",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Per%C3%BA_Libre_logo.svg?width=160"
+},
+"pe|阿普拉黨": {
+"qid": "Q855669",
+"en": "American Popular Revolutionary Alliance",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/APRA_Peru_logo.svg?width=160"
+},
+"pg|人民全國代表大會黨": {
+"qid": "Q24708",
+"en": "People's National Congress (Papua New Guinea)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/24/People%27s_National_Congress_%28Papua_New_Guinea%29_Logo.png/250px-People%27s_National_Congress_%28Papua_New_Guinea%29_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pg|人民民主運動": {
+"qid": "Q7165524",
+"en": "People's Democratic Movement",
+"logo": "https://upload.wikimedia.org/wikipedia/en/8/84/Logo_of_the_People%27s_Democratic_Movement.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"pg|人民進步黨": {
+"qid": "Q2069646",
+"en": "People's Progress Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/a/a0/Logo_of_the_People%27s_Progress_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"pg|國民聯盟黨": {
+"qid": "Q1313018",
+"en": "National Alliance Party (Papua New Guinea)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f5/Logo_of_the_National_Alliance_Party_%28Papua_New_Guinea%29.png/250px-Logo_of_the_National_Alliance_Party_%28Papua_New_Guinea%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pg|潘古黨": {
+"qid": "Q2007531",
+"en": "Pangu Pati",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6b/Logo_of_the_Pangu_Pati.png/250px-Logo_of_the_Pangu_Pati.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ph|力量-基督教穆斯林民主黨": {
+"qid": "Q3240730",
+"en": "Lakas–CMD",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Lakas_CMD.svg/250px-Lakas_CMD.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ph|國民黨": {
+"qid": "Q302210",
+"en": "Nacionalista Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Nacionalista_Party_logo.svg/250px-Nacionalista_Party_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ph|國民黨／新社會運動": {
+"qid": "Q302210",
+"en": "Nacionalista Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Nacionalista_Party_logo.svg/250px-Nacionalista_Party_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ph|自由黨": {
+"qid": "Q1476937",
+"en": "Liberal Party (Philippines)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/Liberal_Party_of_the_Philippines_%28LP%29.svg/250px-Liberal_Party_of_the_Philippines_%28LP%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ph|菲律賓民主人民力量黨": {
+"qid": "Q7140531",
+"en": "PDP–Laban",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PDP-Laban_logo.svg?width=160"
+},
+"ph|菲律賓群眾奮鬥黨": {
+"qid": "Q1476937",
+"en": "Liberal Party (Philippines)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/Liberal_Party_of_the_Philippines_%28LP%29.svg/250px-Liberal_Party_of_the_Philippines_%28LP%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ph|菲律賓聯邦黨": {
+"qid": "Q60749150",
+"en": "Partido Federal ng Pilipinas",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/64/Logo_of_the_Federal_Party_of_the_Philippines.png/250px-Logo_of_the_Federal_Party_of_the_Philippines.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pk|人民黨": {
+"qid": "Q186591",
+"en": "Pakistan People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Pakistan_People%27s_Party.svg?width=160"
+},
+"pk|俾路支人民黨": {
+"qid": "Q55604783",
+"en": "Balochistan Awami Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Balochistan_Awami_Party_%28BAP%29_logo.png?width=160"
+},
+"pk|共和黨": {
+"qid": "Q7314629",
+"en": "Republican Party (Pakistan)"
+},
+"pk|正義運動黨": {
+"qid": "Q284454",
+"en": "Pakistan Tehreek-e-Insaf",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Pakistan_Tehreek-e-Insaf.svg?width=160"
+},
+"pk|穆斯林聯盟": {
+"qid": "Q223898",
+"en": "All-India Muslim League",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Pakistan_Star%26Crescent.svg/250px-Pakistan_Star%26Crescent.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pk|穆斯林聯盟（謝里夫派）": {
+"qid": "Q799577",
+"en": "Pakistan Muslim League – Nawaz",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pml-n.jpg?width=160"
+},
+"pl|公民綱領": {
+"qid": "Q156868",
+"en": "Civic Platform"
+},
+"pl|公民聯盟": {
+"qid": "Q156868",
+"en": "Civic Platform"
+},
+"pl|團結選舉行動": {
+"qid": "Q416916",
+"en": "Solidarity Electoral Action",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/Logo_of_Akcja_Wyborcza_Solidarno%C5%9B%C4%87.svg/250px-Logo_of_Akcja_Wyborcza_Solidarno%C5%9B%C4%87.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pl|民主左派聯盟": {
+"qid": "Q953174",
+"en": "Democratic Left Alliance (Poland)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Democratic_Left_Association.png?width=160"
+},
+"pl|民主聯盟": {
+"qid": "Q1476149",
+"en": "Democratic Union (Poland)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Unia_demokratyczna_logo.png?width=160"
+},
+"pl|法律與公正黨": {
+"qid": "Q156874",
+"en": "Law and Justice",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2a/Logo_of_the_Law_and_Justice.svg/250px-Logo_of_the_Law_and_Justice.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pl|波蘭人民黨": {
+"qid": "Q218477",
+"en": "Polish People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Polnische_Bauernpartei_%28PSL%29_Logo.svg?width=160"
+},
+"pl|波蘭共和國社會民主黨": {
+"qid": "Q1628291",
+"en": "Social Democracy of the Republic of Poland",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/90/Logo_of_Socjaldemokracja_Rzeczypospolitej_Polskiej.svg/250px-Logo_of_Socjaldemokracja_Rzeczypospolitej_Polskiej.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"pl|波蘭工人黨": {
+"qid": "Q537303",
+"en": "Polish United Workers' Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Polish_United_Workers%27_Party.svg?width=160"
+},
+"pl|波蘭統一工人黨": {
+"qid": "Q537303",
+"en": "Polish United Workers' Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Polish_United_Workers%27_Party.svg?width=160"
+},
+"pl|自由民主大會": {
+"qid": "Q2307945",
+"en": "Freedom Union (Poland)"
+},
+"pt|國民聯盟": {
+"qid": "Q954010",
+"en": "National Union (Portugal)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Uni%C3%A3o_Nacional_logo%2C_1938_version.svg?width=160"
+},
+"pt|民主社會中間黨": {
+"qid": "Q1054298",
+"en": "CDS – People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/CDS_%E2%80%93_People%27s_Party_logo.svg?width=160"
+},
+"pt|社會民主黨": {
+"qid": "Q595575",
+"en": "Social Democratic Party (Portugal)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Social_Democrata_Logo.svg?width=160"
+},
+"pt|社會黨": {
+"qid": "Q847263",
+"en": "Socialist Party (Portugal)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PS_Logo_%28Text_version%29.png?width=160"
+},
+"py|正統激進自由黨": {
+"qid": "Q2735114",
+"en": "Authentic Radical Liberal Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Authentic_Radical_Liberal_Party_logo_%282018_variant%29.svg?width=160"
+},
+"py|紅黨（科羅拉多黨）": {
+"qid": "Q928949",
+"en": "Colorado Party (Paraguay)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Colorado_Party_%28Paraguay%29.svg?width=160"
+},
+"py|變革愛國聯盟（基督教民主黨）": {
+"qid": "Q1814544",
+"en": "Patriotic Alliance for Change"
+},
+"ro|國家自由黨": {
+"qid": "Q686228",
+"en": "National Liberal Party (Romania)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partidul_Na%C8%9Bional_Liberal_%28PNL%29_logo.svg?width=160"
+},
+"ro|基督教民主國家農民黨（民主會議）": {
+"qid": "Q2420523",
+"en": "Romanian Democratic Convention",
+"logo": "https://upload.wikimedia.org/wikipedia/en/b/bb/Logo_of_the_Romanian_Democratic_Convention.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ro|救國陣線": {
+"qid": "Q2455738",
+"en": "National Salvation Front (Romania)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d9/Logo_of_the_National_Salvation_Front_%28Romania%29.svg/250px-Logo_of_the_National_Salvation_Front_%28Romania%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ro|民主救國陣線／社會民主黨": {
+"qid": "Q2891183",
+"en": "Democratic Front of National Salvation",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/96/Logo_of_the_Democratic_National_Salvation_Front.png/250px-Logo_of_the_Democratic_National_Salvation_Front.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ro|民主黨": {
+"qid": "Q13359938",
+"en": "Democratic Party (Romania)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/2/29/Logo_of_the_Democratic_Party_%28Romania%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ro|社會民主黨": {
+"qid": "Q752435",
+"en": "Social Democratic Party (Romania)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Social_Democratic_Party_%28Romania%29_%28cropped%29.svg?width=160"
+},
+"ro|羅馬尼亞共產黨": {
+"qid": "Q256121",
+"en": "Romanian Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_PCR.svg?width=160"
+},
+"ro|羅馬尼亞共產黨（工人黨）": {
+"qid": "Q256121",
+"en": "Romanian Communist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_PCR.svg?width=160"
+},
+"ro|農民陣線": {
+"qid": "Q1470070",
+"en": "Ploughmen's Front",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wheat_%26_sickle%2C_FP.svg?width=160"
+},
+"rs|南斯拉夫共產主義者聯盟": {
+"qid": "Q641691",
+"en": "League of Communists of Yugoslavia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_LCY_%28SKJ%29.svg?width=160"
+},
+"rs|塞爾維亞前進黨": {
+"qid": "Q253586",
+"en": "Serbian Progressive Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Serbian_Progressive_Party_logo.svg?width=160"
+},
+"rs|塞爾維亞民主黨": {
+"qid": "Q640380",
+"en": "New Democratic Party of Serbia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_New_Democratic_Party_of_Serbia.png?width=160"
+},
+"rs|塞爾維亞社會黨": {
+"qid": "Q752521",
+"en": "Socialist Party of Serbia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Socialist_Party_of_Serbia.svg?width=160"
+},
+"rs|民主黨": {
+"qid": "Q281986",
+"en": "Democratic Party (Serbia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Democratic_Party_%28Serbia%29.svg?width=160"
+},
+"rs|社會民主聯盟": {
+"qid": "Q1263608",
+"en": "Social Democratic Union (Serbia)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/a/a9/Social_Democratic_Union_%28Serbia%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ru|統一俄羅斯": {
+"qid": "Q151469",
+"en": "United Russia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B4%D0%A0%D0%BE_%28%D0%BB%D0%BE%D0%B3%29.svg?width=160"
+},
+"ru|蘇聯共產黨": {
+"qid": "Q79854",
+"en": "Communist Party of the Soviet Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%9F%D0%A1%D0%A1.svg?width=160"
+},
+"rw|全國發展革命運動": {
+"qid": "Q957943",
+"en": "National Revolutionary Movement for Development",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Coat_of_arms_of_Rwanda_%281962-2001%29.svg/250px-Coat_of_arms_of_Rwanda_%281962-2001%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"rw|盧安達愛國陣線": {
+"qid": "Q690240",
+"en": "Rwandan Patriotic Front",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ea/Logo_of_the_Rwandan_Patriotic_Front.svg/250px-Logo_of_the_Rwandan_Patriotic_Front.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"rw|胡圖解放運動黨": {
+"qid": "Q912006",
+"en": "Parmehutu"
+},
+"sb|人民聯盟黨": {
+"qid": "Q7165458",
+"en": "People's Alliance Party (Solomon Islands)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Coat_of_arms_of_the_Solomon_Islands.svg/250px-Coat_of_arms_of_the_Solomon_Islands.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sb|改革民主黨": {
+"qid": "Q7307392",
+"en": "Reform Democratic Party"
+},
+"sb|獨立議員協會": {
+"qid": "Q4809848",
+"en": "Association of Independent Members",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Coat_of_arms_of_the_Solomon_Islands.svg/250px-Coat_of_arms_of_the_Solomon_Islands.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sb|索羅門群島民主黨": {
+"qid": "Q5255692",
+"en": "Solomon Islands Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/Solomon_Islands_Democratic_Party_Logo.jpg/250px-Solomon_Islands_Democratic_Party_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sb|索羅門群島聯合黨": {
+"qid": "Q7558648",
+"en": "Solomon Islands United Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Coat_of_arms_of_the_Solomon_Islands.svg/250px-Coat_of_arms_of_the_Solomon_Islands.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sb|索羅門群島自由黨": {
+"qid": "Q5943774",
+"en": "Solomon Islands Liberal Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Coat_of_arms_of_the_Solomon_Islands.svg/250px-Coat_of_arms_of_the_Solomon_Islands.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sb|農村發展黨": {
+"qid": "Q6971557",
+"en": "National Coalition for Reform and Advancement"
+},
+"sc|人民黨／聯合塞席爾": {
+"qid": "Q206395",
+"en": "United Seychelles",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/United_Seychelles_logo.png?width=160"
+},
+"sc|塞席爾人民聯合黨／人民進步陣線": {
+"qid": "Q206395",
+"en": "United Seychelles",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/United_Seychelles_logo.png?width=160"
+},
+"sc|塞席爾人民進步陣線": {
+"qid": "Q206395",
+"en": "United Seychelles",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/United_Seychelles_logo.png?width=160"
+},
+"sc|塞席爾人民進步陣線／人民黨": {
+"qid": "Q206395",
+"en": "United Seychelles",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/United_Seychelles_logo.png?width=160"
+},
+"sc|塞席爾國家黨（塞席爾民主聯盟）": {
+"qid": "Q48797479",
+"en": "Linyon Demokratik Seselwa",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Linyon_Demokratik_Seselwa_logo.svg/250px-Linyon_Demokratik_Seselwa_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sc|塞席爾民主黨": {
+"qid": "Q1266507",
+"en": "Seychelles Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Democratic_Party_of_Seychelles_logo.png/250px-Democratic_Party_of_Seychelles_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sc|聯合塞席爾": {
+"qid": "Q206395",
+"en": "United Seychelles",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/United_Seychelles_logo.png?width=160"
+},
+"sd|國民大會黨": {
+"qid": "Q1471945",
+"en": "National Congress Party (Sudan)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Congress_of_Sudan_logo.png?width=160"
+},
+"sd|民族聯合黨": {
+"qid": "Q5255850",
+"en": "Democratic Unionist Party (Sudan)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sudan_%281956%E2%80%931970%29.svg?width=160"
+},
+"sd|烏瑪黨": {
+"qid": "Q4116138",
+"en": "National Umma Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_National_Umma_Party.png?width=160"
+},
+"sd|蘇丹社會主義聯盟": {
+"qid": "Q1577744",
+"en": "Sudanese Socialist Union",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Flag_of_the_Sudanese_Socialist_Union.svg/250px-Flag_of_the_Sudanese_Socialist_Union.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"se|中間黨": {
+"qid": "Q110832",
+"en": "Centre Party (Sweden)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/C_v1.svg?width=160"
+},
+"se|溫和黨": {
+"qid": "Q110843",
+"en": "Moderate Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/M_v1.svg?width=160"
+},
+"se|瑞典社會民主工人黨": {
+"qid": "Q105112",
+"en": "Swedish Social Democratic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Stockholm_City_Council_election_%28cropped%29.svg?width=160"
+},
+"sg|人民行動黨": {
+"qid": "Q371395",
+"en": "People's Action Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PAP_logo_variation.svg?width=160"
+},
+"si|斯洛維尼亞基督教民主黨": {
+"qid": "Q1258564",
+"en": "New Slovenia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nova_Slovenija_Logo.svg?width=160"
+},
+"si|斯洛維尼亞民主黨": {
+"qid": "Q526294",
+"en": "Slovenian Democratic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SDS_logotype.svg?width=160"
+},
+"si|新斯洛維尼亞": {
+"qid": "Q1258564",
+"en": "New Slovenia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nova_Slovenija_Logo.svg?width=160"
+},
+"si|沙雷茨名單": {
+"qid": "Q53678274",
+"en": "List of Marjan Šarec",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/LM%C5%A0_logo.png?width=160"
+},
+"si|現代中間黨": {
+"qid": "Q17118212",
+"en": "Modern Centre Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SMC_logo.svg?width=160"
+},
+"si|社會民主人士": {
+"qid": "Q917211",
+"en": "Social Democrats (Slovenia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Socialni_demokrati_Logo.svg?width=160"
+},
+"si|積極斯洛維尼亞": {
+"qid": "Q678466",
+"en": "Positive Slovenia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pozitivna_Slovenija_logo.svg?width=160"
+},
+"si|自由民主黨": {
+"qid": "Q1258672",
+"en": "Liberal Democracy of Slovenia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberalna_demokracija_Slovenije_Logo.svg?width=160"
+},
+"si|自由運動": {
+"qid": "Q106704283",
+"en": "Freedom Movement (Slovenia)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Gibanje_Svoboda_logo.svg?width=160"
+},
+"sk|基督教民主運動": {
+"qid": "Q904070",
+"en": "Christian Democratic Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/KDH_Logo.svg?width=160"
+},
+"sk|捷克斯洛伐克共產黨": {
+"qid": "Q727724",
+"en": "Communist Party of Czechoslovakia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Communist_Party_of_Czechoslovakia.svg?width=160"
+},
+"sk|捷克斯洛伐克共產黨→公眾反暴力": {
+"qid": "Q727724",
+"en": "Communist Party of Czechoslovakia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Communist_Party_of_Czechoslovakia.svg?width=160"
+},
+"sk|捷克斯洛伐克社會民主黨": {
+"qid": "Q341148",
+"en": "Social Democracy (Czech Republic)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_Social_Democracy_%28Czech_Republic%29.svg?width=160"
+},
+"sk|斯洛伐克民主基督教聯盟": {
+"qid": "Q837296",
+"en": "Slovak Democratic and Christian Union – Democratic Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SDKU-DS_Logo.svg?width=160"
+},
+"sk|斯洛伐克民主聯合／民主基督教聯盟": {
+"qid": "Q904070",
+"en": "Christian Democratic Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/KDH_Logo.svg?width=160"
+},
+"sk|斯洛伐克民主聯盟": {
+"qid": "Q828392",
+"en": "People's Party – Movement for a Democratic Slovakia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/HZDS_Logo.svg?width=160"
+},
+"sk|方向－社會民主黨": {
+"qid": "Q821929",
+"en": "Direction – Social Democracy",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SMER_%E2%80%93_socialna_demokracia_Logo.svg?width=160"
+},
+"sk|普通人與獨立人士": {
+"qid": "Q372043",
+"en": "Slovakia Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Slovakia_%28political_party%29_logo.svg?width=160"
+},
+"sk|爭取民主斯洛伐克運動": {
+"qid": "Q828392",
+"en": "People's Party – Movement for a Democratic Slovakia",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/HZDS_Logo.svg?width=160"
+},
+"sl|全民大會黨": {
+"qid": "Q385749",
+"en": "All People's Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/All_People%27s_Congress_logo.png/250px-All_People%27s_Congress_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sl|獅子山人民黨": {
+"qid": "Q2033938",
+"en": "Sierra Leone People's Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Sierra_Leone_People%27s_Party_logo.png/250px-Sierra_Leone_People%27s_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sm|社會主義者與民主人士黨": {
+"qid": "Q44102",
+"en": "Party of Socialists and Democrats",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Psd_symbol.jpg?width=160"
+},
+"sm|聖馬利諾基督教民主黨": {
+"qid": "Q44282",
+"en": "Sammarinese Christian Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Logo_of_the_Sammarinese_Christian_Democratic_Party.svg/250px-Logo_of_the_Sammarinese_Christian_Democratic_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sm|聖馬利諾社會黨": {
+"qid": "Q44282",
+"en": "Sammarinese Christian Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f9/Logo_of_the_Sammarinese_Christian_Democratic_Party.svg/250px-Logo_of_the_Sammarinese_Christian_Democratic_Party.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sn|共和聯盟": {
+"qid": "Q2838226",
+"en": "Alliance for the Republic (Senegal)"
+},
+"sn|塞內加爾愛國者黨": {
+"qid": "Q98347378",
+"en": "PASTEF",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/74/Logo_of_the_PASTEF.png/250px-Logo_of_the_PASTEF.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sn|塞內加爾民主黨": {
+"qid": "Q1351653",
+"en": "Senegalese Democratic Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/7/79/Senegalese_Democratic_Party_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"sn|塞內加爾社會黨": {
+"qid": "Q2054438",
+"en": "Socialist Party of Senegal",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Logo_of_the_Socialist_Party_of_Senegal.png/250px-Logo_of_the_Socialist_Party_of_Senegal.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"so|和平與發展聯盟黨": {
+"qid": "Q60775601",
+"en": "Union for Peace and Development Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Logo_of_Union_for_Peace_and_Development_Party.png/250px-Logo_of_Union_for_Peace_and_Development_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"so|和平與發展黨": {
+"qid": "Q2054264",
+"en": "Peace and Development Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/8/81/PDP_Som_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"so|塔約黨": {
+"qid": "Q7690301",
+"en": "Tayo Political Party"
+},
+"so|索馬利亞青年聯盟": {
+"qid": "Q1458148",
+"en": "Somali Youth League",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Somali_Youth_League.svg/250px-Flag_of_the_Somali_Youth_League.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"so|索馬利亞革命社會主義黨": {
+"qid": "Q619530",
+"en": "Somali Revolutionary Socialist Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Somali_Revolutionary_Socialist_Party.svg?width=160"
+},
+"so|聯合索馬利亞大會": {
+"qid": "Q946770",
+"en": "United Somali Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/USC_emblem.svg/250px-USC_emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sr|民族民主黨": {
+"qid": "Q2420320",
+"en": "National Democratic Party (Suriname)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/NDP_Suriname_logo.png?width=160"
+},
+"sr|蘇利南民族黨": {
+"qid": "Q2564279",
+"en": "National Party of Suriname",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/National_Party_of_Suriname_logo.png/250px-National_Party_of_Suriname_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sr|進步改革黨": {
+"qid": "Q2188402",
+"en": "Progressive Reform Party (Suriname)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4b/Progressive_Reform_Party_%28Suriname%29.png/250px-Progressive_Reform_Party_%28Suriname%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ss|蘇丹人民解放運動": {
+"qid": "Q459960",
+"en": "Sudan People's Liberation Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/SPLM-SPLA.svg?width=160"
+},
+"st|民主匯合黨": {
+"qid": "Q3463962",
+"en": "Democratic Convergence Party (São Tomé and Príncipe)"
+},
+"st|求變力量民主運動–自由黨": {
+"qid": "Q1566188",
+"en": "Force for Change Democratic Movement – Liberal Party"
+},
+"st|獨立民主行動": {
+"qid": "Q2788422",
+"en": "Independent Democratic Action",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Independent_Democratic_Action.svg?width=160"
+},
+"st|聖多美普林西比解放運動": {
+"qid": "Q1276673",
+"en": "Movement for the Liberation of São Tomé and Príncipe – Social Democratic Party",
+"logo": "https://upload.wikimedia.org/wikipedia/en/3/3e/MLSTP-PSD.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"sv|基督教民主黨": {
+"qid": "Q1953774",
+"en": "Christian Democratic Party (El Salvador)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PDC_El_Salvador_logo.svg?width=160"
+},
+"sv|新思想黨": {
+"qid": "Q57986086",
+"en": "Nuevas Ideas",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Nuevas_Ideas.svg?width=160"
+},
+"sv|民族主義共和聯盟": {
+"qid": "Q1146480",
+"en": "Nationalist Republican Alliance",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Alianza_Republicana_Nacionalista.svg?width=160"
+},
+"sv|民族和解黨": {
+"qid": "Q1123900",
+"en": "National Coalition Party (El Salvador)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bf/National_Coalition_Party_%28El_Salvador%29_logo.svg/250px-National_Coalition_Party_%28El_Salvador%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"sv|法拉本多·馬蒂民族解放陣線": {
+"qid": "Q648924",
+"en": "Farabundo Martí National Liberation Front",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_-_Frente_Farabundo_Mart%C3%AD_para_la_Liberaci%C3%B3n_Nacional.svg?width=160"
+},
+"sy|民族集團／民族黨": {
+"qid": "Q1890519",
+"en": "National Bloc (Syria)"
+},
+"sy|民族黨": {
+"qid": "Q6974800",
+"en": "National Party (Syria)"
+},
+"sy|阿拉伯復興社會黨": {
+"qid": "Q16243030",
+"en": "Arab Socialist Ba'ath Party – Syria Region",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Syrian_Baath_Logo.svg?width=160"
+},
+"sy|阿拉伯解放運動": {
+"qid": "Q4783206",
+"en": "Arab Liberation Movement"
+},
+"td|全國獨立革命聯盟": {
+"qid": "Q6979102",
+"en": "National Union for Independence and Revolution"
+},
+"td|愛國救亡運動": {
+"qid": "Q1576278",
+"en": "Patriotic Salvation Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/89/Patriotic_Salvation_Movement.png/250px-Patriotic_Salvation_Movement.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"td|查德人民解放運動": {
+"qid": "Q3623619",
+"en": "Rally for Democracy and Progress (Chad)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/ae/Logo_of_the_Rally_for_Democracy_and_Progress_%28Chad%29.png/250px-Logo_of_the_Rally_for_Democracy_and_Progress_%28Chad%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"td|查德民族解放陣線": {
+"qid": "Q1075228",
+"en": "FROLINAT",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Frolinat.svg?width=160"
+},
+"td|查德進步黨": {
+"qid": "Q1970314",
+"en": "Chadian Progressive Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/58/Logo_of_the_Chadian_Progressive_Party.png/250px-Logo_of_the_Chadian_Progressive_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tg|多哥人民聯盟": {
+"qid": "Q1514253",
+"en": "Rally of the Togolese People"
+},
+"tg|多哥人民運動": {
+"qid": "Q2800838",
+"en": "Togolese Party of Progress",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Armoiries_du_Togo.svg/250px-Armoiries_du_Togo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tg|多哥統一黨": {
+"qid": "Q2985355",
+"en": "Party of Togolese Unity",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Armoiries_du_Togo.svg/250px-Armoiries_du_Togo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tg|爭取共和聯盟": {
+"qid": "Q22080618",
+"en": "Union for the Republic (Togo)",
+"logo": "https://upload.wikimedia.org/wikipedia/en/9/95/Union_for_the_Republic_Togo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"th|人民力量黨": {
+"qid": "Q112051",
+"en": "People's Power Party (Thailand)",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/People_Power_Party_%28Thailand%29.png/250px-People_Power_Party_%28Thailand%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"th|公民力量黨": {
+"qid": "Q55077745",
+"en": "Palang Pracharath Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Palang_Pracharath_Logo_%282020%29.svg?width=160"
+},
+"th|國家社會主義黨": {
+"qid": "Q64391855",
+"en": "National Socialist Party (Thailand)"
+},
+"th|民主黨": {
+"qid": "Q1186248",
+"en": "Democrat Party (Thailand)"
+},
+"th|民黨": {
+"qid": "Q1127720",
+"en": "Khana Ratsadon",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Memorial_peg_of_Siamese_Revolution_of_1932.png?width=160"
+},
+"th|泰國黨": {
+"qid": "Q1067749",
+"en": "Thai Nation Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%E0%B9%82%E0%B8%A5%E0%B9%82%E0%B8%81%E0%B9%89%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B9%84%E0%B8%97%E0%B8%A2.png/250px-%E0%B9%82%E0%B8%A5%E0%B9%82%E0%B8%81%E0%B9%89%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B9%84%E0%B8%97%E0%B8%A2.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"th|泰愛泰黨": {
+"qid": "Q1542181",
+"en": "Thai Rak Thai Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2e/Thai_rak_thai_logo.gif/250px-Thai_rak_thai_logo.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"th|泰自豪黨": {
+"qid": "Q855111",
+"en": "Bhumjaithai Party"
+},
+"th|為泰黨": {
+"qid": "Q1142913",
+"en": "Pheu Thai Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pheu_Thai_Party_Logo_%282020%29.svg?width=160"
+},
+"th|社會行動黨": {
+"qid": "Q1127730",
+"en": "Social Action Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/252509_%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_%282515%29.png?width=160"
+},
+"tj|塔吉克人民民主黨": {
+"qid": "Q1045162",
+"en": "People's Democratic Party of Tajikistan",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/22/People%27s_Democratic_Party_of_Tajikistan_logo.svg/250px-People%27s_Democratic_Party_of_Tajikistan_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tj|塔吉克共產黨": {
+"qid": "Q79854",
+"en": "Communist Party of the Soviet Union",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%9F%D0%A1%D0%A1.svg?width=160"
+},
+"tl|人民解放黨": {
+"qid": "Q25379578",
+"en": "People's Liberation Party (Timor-Leste)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/ed/Logo_of_the_People%27s_Liberation_Party_%28Timor-Leste%29.png/250px-Logo_of_the_People%27s_Liberation_Party_%28Timor-Leste%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tl|東帝汶全國重建大會": {
+"qid": "Q1126036",
+"en": "National Congress for Timorese Reconstruction",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_do_Congresso_Nacional_da_Reconstru%C3%A7%C3%A3o_Timorense.svg?width=160"
+},
+"tl|革命陣線": {
+"qid": "Q935996",
+"en": "Fretilin",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/86/FRETILIN_logo.png/250px-FRETILIN_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tm|土庫曼民主黨": {
+"qid": "Q1152752",
+"en": "Democratic Party of Turkmenistan",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/TDP_logo.svg?width=160"
+},
+"tn|保衛共和大會黨": {
+"qid": "Q1460650",
+"en": "Congress for the Republic"
+},
+"tn|憲政民主聯盟": {
+"qid": "Q1232615",
+"en": "Socialist Destourian Party"
+},
+"tn|憲政黨": {
+"qid": "Q587187",
+"en": "Destour"
+},
+"tn|新憲政黨": {
+"qid": "Q1507590",
+"en": "Neo Destour"
+},
+"tn|新憲政黨／社會主義憲政黨": {
+"qid": "Q1507590",
+"en": "Neo Destour"
+},
+"tn|突尼西亞呼聲黨": {
+"qid": "Q929717",
+"en": "Nidaa Tounes",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Nidaa_Tounes_Logo.svg?width=160"
+},
+"to|友好群島民主黨": {
+"qid": "Q3366423",
+"en": "Democratic Party of the Friendly Islands",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-DPFI.png?width=160"
+},
+"to|東加人民黨": {
+"qid": "Q108184712",
+"en": "Tonga People's Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/Logo_of_the_Tonga_People%27s_Party.png/250px-Logo_of_the_Tonga_People%27s_Party.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tr|共和人民黨": {
+"qid": "Q19079",
+"en": "Republican People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/CHP_logo_%282024%2C_vertical_red%29.svg?width=160"
+},
+"tr|共和信任黨": {
+"qid": "Q19079",
+"en": "Republican People's Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/CHP_logo_%282024%2C_vertical_red%29.svg?width=160"
+},
+"tr|正確道路黨": {
+"qid": "Q348125",
+"en": "Justice Party (Turkey)"
+},
+"tr|正義與發展黨": {
+"qid": "Q19077",
+"en": "Justice and Development Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Justice_and_Development_Party_%28Turkey%29_logo.svg/250px-Justice_and_Development_Party_%28Turkey%29_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tr|正義黨": {
+"qid": "Q348125",
+"en": "Justice Party (Turkey)"
+},
+"tr|民主左翼黨": {
+"qid": "Q942515",
+"en": "Democratic Left Party (Turkey)"
+},
+"tr|民主黨": {
+"qid": "Q1186034",
+"en": "Democrat Party (Turkey, 1946–1960)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Demokrat_Parti_%281946%29_logo.svg?width=160"
+},
+"tr|社會民主人民黨": {
+"qid": "Q1759655",
+"en": "Social Democracy Party (Turkey)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Logo_of_the_Social_Democracy_Party_%28Turkey%29.svg/250px-Logo_of_the_Social_Democracy_Party_%28Turkey%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tr|祖國黨": {
+"qid": "Q488511",
+"en": "Motherland Party (Turkey)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/81/Logo_of_the_Motherland_Party_%28Turkey%29.svg/250px-Logo_of_the_Motherland_Party_%28Turkey%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tr|繁榮黨": {
+"qid": "Q920212",
+"en": "Welfare Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Refah_Partisi_logo.svg?width=160"
+},
+"tt|人民民族運動": {
+"qid": "Q3326740",
+"en": "People's National Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/46/Logo_of_the_People%27s_National_Movement.svg/250px-Logo_of_the_People%27s_National_Movement.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tt|全國重建聯盟": {
+"qid": "Q6970302",
+"en": "National Alliance for Reconstruction",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Coat_of_arms_of_Trinidad_and_Tobago_%282025%29.svg/250px-Coat_of_arms_of_Trinidad_and_Tobago_%282025%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tt|聯合民族大會黨": {
+"qid": "Q1024804",
+"en": "United National Congress",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/United_National_Congress_logo.svg/250px-United_National_Congress_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tw|中國國民黨": {
+"qid": "Q31113",
+"en": "Kuomintang",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_Kuomintang.svg?width=160"
+},
+"tw|民主進步黨": {
+"qid": "Q903822",
+"en": "Democratic Progressive Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Green_Taiwan_with_White_Cross_%28cropped%29.svg?width=160"
+},
+"tz|坦干伊加非洲民族聯盟": {
+"qid": "Q2143929",
+"en": "Tanganyika African National Union",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Flag_of_TANU.svg/250px-Flag_of_TANU.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"tz|革命黨": {
+"qid": "Q652091",
+"en": "Chama Cha Mapinduzi",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d4/Logo_of_the_Chama_Cha_Mapinduzi.svg/250px-Logo_of_the_Chama_Cha_Mapinduzi.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ua|地區黨": {
+"qid": "Q4266",
+"en": "Party of Regions",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Party_of_Regions_logo_%28Russian%29.png?width=160"
+},
+"ua|我們的烏克蘭": {
+"qid": "Q2299546",
+"en": "Our Ukraine (political party)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D1%88%D0%B0_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0_%D0%BB%D0%BE%D0%B3%D0%BE.jpg?width=160"
+},
+"ua|祖國黨": {
+"qid": "Q45376",
+"en": "Batkivshchyna",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_the_All-Ukrainian_Union_%22Fatherland%22.svg?width=160"
+},
+"ug|全國抵抗運動": {
+"qid": "Q382674",
+"en": "National Resistance Movement",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2b/National_Resistance_Movement_%28Uganda%29_logo.png/250px-National_Resistance_Movement_%28Uganda%29_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ug|烏干達人民大會黨": {
+"qid": "Q2187095",
+"en": "Uganda People's Congress",
+"logo": "https://upload.wikimedia.org/wikipedia/en/b/b6/Logo_of_the_UPC.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+},
+"ug|烏干達人民大會黨（烏干達民族解放陣線）": {
+"qid": "Q2738248",
+"en": "Uganda National Liberation Front"
+},
+"us|共和黨": {
+"qid": "Q29468",
+"en": "Republican Party (United States)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/GOP_logo.svg?width=160"
+},
+"us|民主黨": {
+"qid": "Q29552",
+"en": "Democratic Party (United States)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/US_Democratic_Party_2025_logo_%28positive%29.svg?width=160"
+},
+"uy|公民聯盟": {
+"qid": "Q1581223",
+"en": "Civic Union (Uruguay)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Uni%C3%B3n_C%C3%ADvica_%28Uruguay%29%28logo%29.jpg?width=160"
+},
+"uy|國民黨（白黨）": {
+"qid": "Q1549793",
+"en": "National Party (Uruguay)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Nacional_%28Uruguay%29_logo.svg?width=160"
+},
+"uy|廣泛陣線": {
+"qid": "Q1066799",
+"en": "Broad Front (Uruguay)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Frente_Amplio_2025_logo.svg?width=160"
+},
+"uy|紅黨（科羅拉多黨）": {
+"qid": "Q1430823",
+"en": "Colorado Party (Uruguay)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partidocolorado.png?width=160"
+},
+"uy|聯邦農村行動聯盟（白黨陣營）": {
+"qid": "Q1549793",
+"en": "National Party (Uruguay)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partido_Nacional_%28Uruguay%29_logo.svg?width=160"
+},
+"uz|民族復興民主黨": {
+"qid": "Q7076484",
+"en": "Milliy Tiklanish",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b8/Logo_of_the_Uzbekistan_National_Revival_Democratic_Party_%282021%29.svg/250px-Logo_of_the_Uzbekistan_National_Revival_Democratic_Party_%282021%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"uz|烏茲別克人民民主黨": {
+"qid": "Q3218145",
+"en": "Communist Party of Uzbekistan",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Emblem_of_the_Uzbek_Soviet_Socialist_Republic_%281978%E2%80%931991%29%2C_Emblem_of_Uzbekistan_%281991%E2%80%931992%29.svg/250px-Emblem_of_the_Uzbek_Soviet_Socialist_Republic_%281978%E2%80%931991%29%2C_Emblem_of_Uzbekistan_%281991%E2%80%931992%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"uz|烏茲別克自由民主黨": {
+"qid": "Q1146334",
+"en": "New Uzbekistan Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Uzbekistan_logo_3.svg?width=160"
+},
+"vc|團結工黨": {
+"qid": "Q1277617",
+"en": "Unity Labour Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Unity_Labour_Party_logo.png?width=160"
+},
+"vc|新民主黨": {
+"qid": "Q1255291",
+"en": "New Democratic Party (Saint Vincent and the Grenadines)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/New_Democratic_Party_%28Saint_Vincent_and_the_Grenadines%29_Official_Logo.png/250px-New_Democratic_Party_%28Saint_Vincent_and_the_Grenadines%29_Official_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"vc|聖文森工黨": {
+"qid": "Q7402278",
+"en": "Saint Vincent Labour Party"
+},
+"ve|基督教社會黨（COPEI）": {
+"qid": "Q1114939",
+"en": "Copei",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/COPEI.svg?width=160"
+},
+"ve|委內瑞拉民主黨": {
+"qid": "Q3727795",
+"en": "Venezuelan Democratic Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Coper_-_copia.png/250px-Coper_-_copia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ve|委內瑞拉統一社會主義黨": {
+"qid": "Q197864",
+"en": "United Socialist Party of Venezuela",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/PSUV_2024_logo.svg?width=160"
+},
+"ve|民主行動黨": {
+"qid": "Q339183",
+"en": "Democratic Action (Venezuela)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Acci%C3%B3n_Democr%C3%A1tica.jpg?width=160"
+},
+"ve|第五共和運動": {
+"qid": "Q1336488",
+"en": "Fifth Republic Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_MVR.jpg?width=160"
+},
+"ve|第五共和運動→委內瑞拉統一社會主義黨": {
+"qid": "Q1336488",
+"en": "Fifth Republic Movement",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_MVR.jpg?width=160"
+},
+"vn|越南共產黨": {
+"qid": "Q427325",
+"en": "Communist Party of Vietnam",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_Vietnam_Communist_Party.svg?width=160"
+},
+"vu|人民進步黨": {
+"qid": "Q31314",
+"en": "People's Progressive Party (Vanuatu)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/95/Logo_of_the_People%27s_Progressive_Party_%28Vanuatu%29.png/250px-Logo_of_the_People%27s_Progressive_Party_%28Vanuatu%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"vu|國家聯合黨": {
+"qid": "Q1096198",
+"en": "National United Party (Vanuatu)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f7/Logo_of_the_National_United_Party_%28Vanuatu%29.svg/250px-Logo_of_the_National_United_Party_%28Vanuatu%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"vu|溫和黨聯盟": {
+"qid": "Q31360",
+"en": "Union of Moderate Parties",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1f/Logo_of_the_Union_of_Moderate_Parties.png/250px-Logo_of_the_Union_of_Moderate_Parties.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"vu|瓦努阿庫黨": {
+"qid": "Q31373",
+"en": "Vanua'aku Pati",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/Logo_of_the_Vanua%27aku_Pati.svg/250px-Logo_of_the_Vanua%27aku_Pati.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"vu|綠色聯盟": {
+"qid": "Q1987660",
+"en": "Green Confederation",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f6/Logo_of_the_Green_Confederation.png/250px-Logo_of_the_Green_Confederation.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"vu|美拉尼西亞進步黨": {
+"qid": "Q1150838",
+"en": "Melanesian Progressive Party",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/MPP_Vanuatu.svg?width=160"
+},
+"vu|重新統一變革運動": {
+"qid": "Q1987899"
+},
+"ws|FAST 黨（信靠上帝薩摩亞團結黨）": {
+"qid": "Q104853338",
+"en": "Faʻatuatua i le Atua Samoa ua Tasi",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/55/Logo_-_Fa%27atuatua_i_le_Atua_Samoa_ua_Tasi.png/250px-Logo_-_Fa%27atuatua_i_le_Atua_Samoa_ua_Tasi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ws|人權保護黨": {
+"qid": "Q1256720",
+"en": "Human Rights Protection Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/63/HRPP_Samoa_logo.png/250px-HRPP_Samoa_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"ws|薩摩亞團結黨": {
+"qid": "Q104853338",
+"en": "Faʻatuatua i le Atua Samoa ua Tasi",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/55/Logo_-_Fa%27atuatua_i_le_Atua_Samoa_ua_Tasi.png/250px-Logo_-_Fa%27atuatua_i_le_Atua_Samoa_ua_Tasi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"xk|科索沃未來聯盟": {
+"qid": "Q1265971",
+"en": "Alliance for the Future of Kosovo",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Aleanca_p%C3%ABr_Ardhm%C3%ABrin%C3%AB_e_Kosov%C3%ABs.svg/250px-Aleanca_p%C3%ABr_Ardhm%C3%ABrin%C3%AB_e_Kosov%C3%ABs.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"xk|科索沃民主聯盟": {
+"qid": "Q1164022",
+"en": "Democratic League of Kosovo",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/LDK-Logo2.png?width=160"
+},
+"xk|科索沃民主黨": {
+"qid": "Q1186316",
+"en": "Democratic Party of Kosovo",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Partia_Demokratike_e_Kosov%C3%ABs.png?width=160"
+},
+"xk|自決運動": {
+"qid": "Q29534",
+"en": "Vetëvendosje",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Vet%C3%ABvendosje_logo.svg?width=160"
+},
+"ye|全國人民大會": {
+"qid": "Q1460677",
+"en": "General People's Congress (Yemen)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/Logo_of_the_General_People%27s_Congress_%28Yemen%29.png/250px-Logo_of_the_General_People%27s_Congress_%28Yemen%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"za|國民黨": {
+"qid": "Q740718",
+"en": "National Party (South Africa)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/National_Party_1981_logo.svg/250px-National_Party_1981_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"za|聯合黨": {
+"qid": "Q1812146",
+"en": "United Party (South Africa)",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Verenigde_Party_logo_1.jpg?width=160"
+},
+"za|非洲民族議會": {
+"qid": "Q83162",
+"en": "African National Congress",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/ANC_Logo.jpg?width=160"
+},
+"zm|國家發展聯合黨": {
+"qid": "Q1781632",
+"en": "United Party for National Development",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/36/Logo_of_the_United_Party_for_National_Development.svg/250px-Logo_of_the_United_Party_for_National_Development.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"zm|多黨民主運動": {
+"qid": "Q1951163",
+"en": "Movement for Multi-Party Democracy",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/Logo_of_the_Movement_for_Multi-Party_Democracy.png/250px-Logo_of_the_Movement_for_Multi-Party_Democracy.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"zm|愛國陣線": {
+"qid": "Q2058159",
+"en": "Patriotic Front (Zambia)",
+"logo": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/39/Logo_of_the_Patriotic_Front_%28Zambia%29.svg/250px-Logo_of_the_Patriotic_Front_%28Zambia%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"zm|聯合民族獨立黨": {
+"qid": "Q1383387",
+"en": "United National Independence Party",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Unip-logo-torch-white-bg.png/250px-Unip-logo-torch-white-bg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"zw|辛巴威非洲民族聯盟": {
+"qid": "Q203427",
+"en": "Zimbabwe African National Union",
+"logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_ZANU-PF.svg/250px-Flag_of_ZANU-PF.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+},
+"zw|辛巴威非洲民族聯盟－愛國陣線": {
+"qid": "Q1910161",
+"en": "ZANU–PF",
+"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_ZANU-PF.svg?width=160"
+}
+}

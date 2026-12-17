@@ -18,8 +18,19 @@ OUT = ROOT / 'data/verify/auto.md'
 DAY = r'\d{4}-\d{2}-\d{2}'
 
 
+def big5(ch):
+    try:
+        ch.encode('big5')
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def days(a, b):
-    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    try:
+        return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    except ValueError:
+        return 99999  # 維基數據偶爾有不存在的日期（2 月 30 日之類）：當作對不上
 
 
 def main():
@@ -57,7 +68,8 @@ def main():
                     for field in ('name', 'party', 'note', 'office'):
                         v = t.get(field) or ''
                         conv = s2t.convert(v)
-                        bad = sorted({a for a, b in zip(v, conv) if a != b})
+                        # OpenCC 會把繁體也通用的字（里、台、托、秘）轉成異體：只算 Big5（繁體字集）裡沒有的字
+                        bad = sorted({a for a, b in zip(v, conv) if a != b and not big5(a)})
                         if bad:
                             simp.append(f"{tag}：{field}「{v}」有簡體字 {''.join(bad)}（→ {conv}）")
 
@@ -69,7 +81,7 @@ def main():
     starts = {}  # 條目名 → 所有 P39 的開始日期
     ids = list(qids)
     for i in range(0, len(ids), 20):
-        w = get('https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims&format=json&ids=' + '|'.join(ids[i:i + 20]))
+        w = get('https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims&format=json&ids=' + '|'.join(ids[i:i + 20])) or {}
         for qid, ent in w.get('entities', {}).items():
             out = []
             for cl in ent.get('claims', {}).get('P39', []):

@@ -66,7 +66,7 @@
           "name": "加洛·普拉薩",
           "en": "Galo Plaza",
           "party": "全國民主公民運動",
-          "pcolor": "#008080",
+          "pcolor": "#000000",
           "lean": "c",
           "auth": false,
           "mil": false,
@@ -525,7 +525,7 @@
         {
           "start": "1949-10-24",
           "end": "1951-05-16",
-          "name": "馬梅托·烏里奧拉戈伊蒂亞",
+          "name": "馬梅爾托·烏里奧拉戈伊蒂亞",
           "en": "Mamerto Urriolagoitía",
           "party": "共和社會主義聯合黨",
           "pcolor": "#FF0000",
@@ -622,7 +622,7 @@
           "start": "1966-01-02",
           "end": "1966-08-06",
           "name": "阿爾弗雷多·奧萬多",
-          "en": "Alfredo Ovando Candía",
+          "en": "Alfredo Ovando",
           "party": "軍方",
           "lean": null,
           "auth": true,
@@ -663,7 +663,7 @@
           "start": "1969-09-26",
           "end": "1970-10-06",
           "name": "阿爾弗雷多·奧萬多",
-          "en": "Alfredo Ovando Candía",
+          "en": "Alfredo Ovando",
           "party": "軍方",
           "lean": "l",
           "auth": true,
@@ -797,7 +797,7 @@
           "name": "軍事執政團",
           "en": "Junta of Commanders of the Armed Forces 1981 (Bolivia)",
           "party": "軍方",
-          "lean": "r",
+          "lean": null,
           "auth": true,
           "mil": true,
           "acting": false,
@@ -998,7 +998,7 @@
         {
           "start": "2020-11-08",
           "end": "2025-11-08",
-          "name": "路易斯·阿爾斯",
+          "name": "路易斯·阿爾塞",
           "en": "Luis Arce",
           "party": "爭取社會主義運動",
           "pcolor": "#143A83",
@@ -1012,7 +1012,7 @@
         {
           "start": "2025-11-08",
           "end": null,
-          "name": "羅德里戈·帕斯",
+          "name": "羅德里戈·帕斯·佩雷拉",
           "en": "Rodrigo Paz",
           "party": "基督教民主黨",
           "pcolor": "#016167",
@@ -1238,16 +1238,31 @@
         },
         {
           "start": "1990-12-24",
-          "end": "1991-09-16",
-          "name": "德西·鮑特瑟",
-          "en": "Dési Bouterse",
-          "party": "軍方",
+          "end": "1990-12-29",
+          "name": "伊凡·格拉諾斯特",
+          "en": "Ivan Graanoogst",
+          "party": "民族民主黨",
+          "pcolor": "#872890",
           "lean": null,
           "auth": true,
           "mil": true,
+          "acting": true,
+          "office": "",
+          "note": "電話政變後的代理軍事統治者，五天後交權"
+        },
+        {
+          "start": "1990-12-29",
+          "end": "1991-09-16",
+          "name": "約翰·克拉格",
+          "en": "Johan Kraag",
+          "party": "蘇利南民族黨",
+          "pcolor": "#00964C",
+          "lean": "cl",
+          "auth": false,
+          "mil": false,
           "acting": false,
-          "office": "軍事強人",
-          "note": "「電話政變」，名義總統為格拉諾斯特、克拉格"
+          "office": "",
+          "note": "電話政變後接任的文人總統，至 1991 年大選交權"
         },
         {
           "start": "1991-09-16",
@@ -1308,7 +1323,7 @@
         {
           "start": "2020-07-16",
           "end": "2025-07-16",
-          "name": "單多吉",
+          "name": "昌·單多吉",
           "en": "Chan Santokhi",
           "party": "進步改革黨",
           "pcolor": "#FF6500",
@@ -1387,7 +1402,7 @@
         {
           "start": "1959-01-01",
           "end": "2011-04-19",
-          "name": "斐代爾·卡斯楚",
+          "name": "菲德爾·卡斯楚",
           "en": "Fidel Castro",
           "party": "古巴共產黨",
           "pcolor": "#CE2029",
@@ -1514,7 +1529,7 @@
           "mil": false,
           "acting": true,
           "office": "",
-          "note": "臨時總統"
+          "note": "臨時總統；條目卸任日 1957-02-03，西爾萬 02-07 就職，空窗接到就職日"
         },
         {
           "start": "1957-02-07",
@@ -1707,14 +1722,14 @@
           "end": "1991-09-29",
           "name": "尚-貝特朗·亞里斯提德",
           "en": "Jean-Bertrand Aristide",
-          "party": "民主變革全國陣線（拉瓦拉斯）",
+          "party": "人民鬥爭組織",
           "pcolor": "#7CFC00",
           "lean": "l",
           "auth": false,
           "mil": false,
           "acting": false,
           "office": "",
-          "note": "首位民選總統；7 個月後遭政變推翻"
+          "note": "以民主變革全國陣線（核心為人民鬥爭組織）當選；7 個月後遭政變推翻"
         },
         {
           "start": "1991-09-29",
@@ -1727,14 +1742,14 @@
           "mil": true,
           "acting": false,
           "office": "軍事強人",
-          "note": "軍事強人；名義總統為內雷特、約納桑，國際仍承認流亡的亞里斯提德；1994 年美軍介入後下台"
+          "note": "軍事強人；名義上為內雷特、巴贊（部長會議）、約納桑，國際仍承認流亡的亞里斯提德；1994 年美軍介入後下台"
         },
         {
           "start": "1994-10-12",
           "end": "1996-02-07",
           "name": "尚-貝特朗·亞里斯提德",
           "en": "Jean-Bertrand Aristide",
-          "party": "拉瓦拉斯政治組織",
+          "party": "人民鬥爭組織",
           "pcolor": "#7CFC00",
           "lean": "l",
           "auth": false,
@@ -1877,21 +1892,34 @@
           "mil": false,
           "acting": true,
           "office": "總理（部長會議）",
-          "note": "總統出缺、國會失能；幫派暴亂中辭職"
+          "note": "總統出缺、國會失能；2024-04-24 辭職，翌日過渡總統委員會就職"
         },
         {
           "start": "2024-04-25",
+          "end": "2024-04-30",
+          "name": "過渡總統委員會",
+          "en": "Transitional Presidential Council",
+          "party": "無黨籍",
+          "lean": null,
+          "auth": false,
+          "mil": false,
+          "acting": true,
+          "office": "過渡總統委員會",
+          "note": "4 月 25 日宣誓就職，4 月 30 日才選出主席勒布朗"
+        },
+        {
+          "start": "2024-04-30",
           "end": "2024-10-07",
           "name": "艾德加·勒布朗",
           "en": "Edgard Leblanc Fils",
-          "party": "拉瓦拉斯政治組織",
+          "party": "人民鬥爭組織",
           "pcolor": "#7CFC00",
           "lean": null,
           "auth": false,
           "mil": false,
           "acting": true,
           "office": "過渡總統委員會主席",
-          "note": "九人過渡總統委員會"
+          "note": "九人過渡總統委員會輪值主席"
         },
         {
           "start": "2024-10-07",

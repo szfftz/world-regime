@@ -5,7 +5,7 @@
       "iso3": "NGA",
       "zh": "奈及利亞",
       "office": "總統",
-      "zhwiki": "尼日利亚总统",
+      "zhwiki": "奈及利亞總統",
       "terms": [
         {
           "start": "1960-10-01",
@@ -243,7 +243,7 @@
       "iso3": "NER",
       "zh": "尼日",
       "office": "總統",
-      "zhwiki": "尼日尔总统",
+      "zhwiki": "尼日總統",
       "terms": [
         {
           "start": "1960-08-03",
@@ -414,7 +414,7 @@
       "iso3": "BEN",
       "zh": "貝南",
       "office": "總統",
-      "zhwiki": "贝宁总统列表",
+      "zhwiki": "貝南總統",
       "terms": [
         {
           "start": "1960-08-01",
@@ -572,7 +572,7 @@
           "lean": null,
           "auth": true,
           "mil": true,
-          "acting": false,
+          "acting": true,
           "office": "執政團主席",
           "note": "軍事執政團"
         },
@@ -875,7 +875,7 @@
       "iso3": "BFA",
       "zh": "布吉納法索",
       "office": "總統",
-      "zhwiki": "布基纳法索国家元首列表",
+      "zhwiki": "布吉納法索總統",
       "terms": [
         {
           "start": "1960-08-05",
@@ -949,6 +949,7 @@
           "name": "孔波雷",
           "en": "Blaise Compaoré",
           "party": "人民陣線",
+          "pcolor": "#FF0000",
           "lean": "l",
           "auth": true,
           "mil": true,
@@ -1069,7 +1070,7 @@
       "iso3": "MLI",
       "zh": "馬利",
       "office": "總統",
-      "zhwiki": "马里国家元首列表",
+      "zhwiki": "馬利總統",
       "terms": [
         {
           "start": "1960-09-22",
@@ -1252,7 +1253,7 @@
       "iso3": "SEN",
       "zh": "塞內加爾",
       "office": "總統",
-      "zhwiki": "塞内加尔总统",
+      "zhwiki": "塞內加爾總統",
       "terms": [
         {
           "start": "1960-08-20",
@@ -1331,7 +1332,7 @@
       "iso3": "GMB",
       "zh": "甘比亞",
       "office": "總統",
-      "zhwiki": "冈比亚总统",
+      "zhwiki": "甘比亞總統",
       "terms": [
         {
           "start": "1965-02-18",

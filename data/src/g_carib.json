@@ -497,7 +497,7 @@
         {
           "start": "1983-12-09",
           "end": "1984-12-04",
-          "name": "尼古拉斯·布雷斯韋特",
+          "name": "白拉斐",
           "en": "Nicholas Brathwaite",
           "party": "無黨籍",
           "lean": null,
@@ -527,7 +527,7 @@
           "name": "班·瓊斯",
           "en": "Ben Jones (Grenadian politician)",
           "party": "國家黨",
-          "pcolor": "#808080",
+          "pcolor": "#EF7E2E",
           "lean": "cr",
           "auth": false,
           "mil": false,
@@ -538,7 +538,7 @@
         {
           "start": "1990-03-16",
           "end": "1995-02-01",
-          "name": "尼古拉斯·布雷斯韋特",
+          "name": "白拉斐",
           "en": "Nicholas Brathwaite",
           "party": "全國民主大會黨",
           "pcolor": "#FECA09",

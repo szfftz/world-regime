@@ -46,9 +46,15 @@ const P = {
   au: { 工黨: '#de3533', 自由黨: '#0047ab', 鄉村黨: '#006644' },
   nz: { 工黨: '#d82a20', 國家黨: '#00529f' },
 }
-export const MILITARY = '#5d6b3a', INDEPENDENT = '#9a9a9e'
+export const MILITARY = '#5d6b3a', INDEPENDENT = '#9a9a9e', ROYAL = '#a07a1c', OCCUPATION = '#6e6e73' // 軍方、無黨籍、王室（君主、王朝）、占領當局
 // 沒列在上面的黨：用黨名算一個固定的顏色（同一個名字永遠同一色）
-const hashColor = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) % 360; return `hsl(${h} 45% 48%)` }
+const hashColor = (s) => {
+  let h = 0
+  for (const ch of s) h = (h * 31 + ch.codePointAt(0)) % 360
+  // HSL(h, 45%, 48%) → #rrggbb（編年表會在色碼後面接透明度，要是十六進位）
+  const l = 0.48, a = 0.45 * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0') }
+  return `#${f(0)}${f(8)}${f(4)}`
+}
 // pcolor＝資料裡直接寫的黨色（後來加的國家都有）；有就用它
 export function partyColor(country, party, pcolor) {
   if (pcolor) return pcolor.toLowerCase()
@@ -56,6 +62,8 @@ export function partyColor(country, party, pcolor) {
   if (!party) return INDEPENDENT
   if (m[party]) return m[party]
   if (/軍方|軍政府/.test(party)) return MILITARY
+  if (/王室|王朝|皇室|教會/.test(party)) return ROYAL
+  if (/占領/.test(party)) return OCCUPATION
   const first = party.split(/[／→]/)[0]
   if (m[first]) return m[first]
   const bare = first.replace(/（[^）]*）$/, '')
@@ -63,5 +71,6 @@ export function partyColor(country, party, pcolor) {
   if (party.startsWith('無黨籍')) return INDEPENDENT
   return hashColor(party)
 }
-// 哪些黨沒有指定顏色（開發時檢查用）
-export const unmapped = (countries) => countries.flatMap((c) => [...new Set(c.terms.map((t) => t.party))].filter((p) => p && !c.terms.some((t) => t.party === p && t.pcolor) && !P[c.key]?.[p] && !/軍方|軍政府/.test(p) && !p.startsWith('無黨籍') && partyColor(c.key, p).startsWith('hsl')).map((p) => `${c.key}:${p}`))
+// 哪些黨沒有指定顏色（開發時檢查用）：沒有 pcolor、表裡也找不到（會用黨名算出來的顏色）
+const inTable = (country, party) => { const m = P[country] ?? {}, first = party.split(/[／→]/)[0]; return !!(m[party] || m[first] || m[first.replace(/（[^）]*）$/, '')]) }
+export const unmapped = (countries) => countries.flatMap((c) => [...new Set(c.terms.filter((t) => t.party && !t.pcolor).map((t) => t.party))].filter((p) => !/軍方|軍政府|王室|王朝|皇室|教會|占領/.test(p) && !p.startsWith('無黨籍') && !inTable(c.key, p)).map((p) => `${c.key}:${p}`))

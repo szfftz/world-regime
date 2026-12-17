@@ -75,7 +75,7 @@
     {
      "start": "1956-06-12",
      "end": "1957-03-01",
-     "name": "巴瑞",
+     "name": "吳巴瑞",
      "en": "Ba Swe",
      "party": "反法西斯人民自由同盟",
      "pcolor": "#DB2916",
@@ -248,10 +248,23 @@
      "mil": true,
      "acting": false,
      "office": "國家管理委員會主席",
-     "note": "2021 年政變；2025-07-31 軍政府改組並自任代總統，2025–2026 舉行不自由的大選"
+     "note": "2021 年政變；2024-07-22 起代行總統職權，2025-07-31 國家管理委員會解散後以國防與安全會議主席兼代總統掌權（2025-08-07 正式為代總統），2025–2026 舉行不自由的大選"
     },
     {
      "start": "2026-04-10",
+     "end": "2026-09-20",
+     "name": "敏昂萊",
+     "en": "Min Aung Hlaing",
+     "party": "無黨籍",
+     "lean": "r",
+     "auth": true,
+     "mil": false,
+     "acting": false,
+     "office": "總統",
+     "note": "大選後由國會選為總統；正式加入聯邦鞏固與發展黨前為無黨籍"
+    },
+    {
+     "start": "2026-09-20",
      "end": null,
      "name": "敏昂萊",
      "en": "Min Aung Hlaing",
@@ -262,7 +275,7 @@
      "mil": false,
      "acting": false,
      "office": "總統",
-     "note": "大選後由國會選為總統；2026-09-20 前為無黨籍"
+     "note": "2026-09-20 加入聯邦鞏固與發展黨"
     }
    ]
   },
@@ -866,7 +879,7 @@
     {
      "start": "2007-08-08",
      "end": "2015-02-16",
-     "name": "古斯茂",
+     "name": "古斯芒",
      "en": "Xanana Gusmão",
      "party": "東帝汶全國重建大會",
      "pcolor": "#1E90FF",
@@ -908,11 +921,11 @@
     {
      "start": "2018-06-22",
      "end": "2023-07-01",
-     "name": "魯瓦克",
+     "name": "魯阿克",
      "en": "Taur Matan Ruak",
      "party": "人民解放黨",
      "pcolor": "#00A85A",
-     "lean": "cr",
+     "lean": "c",
      "auth": false,
      "mil": false,
      "acting": false,
@@ -922,7 +935,7 @@
     {
      "start": "2023-07-01",
      "end": null,
-     "name": "古斯茂",
+     "name": "古斯芒",
      "en": "Xanana Gusmão",
      "party": "東帝汶全國重建大會",
      "pcolor": "#1E90FF",

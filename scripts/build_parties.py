@@ -23,7 +23,7 @@ def entities(ids, props):
     out = {}
     ids = list(ids)
     for i in range(0, len(ids), 50):
-        w = get('https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({'action': 'wbgetentities', 'ids': '|'.join(ids[i:i + 50]), 'props': props, 'languages': 'zh-tw|zh-hant|zh|en', 'format': 'json'}))
+        w = get('https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({'action': 'wbgetentities', 'ids': '|'.join(ids[i:i + 50]), 'props': props, 'languages': 'zh-tw|zh-hant|zh|en', 'format': 'json'})) or {}
         out.update(w.get('entities', {}))
         time.sleep(0.5)
     return out
@@ -67,10 +67,30 @@ def main():
         e = parties.get(q, {})
         return [v['value'] for v in e.get('labels', {}).values()] + [s.get('title', '') for k, s in e.get('sitelinks', {}).items() if k in ('enwiki', 'zhwiki')]
 
+    try:
+        from opencc import OpenCC
+        s2t = OpenCC('s2t').convert
+    except ImportError:
+        s2t = lambda x: x  # noqa: E731
+    STOP = set('黨的與和民主國家人聯盟運動會')  # 太常見的字不算數
+
     def match(party, q):
-        # 黨名裡的每一段（A／B、括號裡的縮寫）有沒有出現在那個黨的名字裡
+        # 黨名裡的每一段（A／B、括號裡的縮寫）跟那個黨的中英文名字比：
+        # 英文／縮寫：互相包含；中文：轉成繁體後，去掉常見字，相同的字佔一半以上
         parts = [x for x in party.replace('（', '／').replace('）', '／').replace('→', '／').split('／') if x]
-        return any(part.lower() in n.lower() or n.lower() in part.lower() for part in parts for n in names(q) if len(n) > 1)
+        for n in names(q):
+            n2 = s2t(n)
+            for part in parts:
+                if part.isascii():
+                    if len(part) > 1 and (part.lower() in n.lower() or n.lower() in part.lower()):
+                        return True
+                    continue
+                if part in n2 or n2 in part:
+                    return True
+                a_, b_ = set(part) - STOP, set(n2) - STOP
+                if a_ and b_ and len(a_ & b_) / min(len(a_), len(b_)) >= 0.5:
+                    return True
+        return False
 
     out, bad = {}, []
     for key, cand in sorted(pairs.items()):
@@ -81,9 +101,11 @@ def main():
             ranked = sorted(cand, key=lambda q: (match(party, q), cand[q]), reverse=True)
             q = ranked[0] if ranked else None
             if q and not match(party, q):
-                bad.append(f'- {key} → {q}（{"／".join(names(q)[:3])}）：名字對不上，請確認')
+                bad.append(f'- {key} → {q}（{"／".join(names(q)[:3])}）：名字對不上，不放 LOGO（對的話寫進 data/party_overrides.json）')
+                q = None
         if not q:
-            bad.append(f'- {key}：找不到候選黨')
+            if not cand:
+                bad.append(f'- {key}：找不到候選黨')
             continue
         e = parties.get(q, {})
         logo = next((cl['mainsnak'].get('datavalue', {}).get('value') for cl in e.get('claims', {}).get('P154', [])), None)
@@ -93,7 +115,7 @@ def main():
     need = sorted({v['en'] for v in out.values() if not v['logo'] and v['en']})
     img = {}
     for i in range(0, len(need), 50):
-        r = wiki_api('en.wikipedia.org', action='query', titles='|'.join(need[i:i + 50]), prop='pageimages', piprop='thumbnail', pithumbsize=160, pilicense='any', redirects=1)
+        r = wiki_api('en.wikipedia.org', action='query', titles='|'.join(need[i:i + 50]), prop='pageimages', piprop='thumbnail', pithumbsize=160, pilicense='any', redirects=1) or {}
         q = r.get('query', {})
         back = {m['to']: m['from'] for m in q.get('normalized', []) + q.get('redirects', [])}
         for p in q.get('pages', []):

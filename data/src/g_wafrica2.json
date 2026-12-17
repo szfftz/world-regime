@@ -227,7 +227,7 @@
         },
         {
           "start": "2015-08-20",
-          "end": "2020-02-27",
+          "end": "2019-06-27",
           "name": "瓦斯",
           "en": "José Mário Vaz",
           "party": "無黨籍",
@@ -237,6 +237,33 @@
           "acting": false,
           "office": "",
           "note": "與幾比非獨黨決裂，此後為無黨籍"
+        },
+        {
+          "start": "2019-06-27",
+          "end": "2019-06-29",
+          "name": "卡薩馬",
+          "en": "Cipriano Cassamá",
+          "party": "幾內亞和維德角非洲獨立黨",
+          "pcolor": "#FF0000",
+          "lean": "cl",
+          "auth": false,
+          "mil": false,
+          "acting": true,
+          "office": "",
+          "note": "國會議長短暫代理；兩天後辭職，瓦斯續任"
+        },
+        {
+          "start": "2019-06-29",
+          "end": "2020-02-27",
+          "name": "瓦斯",
+          "en": "José Mário Vaz",
+          "party": "無黨籍",
+          "lean": null,
+          "auth": false,
+          "mil": false,
+          "acting": false,
+          "office": "",
+          "note": "卡薩馬辭職後續任"
         },
         {
           "start": "2020-02-27",
@@ -496,7 +523,7 @@
           "mil": true,
           "acting": false,
           "office": "反貪腐革命運動主席",
-          "note": "士官政變後恢復文官政府"
+          "note": "士官政變後恢復文官政府；維基列表記為4月22日卸任，為接續延至史蒂文斯4月26日復任"
         },
         {
           "start": "1968-04-26",
