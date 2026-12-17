@@ -3,51 +3,46 @@
   <div class="pane">
     <!-- 工具列（Bootstrap 元件、Material Symbols 圖示）：顯示什麼、字級、縮放、滾輪縮放模式／拖曳模式、回到預設 -->
     <ToolBar>
-      <ModeTabs />
-      <div class="vr"></div>
       <CountryPicker />
-      <IndPicker v-if="!compact" :items="IND_ITEMS" :on="indOn" />
+      <IndPicker v-show="!compact" :items="IND_ITEMS" :on="indOn" />
       <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
       <div class="tb-grp" role="radiogroup" aria-label="方向">
         <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
       </div>
-      <div class="vr"></div>
-      <div class="tb-grp" role="group" aria-label="格子上顯示什麼">
-        <button v-for="[k, l] in SHOW" :key="k" type="button" class="btn btn-sm btn-tb" :class="{ active: show[k] }" :aria-pressed="show[k]" :title="`顯示${l}`" @click="show[k] = !show[k]">{{ l }}</button>
-      </div>
-      <div class="vr"></div>
-      <!-- 國家怎麼標：國名／國旗／一起 -->
-      <div class="tb-grp" role="radiogroup" aria-label="國家怎麼標">
-        <button v-for="[k, l] in NATIONS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: nation === k }" :aria-checked="nation === k" :title="`國家：${l}`" @click="setNation(k)">{{ l }}</button>
-      </div>
-      <div class="vr"></div>
-      <!-- 格子上寫什麼：領導人／政黨／並排（每一國分兩欄：左邊領導人、右邊政黨） -->
-      <div class="tb-grp" role="radiogroup" aria-label="格子上寫什麼">
-        <button v-for="[k, l, tip] in CONTENTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: content === k }" :aria-checked="content === k" :title="tip" @click="setContent(k)">{{ l }}</button>
-      </div>
-      <div class="vr"></div>
       <!-- 格子的顏色：左右光譜（左紅右藍）／黨的代表色 -->
       <div class="tb-grp" role="radiogroup" aria-label="顏色">
         <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: paint === k }" :aria-checked="paint === k" :title="tip" @click="paint = k">{{ l }}</button>
       </div>
-      <div class="vr"></div>
-      <div class="tb-grp" role="group" aria-label="字級">
-        <button type="button" class="btn btn-sm btn-tb" title="字小一點" :disabled="fs <= FONTS[0]" @click="fontStep(-1)"><span class="material-symbols-outlined">text_decrease</span></button>
-        <button type="button" class="btn btn-sm btn-tb" title="字大一點" :disabled="fs >= FONTS.at(-1)" @click="fontStep(1)"><span class="material-symbols-outlined">text_increase</span></button>
-      </div>
-      <div class="vr"></div>
+      <!-- 顯示：比較少換的設定收在一個選單裡，每一組有標題 -->
+      <DropMenu label="顯示" icon="tune" title="顯示設定：國家怎麼標、格子寫什麼、時間方向、字級">
+        <div class="dm-row"><span>國家</span>
+          <div class="tb-grp" role="radiogroup" aria-label="國家怎麼標"><button v-for="[k, l] in NATIONS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: nation === k }" :aria-checked="nation === k" @click="setNation(k)">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>格子</span>
+          <div class="tb-grp" role="radiogroup" aria-label="格子上寫什麼"><button v-for="[k, l, tip] in CONTENTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: content === k }" :aria-checked="content === k" :title="tip" @click="setContent(k)">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>加上</span>
+          <div class="tb-grp" role="group" aria-label="格子上顯示什麼"><button v-for="[k, l] in SHOW" :key="k" type="button" class="btn btn-sm btn-tb" :class="{ active: show[k] }" :aria-pressed="show[k]" @click="show[k] = !show[k]">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>時間</span>
+          <div class="tb-grp" role="radiogroup" aria-label="時間方向"><button v-for="[k, l, tip] in ORDERS" :key="l" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: rev === k }" :aria-checked="rev === k" :title="tip" @click="rev = k">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>字級</span>
+          <div class="tb-grp" role="group" aria-label="字級">
+            <button type="button" class="btn btn-sm btn-tb" title="字小一點" :disabled="fs <= FONTS[0]" @click="fontStep(-1)"><span class="material-symbols-outlined">text_decrease</span></button>
+            <button type="button" class="btn btn-sm btn-tb" title="字大一點" :disabled="fs >= FONTS.at(-1)" @click="fontStep(1)"><span class="material-symbols-outlined">text_increase</span></button>
+          </div>
+        </div>
+        <div class="dm-row"><span>操作</span>
+          <div class="tb-grp" role="radiogroup" aria-label="操作模式"><button v-for="[k, l, tip] in OPS" :key="l" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: nav === k }" :aria-checked="nav === k" :title="tip" @click="setOp(k)">{{ l }}</button></div>
+        </div>
+      </DropMenu>
       <div class="tb-grp" role="group" aria-label="縮放">
         <button type="button" class="btn btn-sm btn-tb" title="縮小（-）" :disabled="zT <= MIN_Z" @click="zoomStep(-1)"><span class="material-symbols-outlined">zoom_out</span></button>
         <input type="range" class="form-range" :min="-2" :max="2" step="0.01" :value="Math.log2(zT)" aria-label="縮放" @input="zoomTo(2 ** +$event.target.value)" />
         <button type="button" class="btn btn-sm btn-tb" title="放大（+）" :disabled="zT >= MAX_Z" @click="zoomStep(1)"><span class="material-symbols-outlined">zoom_in</span></button>
         <span class="pct">{{ Math.round(z * 100) }}%</span>
       </div>
-      <div class="vr"></div>
-      <!-- 操作模式：二選一。捲動（預設）／滾輪縮放＋拖曳（一按就兩樣都有） -->
-      <div class="tb-grp" role="radiogroup" aria-label="操作模式">
-        <button v-for="[k, l, tip] in OPS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: nav === k }" :aria-checked="nav === k" :title="tip" @click="setOp(k)">{{ l }}</button>
-      </div>
-      <div class="vr"></div>
       <button type="button" class="btn btn-sm btn-tb" title="縮放 100%、字級、顯示項目、滾輪縮放模式、拖曳模式都回到預設（0）" :disabled="isDefault" @click="reset"><span class="material-symbols-outlined">restart_alt</span><span class="lbl">回到預設</span></button>
     </ToolBar>
 
@@ -135,9 +130,9 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import TipCard from './TipCard.vue'
-import ModeTabs from './ModeTabs.vue'
+import DropMenu from './DropMenu.vue'
 import ToolBar from './ToolBar.vue'
-import { NATIONS, NATION_DEFAULT, REV_DEFAULT, nation, picked, rev } from './mode.js'
+import { NATIONS, NATION_DEFAULT, ORDERS, REV_DEFAULT, nation, picked, rev } from './mode.js'
 import CountryPicker from './CountryPicker.vue'
 import IndPicker from './IndPicker.vue'
 import { partyColor } from './partyColors.js'

@@ -53,7 +53,7 @@ function layout() {
 // 某一組裡面的字變了（播放／暫停、日期…）寬度會變：重排
 function watchItems() {
   mo ??= new MutationObserver(() => layout())
-  for (const el of items) mo.observe(el, { childList: true, subtree: true, characterData: true })
+  for (const el of items) mo.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] }) // style：v-show 藏起來、顯示出來時寬度也會變
 }
 const close = () => (open.value = false)
 const onKey = (e) => e.key === 'Escape' && close()

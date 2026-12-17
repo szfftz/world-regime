@@ -2,8 +2,6 @@
   <!-- 地圖分頁：左邊是跟編年表一樣的時間軸（年份、世界大事），在上面點、拖選一天；右邊的世界地圖畫那一天各國領導人的左右光譜 -->
   <div class="pane">
     <ToolBar>
-      <ModeTabs />
-      <div class="vr"></div>
       <CountryPicker />
       <div class="tb-grp" role="group" aria-label="時間">
         <button type="button" class="btn btn-sm btn-tb" title="上一次領導人變動（←）" :disabled="!prevDay" @click="go(prevDay)"><span class="material-symbols-outlined">skip_previous</span></button>
@@ -12,31 +10,37 @@
         <span class="day">{{ ymd(date) }}</span>
         <button type="button" class="btn btn-sm btn-tb" title="回到現在（資料截止日）" :disabled="date === H.asOf && !playing" @click="go(H.asOf)"><span class="material-symbols-outlined">restart_alt</span><span class="lbl">回到現在</span></button>
       </div>
-      <div class="vr"></div>
       <div class="tb-grp" role="radiogroup" aria-label="地圖範圍">
         <button v-for="[k, l] in VIEWS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: view === k }" :aria-checked="view === k" :title="`地圖範圍：${l}`" @click="view = k">{{ l }}</button>
       </div>
-      <div class="vr"></div>
-      <div class="tb-grp" role="radiogroup" aria-label="國家怎麼標">
-        <button v-for="[k, l] in MAP_NATIONS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: mapNation === k }" :aria-checked="mapNation === k" :title="`國家：${l}`" @click="mapNation = k">{{ l }}</button>
-      </div>
-      <div class="vr"></div>
-      <div class="tb-grp" role="radiogroup" aria-label="國家上寫什麼">
-        <button v-for="[k, l, tip] in CONTENTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: content === k }" :aria-checked="content === k" :title="tip" @click="content = k">{{ l }}</button>
-      </div>
-      <div class="vr"></div>
+      <!-- 顏色：左右色／政黨色；指標地圖：用某一項民主／自由指標替國家著色（V-Dem 兩項跟著日期逐年變） -->
       <div class="tb-grp" role="radiogroup" aria-label="顏色">
         <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: indSel == null && paint === k }" :aria-checked="indSel == null && paint === k" :title="tip" @click="paint = k; indSel = null">{{ l }}</button>
       </div>
-      <!-- 指標地圖：用某一項民主／自由指標替國家著色（V-Dem 兩項跟著日期逐年變） -->
-      <select class="form-select form-select-sm ind-sel" :class="{ on: indSel != null }" aria-label="指標地圖" title="用民主／自由指標替國家著色" :value="indSel ?? ''" @change="indSel = $event.target.value === '' ? null : +$event.target.value">
-        <option value="">指標地圖…</option>
-        <option v-for="o in IND_MAP" :key="o.i" :value="o.i">{{ o.label }}（{{ SOURCES[o.src].short }}）</option>
-      </select>
-      <div class="vr"></div>
-      <div class="tb-grp" role="group" aria-label="地圖上顯示什麼">
-        <button v-for="[k, l] in SHOW" :key="k" type="button" class="btn btn-sm btn-tb" :class="{ active: show[k] }" :aria-pressed="show[k]" :title="`顯示${l}`" @click="show[k] = !show[k]">{{ l }}</button>
-      </div>
+      <DropMenu :label="indSel == null ? '指標地圖' : IND_MAP[indSel].label" icon="monitoring" title="指標地圖：用民主／自由指標替國家著色" :on="indSel != null" :width="240">
+        <template #default="{ close }">
+          <div class="dm-list">
+            <button v-for="o in IND_MAP" :key="o.i" type="button" class="dm-opt" :class="{ on: indSel === o.i }" @click="indSel = o.i; close()">{{ o.label }}<small>{{ SOURCES[o.src].short }} {{ o.yearly ? '逐年' : o.year }}</small></button>
+            <div class="dm-sep"></div>
+            <button type="button" class="dm-opt" :class="{ on: indSel == null }" @click="indSel = null; close()">關閉（用左右色／政黨色）</button>
+          </div>
+        </template>
+      </DropMenu>
+      <!-- 顯示：國家怎麼標、國家上寫什麼、照片、時間方向 -->
+      <DropMenu label="顯示" icon="tune" title="顯示設定：國家怎麼標、國家上寫什麼、照片、時間方向">
+        <div class="dm-row"><span>國家</span>
+          <div class="tb-grp" role="radiogroup" aria-label="國家怎麼標"><button v-for="[k, l] in MAP_NATIONS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: mapNation === k }" :aria-checked="mapNation === k" @click="mapNation = k">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>寫什麼</span>
+          <div class="tb-grp" role="radiogroup" aria-label="國家上寫什麼"><button v-for="[k, l, tip] in CONTENTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: content === k }" :aria-checked="content === k" :title="tip" @click="content = k">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>加上</span>
+          <div class="tb-grp" role="group" aria-label="地圖上顯示什麼"><button v-for="[k, l] in SHOW" :key="k" type="button" class="btn btn-sm btn-tb" :class="{ active: show[k] }" :aria-pressed="show[k]" @click="show[k] = !show[k]">{{ l }}</button></div>
+        </div>
+        <div class="dm-row"><span>時間</span>
+          <div class="tb-grp" role="radiogroup" aria-label="時間方向"><button v-for="[k, l, tip] in ORDERS" :key="l" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: rev === k }" :aria-checked="rev === k" :title="tip" @click="rev = k">{{ l }}</button></div>
+        </div>
+      </DropMenu>
     </ToolBar>
 
     <div ref="split" class="split">
@@ -169,9 +173,9 @@ import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import WORLD from 'world-atlas/countries-50m.json'
 import TipCard from './TipCard.vue'
-import ModeTabs from './ModeTabs.vue'
+import DropMenu from './DropMenu.vue'
 import ToolBar from './ToolBar.vue'
-import { NATIONS, picked, rev } from './mode.js'
+import { NATIONS, ORDERS, picked, rev } from './mode.js'
 import CountryPicker from './CountryPicker.vue'
 import { vacant } from './theme.js'
 import { partyColor } from './partyColors.js'

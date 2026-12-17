@@ -2,6 +2,10 @@
   <!-- 整頁：標題、分頁的內容（編年表／地圖，切換鈕在各自工具列的最前面）、頁尾的圖例 -->
   <div class="page">
     <header class="bar">
+      <!-- 分頁：編年表／地圖／資料（放在標題列，每一頁的工具列就不用再放） -->
+      <nav class="tabs tb-grp" role="tablist" aria-label="分頁">
+        <button v-for="[k, l] in TABS" :key="k" type="button" role="tab" class="btn btn-sm btn-tb" :class="{ active: mode === k }" :aria-selected="mode === k" @click="setMode(k)">{{ l }}</button>
+      </nav>
       <h1>{{ TITLE }}</h1>
       <!-- 日／夜模式：顯示的是按下去會變成的那一個 -->
       <button type="button" class="btn btn-sm btn-tb theme" :title="theme === 'dark' ? '切換成日間模式' : '切換成夜間模式'" :aria-label="theme === 'dark' ? '切換成日間模式' : '切換成夜間模式'" @click="toggleTheme">
@@ -36,7 +40,7 @@ import DataView from './DataView.vue'
 import Loading from './Loading.vue'
 import { COLOR, LEANS, UNKNOWN } from './parties.js'
 import { count } from './shared.js'
-import { mode } from './mode.js'
+import { TABS, mode, setMode } from './mode.js'
 import { theme, toggleTheme } from './theme.js'
 
 // 地圖分頁第一次打開才載入（界線檔比較大）；載的時候中間顯示「載入中」。頁尾有 margin-top: auto，中間還沒東西的時候也留在最下面，不會跑上來
@@ -84,6 +88,7 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 .bar h1 { min-width: 0; margin: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0.06em; white-space: nowrap; }
 /* 日／夜切換：貼右邊，標題照樣在正中間 */
 .bar .theme { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
+.bar .tabs { position: absolute; left: 12px; top: 50%; translate: 0 -50%; }
 /* 頁尾：圖例（一顆一顆圓角的標籤）、版本、名字 */
 .foot { flex: none; margin-top: auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 12px; border-top: 1px solid var(--line); background: var(--chrome); font-size: 12px; }
 /* 圖例那一排：只有一行高，排不進這一行的（換到第二行的）整顆被裁掉＝不顯示 */
@@ -103,5 +108,9 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 @media (max-width: 720px) {
   .bar { gap: 8px; padding: 6px 8px; }
   .bar h1 { font-size: 15px; }
+  /* 手機：分頁放左邊、標題擠到中間剩下的位置 */
+  .bar { justify-content: flex-start; }
+  .bar .tabs { position: static; translate: none; flex: none; }
+  .bar h1 { flex: 1; padding-right: 36px; font-size: 13px; letter-spacing: 0.02em; }
 }
 </style>

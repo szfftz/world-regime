@@ -2,8 +2,6 @@
   <!-- 資料分頁：上面是整體的資料來源，下面一張表列出每一國的出處（歷任領導人的條目、查核紀錄）和各項民主／自由指標 -->
   <div class="pane">
     <ToolBar>
-      <ModeTabs />
-      <div class="vr"></div>
       <input v-model="q" type="search" class="form-control form-control-sm dq" placeholder="搜尋國家、地區、職位" aria-label="搜尋" />
       <span class="cnt">{{ rows.filter((r) => !r.group).length }} 國</span>
     </ToolBar>
@@ -48,7 +46,6 @@
 
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import ModeTabs from './ModeTabs.vue'
 import ToolBar from './ToolBar.vue'
 import { COUNTRIES, SOURCES, countryUrl, flagOf, indValues, indicators, leaderSrc, regimeNow } from './shared.js'
 
