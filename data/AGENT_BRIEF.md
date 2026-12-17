@@ -17,7 +17,8 @@
     - 君主立憲：畫總理。
     - 一黨專政：畫黨的最高領導人（越南、寮國、北韓、古巴等）。
     - 軍政府、政變：畫實際掌權的軍事首腦（mil、auth true）。
-    - 內戰、多個政府並立：畫國際承認的政府，note 寫另一方。
+    - 內戰、多個政府並立：畫控制首都和大部分國土的一方（例：阿富汗 1996–2001 畫塔利班），note 寫國際承認的另一方；兩邊都沒有過半控制時才畫國際承認的政府。
+    - 議會制時期（總統是虛位）：畫總理（例：印尼 1945–1959）。
 12. 黨色：英文維基現在把顏色放在 Module:Political party/<黨名第一個字母>（例：curl -s 'https://en.wikipedia.org/w/index.php?title=Module:Political_party/A&action=raw' | grep -A3 '"African National Congress"'），Template:.../meta/color 大多已經不存在。
 13. 沒有左右之分或無法歸類：lean null（黃色），不要硬給左右（見 SPEC.md）。
 14. 國家的 zh 用台灣慣用國名（例：北韓、緬甸、厄瓜多、坦尚尼亞、象牙海岸、剛果民主共和國、史瓦帝尼、吐瓦魯）；iso3 用 ISO 3166-1 alpha-3（科索沃用 XKX）。

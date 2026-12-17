@@ -32,6 +32,7 @@ const has = (keys) => keys.filter((k) => ALL.some((c) => c.key === k))
 const PRESETS = [
   ['全部', ALL.map((c) => c.key)],
   ['清除', []],
+  ['重要', has('cn tw us jp ca de fr kr gb it es se br sg my id in ru mx ph ua pl au nz'.split(' '))],
   ['G7', has('us ca gb fr de it jp'.split(' '))],
   ['G20', has('ar au br ca cn fr de in id it jp kr mx ru sa za tr gb us'.split(' '))],
   ['歐盟', has('at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se'.split(' '))],

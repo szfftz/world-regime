@@ -205,3 +205,30 @@ a { color: inherit; text-decoration: none; }
 .head b.stack { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .head b.stack .flag { height: 1.3em; margin: 0; }
 .blk b.pty.sub { display: block; font-weight: 400; font-size: 0.82em; opacity: 0.92; } /* 「一起」：黨名在名字下面一行、小一點 */
+
+/* ── 目前民主／威權（國名下面）、水平模式 */
+.reg { display: inline-block; margin-top: 3px; padding: 0 5px; border-radius: 999px; font-style: normal; font-size: 0.78em; font-weight: 600; line-height: 1.5; color: #fff; cursor: help; }
+.reg.demo { background: #2e8b57; }
+.reg.auto { background: #a0522d; }
+.head .reg { align-self: center; }
+.hz .heads .year { top: 50%; transform: translate(-50%, -50%); width: auto; }
+.hz .line { top: 0; bottom: 0; border-top: 0; border-left: 1px solid var(--grid); }
+.hz .line.today { border-left: 1px dashed var(--accent); }
+.hz .body { background-image: linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-position: 0 -1px; }
+.hz .corner .head { flex-direction: column; color: inherit; text-decoration: none; border-right: 1px solid var(--grid); }
+.hz .corner .head.ind { font-size: 0.9em; cursor: pointer; }
+.hz .corner .head.ind:hover b { color: var(--accent); }
+.hz .corner .head small { color: var(--dim); font-size: 0.72em; }
+.crow { position: absolute; left: 0; right: 0; display: flex; align-items: stretch; border-bottom: 1px solid var(--grid); }
+.crow.first { border-top: 1px solid var(--grid-strong); }
+.rname { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 6px; overflow: hidden; white-space: nowrap; cursor: pointer; }
+.rname b { font-weight: 600; font-size: 1.05em; line-height: 1.2; }
+.rname b:hover { color: var(--accent); }
+.rname .flag { height: 0.95em; margin-right: 0.3em; vertical-align: -0.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.rname .reg { margin-top: 2px; align-self: flex-start; font-size: 0.72em; line-height: 1.4; }
+.ival { flex: none; display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--grid); font-variant-numeric: tabular-nums; font-size: 0.92em; white-space: nowrap; overflow: hidden; cursor: help; }
+.ival.demo2 { color: #2e8b57; font-weight: 600; }
+.ival.demo1 { color: #4fae7c; }
+.ival.auto1 { color: #c07a32; }
+.ival.auto2 { color: #a0522d; font-weight: 600; }
+.strip { position: absolute; height: 3px; z-index: 2; pointer-events: auto; }

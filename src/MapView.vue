@@ -107,6 +107,11 @@
         <!-- 右邊：滑鼠移到的那一國的歷任領導人（移開後留著，可以捲；點一列＝跳到那一任就任那天） -->
         <aside v-if="panel" class="hist kcard">
           <a class="kcard-head" :href="countryUrl(panel.c)" target="_blank" rel="noopener" :title="`維基百科：${panel.c.zhwiki || panel.c.zh}`"><b class="kcard-title"><img v-if="flagOf(panel.c.key)" class="hflag" :src="flagOf(panel.c.key)" alt="" />{{ panel.c.zh }}</b><span class="kcard-sub">{{ panel.c.office }}・{{ panel.rows.length }} 任</span><span class="material-symbols-outlined hn-link">open_in_new</span></a>
+          <!-- 目前民主／威權、各項指標（出處見每一格的說明） -->
+          <div class="hist-ind">
+            <i v-if="regimeNow(panel.c.key)" class="reg" :class="regimeNow(panel.c.key).demo ? 'demo' : 'auto'" :title="regimeNow(panel.c.key).detail">目前{{ regimeNow(panel.c.key).label }}</i>
+            <span v-for="x in indicators(panel.c.key)" :key="x[0]" class="hi" :title="x[2]"><small>{{ x[0] }}</small>{{ x[1] ?? '—' }}</span>
+          </div>
           <a v-if="panel.now" class="hist-now" :href="panel.now.url" target="_blank" rel="noopener" :title="`維基百科：${panel.now.name}`">
             <img v-if="panel.now.photo" :src="panel.now.photo" alt="" />
             <span v-else class="ph">{{ panel.now.name[0] }}</span>
@@ -153,7 +158,7 @@ import CountryPicker from './CountryPicker.vue'
 import { vacant } from './theme.js'
 import { partyColor } from './partyColors.js'
 import { COLOR, LEANS, SCORE, UNKNOWN, colorOf, yr, ymd } from './parties.js'
-import { BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, loadPhotos, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
+import { regimeNow, indicators, BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, loadPhotos, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
 
 const YEAR_W = 28, HEAD = 40
 const NARROW = 720
@@ -479,6 +484,9 @@ onBeforeUnmount(() => {
 .hist { position: absolute; right: 12px; top: 12px; bottom: 12px; width: v-bind("HIST_W + 'px'"); display: flex; flex-direction: column; font-size: 12px; overflow: hidden; }
 .hflag { height: 0.8em; margin-right: 6px; vertical-align: -0.02em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .hist .kcard-head { flex: none; padding: var(--card-pad); border-bottom: 1px solid var(--card-line); }
+.hist-ind { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px var(--card-pad); border-bottom: 1px solid var(--card-line); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hist-ind .hi { cursor: help; white-space: nowrap; }
+.hist-ind .hi small { margin-right: 3px; color: var(--dim); }
 .hist-empty { flex: none; padding: var(--card-pad); border-bottom: 1px solid var(--card-line); color: var(--dim); }
 .hist-list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: rgba(var(--fg), 0.28) transparent; }
 .hist-row { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 1px; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color 0.12s; }

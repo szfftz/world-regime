@@ -89,3 +89,53 @@ export function termTip(t, pos) {
   return { pos, name: t.name, tags: termTags(t), color: colorOf(t), lean: t.lean ? LEAN_LABEL[t.lean] : '無左右', party: t.party ?? '', pcolor: partyColor(t.country, t.party, t.pcolor), plogo: partyLogo(t.country, t.party), unit: `${c.zh}${t.office || c.office || ''}`,
     from: ymd(t.start), to: endOf(t), dur: span(t.start, end), terms: t.cuts.length + 1, photo: photos[t.en], life: life(t.en), url: termUrl(t), note: t.note ?? '' }
 }
+
+// ── 民主／自由指標（scripts/build_indicators.py）：目前民主或威權、各項指數、資料來源
+import IND from './data/indicators.json'
+export const SOURCES = IND.sources
+export const indOf = (key) => IND.countries[key] ?? {}
+// V-Dem 政體分類（Regimes of the World）
+export const ROW_LABEL = ['封閉威權', '選舉威權', '選舉民主', '自由民主']
+export const EIU_LABEL = { full: '完全民主', flawed: '部分民主', hybrid: '混合政體', auth: '威權' }
+export const FH_LABEL = { F: '自由', PF: '部分自由', NF: '不自由' }
+export const HF_LABEL = { free: '自由', mostly: '大致自由', moderately: '中等自由', unfree: '大致不自由', repressed: '受壓制' }
+const latest = (o) => (o ? Object.keys(o).sort().at(-1) : null)
+// 國名下面那一個字：民主／威權（判斷依據：V-Dem 最新一年；沒評的用 EIU，再沒有用自由之家）
+export function regimeNow(key) {
+  const v = indOf(key), n = v.now
+  if (!n) return null
+  const y = latest(v.row)
+  const detail = n.by === 'vdem' ? `V-Dem ${y}：${ROW_LABEL[v.row[y]]}` : n.by === 'eiu' ? `EIU 2025：${EIU_LABEL[v.eiu.type]}` : n.by === 'fh' ? `自由之家 2026：${FH_LABEL[v.fh.status]}` : n.note
+  return { demo: n.demo, label: n.demo ? '民主' : '威權', detail }
+}
+// 一國的所有指標（資訊卡、水平模式用）：[簡稱, 值, 說明]；沒評的是 null
+export function indicators(key) {
+  const v = indOf(key), y = latest(v.row), ly = latest(v.ldi)
+  return [
+    ['政體', y != null ? ROW_LABEL[v.row[y]] : null, `V-Dem 政體分類 ${y ?? ''}`, 'vdem'],
+    ['自由民主', ly ? v.ldi[ly].toFixed(2) : null, `V-Dem 自由民主指數 ${ly ?? ''}（0–1）`, 'vdem'],
+    ['EIU', v.eiu ? v.eiu.score.toFixed(2) : null, v.eiu ? `EIU 民主指數 2025：${v.eiu.score}／10，第 ${v.eiu.rank} 名，${EIU_LABEL[v.eiu.type]}` : 'EIU 民主指數 2025：未評比', 'eiu'],
+    ['自由度', v.fh ? String(v.fh.score) : null, v.fh ? `自由之家 2026：${v.fh.score}／100，${FH_LABEL[v.fh.status]}` : '自由之家 2026：未評比', 'fh'],
+    ['新聞自由', v.rsf ? `#${v.rsf.rank}` : null, v.rsf ? `無國界記者 2026：第 ${v.rsf.rank} 名，${v.rsf.score} 分` : '無國界記者 2026：未評比', 'rsf'],
+    ['經濟自由', v.hf ? v.hf.score.toFixed(1) : null, v.hf ? `傳統基金會 2026：${v.hf.score} 分，${HF_LABEL[v.hf.cat]}` : '傳統基金會 2026：未評比', 'hf'],
+  ]
+}
+// V-Dem 每年的政體（水平模式每一列下面那一條）：連續同一類合成一段 [起年, 迄年+1, 類]
+export function regimeRuns(key) {
+  const row = indOf(key).row
+  if (!row) return []
+  const out = []
+  for (const y of Object.keys(row).map(Number).sort((a, b) => a - b)) {
+    const v = row[y], last = out.at(-1)
+    if (last && last[2] === v && last[1] === y) last[1] = y + 1
+    else out.push([y, y + 1, v])
+  }
+  return out
+}
+// 國家的資訊卡：目前民主或威權、各項指標（每一行註明出處）、點了開維基
+export function countryTip(key, pos) {
+  const c = BY_KEY[key], r = regimeNow(key)
+  return { pos, plain: true, name: c.zh, tags: r ? [r.label] : [], unit: r ? `目前：${r.detail}` : '目前：未評比', url: countryUrl(c),
+    rows: indicators(key).map(([, v, d]) => (v == null && !d.includes('未評比') ? `${d}：未評比` : d)),
+    src: '來源：' + Object.values(SOURCES).map((s) => s.by.replace(/（.*）|，.*$/, '')).join('、') }
+}
