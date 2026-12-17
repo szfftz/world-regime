@@ -144,7 +144,11 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2007-04-05",
+      "2011-04-06"
+     ]
     },
     {
      "start": "2014-03-26",
@@ -158,7 +162,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2015-04-09"
+     ]
     },
     {
      "start": "2016-11-23",
@@ -172,7 +179,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2019-04-29"
+     ]
     },
     {
      "start": "2021-01-26",
@@ -186,7 +196,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "轉任歐盟外交與安全政策高級代表"
+     "note": "轉任歐盟外交與安全政策高級代表",
+     "renew": [
+      "2023-04-17"
+     ]
     },
     {
      "start": "2024-07-23",
@@ -362,7 +375,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2006-11-07"
+     ]
     },
     {
      "start": "2007-12-20",
@@ -390,7 +406,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2010-11-03"
+     ]
     },
     {
      "start": "2011-10-25",
@@ -446,7 +465,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2022-12-14"
+     ]
     },
     {
      "start": "2023-09-15",
@@ -474,7 +496,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2026-11-17"
+     ]
     }
    ]
   },
@@ -693,7 +718,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": ""
+     "note": "",
+     "renew": [
+      "2004-12-14"
+     ]
     },
     {
      "start": "2006-06-01",
@@ -1010,7 +1038,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "彈劾公投失敗後復職；2012-07 再遭停職"
+     "note": "彈劾公投失敗後復職；2012-07 再遭停職",
+     "renew": [
+      "2009-12-21"
+     ]
     },
     {
      "start": "2012-07-10",
@@ -1052,7 +1083,10 @@
      "mil": false,
      "acting": false,
      "office": "",
-     "note": "2024 年大選被憲法法院宣告無效後延任，2025-02 在彈劾前辭職"
+     "note": "2024 年大選被憲法法院宣告無效後延任，2025-02 在彈劾前辭職",
+     "renew": [
+      "2019-12-21"
+     ]
     },
     {
      "start": "2025-02-12",
