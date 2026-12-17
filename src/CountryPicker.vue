@@ -2,11 +2,11 @@
   <!-- 選要顯示哪些國家：一個按鈕（國家 已選/全部），按了掉出一個選單：常用組合、搜尋、照地區分組的勾選框 -->
   <div class="cp" @click.stop>
     <button ref="btn" type="button" class="btn btn-sm btn-tb" :class="{ active: open }" :aria-expanded="open" title="選要顯示哪些國家" @click="toggleOpen">
-      <span class="material-symbols-outlined">public</span>國家 {{ picked.size }}/{{ ALL.length }}
+      <span class="material-symbols-outlined">public</span>國家 {{ picked.size }}/{{ ALL.length }}<span class="material-symbols-outlined caret">expand_more</span>
     </button>
     <div v-if="open" class="cp-pop kcard" role="dialog" aria-label="選要顯示哪些國家" :style="pos" @click.stop>
       <div class="cp-presets">
-        <button v-for="[l, keys] in PRESETS" :key="l" type="button" class="btn btn-sm btn-tb" :class="{ active: same(keys) }" @click="setPicked(keys)">{{ l }}</button>
+        <button v-for="[l, keys, tip] in PRESETS" :key="l" type="button" class="btn btn-sm btn-tb chip" :class="{ active: same(keys) }" :title="tip ? `${tip}（${keys.length} 國）` : `${keys.length} 國`" @click="setPicked(keys)">{{ l }}</button>
       </div>
       <input v-model="q" type="search" class="form-control form-control-sm cp-q" placeholder="搜尋國名" aria-label="搜尋國名" />
       <div class="cp-list">
@@ -24,7 +24,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { picked, setPicked } from './mode.js'
-import { COUNTRIES, flagOf, regimeNow } from './shared.js'
+import { COUNTRIES, flagOf, hasElections, regimeNow } from './shared.js'
 
 const ALL = COUNTRIES
 const has = (keys) => keys.filter((k) => ALL.some((c) => c.key === k))
@@ -35,6 +35,9 @@ const PRESETS = [
   // 目前民主／威權（V-Dem 最新一年；沒評的用 EIU、自由之家，見 shared.js 的 regimeNow）
   ['民主', ALL.filter((c) => regimeNow(c.key)?.demo === true).map((c) => c.key)],
   ['威權', ALL.filter((c) => regimeNow(c.key)?.demo === false).map((c) => c.key)],
+  // 有沒有多黨選舉（V-Dem：封閉威權＝沒有；見 shared.js 的 hasElections）
+  ['有民主選舉', ALL.filter((c) => hasElections(c.key) === true).map((c) => c.key), '有多黨選舉：V-Dem 選舉威權、選舉民主、自由民主（V-Dem 沒評的看自由之家）'],
+  ['無民主選舉', ALL.filter((c) => hasElections(c.key) === false).map((c) => c.key), '沒有多黨選舉：V-Dem 封閉威權（一黨專政、君主專制、軍政府）'],
   ['重要', has('cn tw us jp ca de fr kr gb it es se br sg my id in ru mx ph ua pl au nz'.split(' '))],
   ['G7', has('us ca gb fr de it jp'.split(' '))],
   ['G20', has('ar au br ca cn fr de in id it jp kr mx ru sa za tr gb us'.split(' '))],
@@ -81,8 +84,12 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 .cp { position: relative; }
 .cp-pop { position: fixed; z-index: 30; display: flex; flex-direction: column; gap: 8px; width: min(420px, calc(100vw - 24px)); max-height: min(70vh, 620px); padding: var(--card-pad); color: var(--text); font-size: 12px; }
 .cp-presets { display: flex; flex-wrap: wrap; gap: 4px; }
-.cp-q { font-size: 12px; }
-.cp-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.caret { margin: 0 -4px 0 -2px; font-size: 18px !important; opacity: 0.7; }
+/* 常用組合：一顆一顆膠囊，細框（跟按鈕組的框一樣） */
+.chip { border: 1px solid var(--tb-line) !important; }
+.cp-q { flex: none; }
+.cp-presets { flex: none; }
+.cp-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
 .cp-region { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; font-weight: 700; }
 .cp-region small { color: var(--dim); font-weight: 500; }
 .cp-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 2px 8px; padding-left: 18px; }

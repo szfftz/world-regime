@@ -154,3 +154,11 @@ export function leaderSrc(key) {
   // 中文條目名用資料裡的（台灣用字）；英文條目由中文條目的跨語言連結找到
   return { site: '維基百科', title: c.zhwiki || c.zh, url: countryUrl(c), en: s.en, enUrl: s.en && enwiki(s.en), file: s.file }
 }
+// 有沒有多黨選舉：V-Dem 政體分類最新一年，封閉威權＝沒有（一黨專政、君主專制、軍政府、沒有選舉）；
+// 選舉威權、選舉民主、自由民主＝有。V-Dem 沒評的國家用自由之家（不自由＝沒有）；都沒有＝null
+export function hasElections(key) {
+  const v = indOf(key), y = latest(v.row)
+  if (y != null) return v.row[y] >= 1
+  if (v.fh) return v.fh.status !== 'NF'
+  return key === 'va' ? false : null
+}
