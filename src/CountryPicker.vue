@@ -24,7 +24,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { picked, setPicked } from './mode.js'
-import { COUNTRIES, flagOf } from './shared.js'
+import { COUNTRIES, flagOf, regimeNow } from './shared.js'
 
 const ALL = COUNTRIES
 const has = (keys) => keys.filter((k) => ALL.some((c) => c.key === k))
@@ -32,6 +32,9 @@ const has = (keys) => keys.filter((k) => ALL.some((c) => c.key === k))
 const PRESETS = [
   ['全部', ALL.map((c) => c.key)],
   ['清除', []],
+  // 目前民主／威權（V-Dem 最新一年；沒評的用 EIU、自由之家，見 shared.js 的 regimeNow）
+  ['民主', ALL.filter((c) => regimeNow(c.key)?.demo === true).map((c) => c.key)],
+  ['威權', ALL.filter((c) => regimeNow(c.key)?.demo === false).map((c) => c.key)],
   ['重要', has('cn tw us jp ca de fr kr gb it es se br sg my id in ru mx ph ua pl au nz'.split(' '))],
   ['G7', has('us ca gb fr de it jp'.split(' '))],
   ['G20', has('ar au br ca cn fr de in id it jp kr mx ru sa za tr gb us'.split(' '))],
