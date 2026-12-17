@@ -113,7 +113,7 @@
             <span v-for="x in indicators(panel.c.key)" :key="x[0]" class="hi" :title="x[2]"><small>{{ x[0] }}</small>{{ x[1] ?? '—' }}</span>
           </div>
           <a v-if="panel.now" class="hist-now" :href="panel.now.url" target="_blank" rel="noopener" :title="`維基百科：${panel.now.name}`">
-            <img v-if="panel.now.photo" :src="panel.now.photo" alt="" />
+            <img v-if="panel.now.photo" class="hn-photo" :src="panel.now.photo" alt="" />
             <span v-else class="ph">{{ panel.now.name[0] }}</span>
             <span class="material-symbols-outlined hn-link">open_in_new</span>
             <span class="hn-body">
@@ -476,7 +476,7 @@ onBeforeUnmount(() => {
 .kcard-sub { display: inline-flex; align-items: center; gap: 6px; }
 .sum { position: absolute; left: 12px; bottom: 12px; width: 270px; padding: var(--card-pad); font-size: 12px; line-height: 1.6; pointer-events: none; }
 /* 左右的比例：一條長條（紅到藍），下面寫左、平均、右 */
-.meter { display: flex; height: 10px; margin-top: 8px; overflow: hidden; border-radius: 5px; background: var(--btn); }
+.meter { display: flex; height: 10px; margin-top: 8px; overflow: hidden; border-radius: 5px; background: var(--btn); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
 .meter span { min-width: 2px; transition: flex 0.25s; }
 .meter-axis { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .meter-axis .mid { color: var(--text); font-weight: 600; }
@@ -501,7 +501,7 @@ onBeforeUnmount(() => {
 .hr-photo.none { display: grid; place-items: center; color: var(--dim); font-size: 14px; }
 .hist-now { position: relative; flex: none; display: flex; gap: 12px; padding: var(--card-pad); border-bottom: 1px solid var(--card-line); color: var(--text); transition: background-color 0.12s; }
 .hist-now:hover { background: rgba(var(--fg), 0.05); }
-.hist-now img, .hist-now .ph { flex: none; width: 76px; height: 100px; border-radius: 8px; object-fit: cover; object-position: top; background: var(--btn); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.hist-now .hn-photo, .hist-now .ph { flex: none; width: 76px; height: 100px; border-radius: 8px; object-fit: cover; object-position: top; background: var(--btn); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 .hist-now .ph { display: grid; place-items: center; color: var(--dim); font-size: 26px; }
 .hn-body { min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 12px; line-height: 1.5; }
 .hn-name { padding-right: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 2px; font-size: 17px; font-weight: 700; line-height: 1.3; }

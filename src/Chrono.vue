@@ -105,7 +105,7 @@
           <!-- 水平模式：每一列下緣一條細線＝V-Dem 每年的政體（綠＝民主、褐＝威權，越深越極端） -->
           <div v-for="g in (hz ? regionRows : [])" :key="g.region" class="rrow-b" :style="{ top: `${g.col * px}px`, height: `${px}px` }"></div>
           <template v-if="hz && inds.length"><i v-for="s in strips" :key="s.id" class="strip" :title="s.tip" :style="{ left: `${s.a * py}px`, width: `${(s.b - s.a) * py}px`, top: `${(s.col + 1) * px - 4}px`, background: ROW_COLOR[s.v] }"></i></template>
-          <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url"
+          <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth, light: isLight(paint === 'party' ? b.pcolor : b.lcolor) && !(show.photo && (content === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en])) }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url"
             :style="{ ...place(b), ...bg(paint === 'party' ? b.pcolor : b.lcolor, content === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en], b.t.auth, content === 'party') }">
             <i v-for="c in b.cuts" :key="c" class="cut" :style="{ top: `${cut(b, c) * py}px` }"></i>
             <span v-if="fits(b, 'name')" :style="{ top: `${headH}px`, left: `${axisW}px` }"><template v-if="content !== 'party'"><b>{{ b.t.name }}</b><em v-for="g in b.tags" :key="g" :class="{ now: g === '現任' }">{{ g }}</em></template><b v-if="content === 'party' || (content === 'both' && fits(b, 'party'))" class="pty" :class="{ sub: content === 'both' }">{{ b.t.party || '—' }}</b><template v-if="show.time"><small v-if="fits(b, 'd1')">{{ dates(b.t)[0] }}</small><small v-if="fits(b, 'd2')">{{ dates(b.t)[1] }}</small></template></span>
@@ -141,7 +141,7 @@ import { NATIONS, NATION_DEFAULT, REV_DEFAULT, nation, picked, rev } from './mod
 import CountryPicker from './CountryPicker.vue'
 import IndPicker from './IndPicker.vue'
 import { partyColor } from './partyColors.js'
-import { LEAN_LABEL, colorOf, yr, ymd } from './parties.js'
+import { LEAN_LABEL, colorOf, isLight, yr, ymd } from './parties.js'
 import { COUNTRIES, EVS, SOURCES, leaderSrc, indValues, indicators, regimeNow, regimeRuns, countryTip, flagOf, partyLogo, H, NOW, Y0, Y1, countryUrl, cutsOf, endOf, loadPhotos, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
 
 const props = defineProps({ active: { type: Boolean, default: true } }) // 這個分頁是不是正在看（藏起來時不收鍵盤）

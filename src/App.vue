@@ -92,7 +92,7 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 .lgs.short .abbr { display: inline; }
 .lgs.short .lg { gap: 4px; }
 .lg { flex: none; height: 22px; display: flex; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; } /* 只有色塊＋字，沒有外面那一圈膠囊 */
-.lg i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.lg i { flex: none; width: 10px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); } /* 細框：中間的偏白色在白底上也看得到 */
 .lg i.noted { width: 16px; background: #aeaeb2 repeating-linear-gradient(135deg, rgba(var(--shade), 0.75) 0 2px, transparent 2px 5px); } /* 示範用灰色，不是某一黨 */
 .lg i.acting { width: 16px; background: linear-gradient(90deg, #aeaeb2 50%, #68686b 50%); } /* 左：原本的顏色，右：壓暗後 */
 .credit { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; padding-left: 6px; white-space: nowrap; }

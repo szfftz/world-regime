@@ -8,7 +8,7 @@ export const LEANS = [
   { key: 'r', label: '右派', abbr: '右', tip: '右派：保守黨、右翼民粹' },
   { key: 'fr', label: '極右', abbr: '極右', tip: '極右：法西斯、右翼軍事獨裁、種族隔離政權' },
 ]
-export const COLOR = { fl: '#9e1b24', l: '#d93a3e', cl: '#e57f7c', c: '#8c7fae', cr: '#6b98dc', r: '#2c62cf', fr: '#1b3578' }
+export const COLOR = { fl: '#9e1b24', l: '#d93a3e', cl: '#e57f7c', c: '#c8c8cd', cr: '#6b98dc', r: '#2c62cf', fr: '#1b3578' }
 export const LEAN_LABEL = Object.fromEntries(LEANS.map((l) => [l.key, l.label]))
 // 左右分數（地圖摘要的平均、長條用）：極左 -3 … 極右 +3
 export const SCORE = { fl: -3, l: -2, cl: -1, c: 0, cr: 1, r: 2, fr: 3 }
@@ -28,3 +28,9 @@ export const colorOf = (t) => COLOR[t.lean] ?? UNKNOWN
 export const tagsOf = (t) => [t.mil ? '軍政府' : t.auth && '威權', t.acting && '代理'].filter(Boolean)
 // 同一人連任才合成一格：同一個人、同樣的光譜和註記、日期相接
 export const sameRun = (a, b) => a.name === b.name && a.end === b.start && a.lean === b.lean && !!a.auth === !!b.auth && !!a.mil === !!b.mil && !!a.acting === !!b.acting && (a.office ?? '') === (b.office ?? '')
+// 顏色淺（例：中間的偏白色、黃色的黨色）：格子上的字改成深色
+export const isLight = (hex) => {
+  if (!/^#[0-9a-f]{6}$/i.test(hex ?? '')) return false
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  return 0.299 * r + 0.587 * g + 0.114 * b > 0.72
+}
