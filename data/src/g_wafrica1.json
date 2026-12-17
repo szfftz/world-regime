@@ -1313,7 +1313,7 @@
         },
         {
           "start": "2024-04-02",
-          "end": null,
+          "end": "2026-05-22",
           "name": "法耶",
           "en": "Bassirou Diomaye Faye",
           "party": "塞內加爾愛國者黨",
@@ -1324,6 +1324,19 @@
           "acting": false,
           "office": "",
           "note": ""
+        },
+        {
+          "start": "2026-05-22",
+          "end": null,
+          "name": "法耶",
+          "en": "Bassirou Diomaye Faye",
+          "party": "無黨籍",
+          "lean": "l",
+          "auth": false,
+          "mil": false,
+          "acting": false,
+          "office": "",
+          "note": "2026-05-22 解除宋科總理職務、與愛國者黨決裂（確切脫黨日不詳，以此為界）"
         }
       ]
     },

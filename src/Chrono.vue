@@ -6,6 +6,7 @@
       <ModeTabs />
       <div class="vr"></div>
       <CountryPicker />
+      <IndPicker :items="IND_ITEMS" :on="indOn" />
       <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
       <div class="tb-grp" role="radiogroup" aria-label="方向">
         <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
@@ -57,11 +58,13 @@
         <div v-if="hz" class="corner">
           <!-- 點欄名排序：第一次由高到低（國家：照筆畫），再點一次反過來，第三次回到照地區排 -->
           <div class="head srt" :class="{ on: sort.k === 'name' }" data-sort="name" title="點一下照國名排序；再點反過來；第三次回到照地區排" :style="{ left: 0, width: `${NAME_W * f}px` }"><b>國家<i class="arr">{{ arrow('name') }}</i></b><small>{{ sort.k == null ? '照地區' : '' }}</small></div>
-          <div v-for="(x, i) in (showInd ? IND_HEADS : [])" :key="x[0]" class="head ind srt" :class="{ on: sort.k === i }" :data-sort="i" :title="`${x[2]}\n來源：${SOURCES[x[1]].by}（${SOURCES[x[1]].year}）\n點一下排序（高到低）；再點反過來；第三次回到照地區排`" :style="{ left: `${(NAME_W + i * IND_W) * f}px`, width: `${IND_W * f}px` }"><b>{{ x[0] }}<i class="arr">{{ arrow(i) }}</i></b><a class="src" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`開啟來源：${SOURCES[x[1]].by}`">{{ SOURCES[x[1]].short }}</a></div>
+          <div v-for="({ x, i }, j) in inds" :key="x[0]" class="head ind srt" :class="{ on: sort.k === i }" :data-sort="i" :title="`${x[2]}\n來源：${SOURCES[x[1]].by}（${SOURCES[x[1]].year}）\n點一下排序（高到低）；再點反過來；第三次回到照地區排`" :style="{ left: `${(NAME_W + j * IND_W) * f}px`, width: `${IND_W * f}px` }"><b>{{ x[0] }}<i class="arr">{{ arrow(i) }}</i></b><a class="src" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`開啟來源：${SOURCES[x[1]].by}`">{{ SOURCES[x[1]].short }}</a></div>
         </div>
         <div v-else class="corner">
-          <div class="head" :style="{ left: 0, width: `${YEAR_W * f}px` }"><b>年</b></div>
-          <div v-if="EV_W" class="head" :style="{ left: `${YEAR_W * f}px`, width: `${EV_W * f}px` }"><b>世界大事</b></div>
+          <div class="head" :style="{ left: 0, width: `${YEAR_W * f}px`, bottom: 'auto', height: `${HEADS_BASE * f}px` }"><b>年</b></div>
+          <div v-if="EV_W" class="head" :style="{ left: `${YEAR_W * f}px`, width: `${EV_W * f}px`, bottom: 'auto', height: `${HEADS_BASE * f}px` }"><b>世界大事</b></div>
+          <!-- 直向：國名下面每一列一個指標；這裡是列名，點了開來源 -->
+          <a v-for="({ x }, j) in inds" :key="x[0]" class="vlab" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`${x[2]}\n來源：${SOURCES[x[1]].by}（${SOURCES[x[1]].year}）`" :style="{ top: `${(HEADS_BASE + j * IND_H) * f}px`, height: `${IND_H * f}px` }"><b>{{ x[0] }}</b><small>{{ SOURCES[x[1]].short }} {{ SOURCES[x[1]].year }}</small></a>
         </div>
         <!-- 國名（凍結在上面），下面一行小字是地區（每一區的第一國才寫）；點了開維基 -->
         <div v-if="hz" class="heads">
@@ -70,10 +73,11 @@
         <div v-else class="heads">
           <!-- 地區：最上面一列，橫跨這一區的每一欄 -->
           <div v-for="g in regionSpans" :key="g.region" class="rband" :title="g.region" :style="{ left: `${g.col * px}px`, width: `${g.n * px}px`, height: `${REG_H * f}px` }"><span :style="{ left: `${axisW}px` }">{{ g.region }}</span></div>
-          <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * px}px`, width: `${px}px`, top: `${REG_H * f}px` }">
+          <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * px}px`, width: `${px}px`, top: `${REG_H * f}px`, bottom: 'auto', height: `${(HEADS_BASE - REG_H) * f}px` }">
             <b :class="{ stack: nation === 'both' }" :data-c="c.key" :data-url="countryUrl(c)" :data-name="c.zh" :title="`維基百科：${c.zhwiki || c.zh}`"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
             <i v-if="c.reg" class="reg" :class="c.reg.demo ? 'demo' : 'auto'" :data-c="c.key">{{ c.reg.label }}</i>
           </div>
+          <template v-for="c in cols" :key="c.key + 'i'"><span v-for="({ i }, j) in inds" :key="i" class="vind" :class="c.ind[i][4]" :data-c="c.key" :title="c.ind[i][2]" :style="{ left: `${c.col * px}px`, width: `${px}px`, top: `${(HEADS_BASE + j * IND_H) * f}px`, height: `${IND_H * f}px` }">{{ c.ind[i][1] ?? '—' }}</span></template>
         </div>
         <!-- 左邊凍結：年份、世界大事 -->
         <div v-if="hz" class="axis">
@@ -84,7 +88,7 @@
               <b><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
               <i v-if="c.reg" class="reg" :class="c.reg.demo ? 'demo' : 'auto'">{{ c.reg.label }}</i>
             </div>
-            <span v-for="(x, i) in (showInd ? c.ind : [])" :key="i" class="ival" :class="x[4]" :data-c="c.key" :title="x[2]" :style="{ width: `${IND_W * f}px` }">{{ x[1] ?? '—' }}</span>
+            <span v-for="{ i } in inds" :key="i" class="ival" :class="c.ind[i][4]" :data-c="c.key" :title="c.ind[i][2]" :style="{ width: `${IND_W * f}px` }">{{ c.ind[i][1] ?? '—' }}</span>
           </div>
         </div>
         <div v-else class="axis">
@@ -100,7 +104,7 @@
           <div class="line today" :title="`今天 ${ymd(H.asOf)}`" :style="hz ? { left: `${tpos(NOW - Y0) * py}px` } : { top: `${yy(NOW - Y0) * py}px` }"></div>
           <!-- 水平模式：每一列下緣一條細線＝V-Dem 每年的政體（綠＝民主、褐＝威權，越深越極端） -->
           <div v-for="g in (hz ? regionRows : [])" :key="g.region" class="rrow-b" :style="{ top: `${g.col * px}px`, height: `${px}px` }"></div>
-          <template v-if="hz && showInd"><i v-for="s in strips" :key="s.id" class="strip" :title="s.tip" :style="{ left: `${s.a * py}px`, width: `${(s.b - s.a) * py}px`, top: `${(s.col + 1) * px - 4}px`, background: ROW_COLOR[s.v] }"></i></template>
+          <template v-if="hz && inds.length"><i v-for="s in strips" :key="s.id" class="strip" :title="s.tip" :style="{ left: `${s.a * py}px`, width: `${(s.b - s.a) * py}px`, top: `${(s.col + 1) * px - 4}px`, background: ROW_COLOR[s.v] }"></i></template>
           <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url"
             :style="{ ...place(b), ...bg(paint === 'party' ? b.pcolor : b.lcolor, content === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en], b.t.auth, content === 'party') }">
             <i v-for="c in b.cuts" :key="c" class="cut" :style="{ top: `${cut(b, c) * py}px` }"></i>
@@ -111,7 +115,7 @@
         <div class="foot-l">
           <template v-if="hz">
             <div class="fcell fname" :style="{ width: `${NAME_W * f}px` }"><b>資料來源</b></div>
-            <a v-for="x in (showInd ? IND_HEADS : [])" :key="x[0]" class="fcell" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`${SOURCES[x[1]].name}（${SOURCES[x[1]].by}）${SOURCES[x[1]].year}`" :style="{ width: `${IND_W * f}px` }">{{ SOURCES[x[1]].short }}<small>{{ SOURCES[x[1]].year }}</small></a>
+            <a v-for="{ x } in inds" :key="x[0]" class="fcell" data-src :href="SOURCES[x[1]].url" target="_blank" rel="noopener" :title="`${SOURCES[x[1]].name}（${SOURCES[x[1]].by}）${SOURCES[x[1]].year}`" :style="{ width: `${IND_W * f}px` }">{{ SOURCES[x[1]].short }}<small>{{ SOURCES[x[1]].year }}</small></a>
           </template>
           <div v-else class="fcell fname"><b>資料來源</b><small>歷任領導人：各國職位的維基百科條目與歷任列表（點下面的條目名開啟）；大事：維基百科</small></div>
         </div>
@@ -135,6 +139,7 @@ import ModeTabs from './ModeTabs.vue'
 import ToolBar from './ToolBar.vue'
 import { NATIONS, NATION_DEFAULT, REV_DEFAULT, nation, picked, rev } from './mode.js'
 import CountryPicker from './CountryPicker.vue'
+import IndPicker from './IndPicker.vue'
 import { partyColor } from './partyColors.js'
 import { LEAN_LABEL, colorOf, yr, ymd } from './parties.js'
 import { COUNTRIES, EVS, SOURCES, leaderSrc, indValues, indicators, regimeNow, regimeRuns, countryTip, flagOf, partyLogo, H, NOW, Y0, Y1, countryUrl, cutsOf, endOf, loadPhotos, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
@@ -143,7 +148,9 @@ const props = defineProps({ active: { type: Boolean, default: true } }) // 這�
 const YEAR_W = 28 // 年份欄的寬（100%、預設字級時的 px）
 // 上面國名那一列的高：國旗、國名一起的時候國旗疊在國名上面，高一點
 const REG_H = 20 // 直向：最上面地區那一列的高
-const HEADS = computed(() => (nation.value === 'both' ? 98 : 78)) // 最上面一列地區、最下面一行是目前民主／威權
+const IND_H = 18 // 直向：國名下面每一個指標一列的高
+const HEADS_BASE = computed(() => (nation.value === 'both' ? 98 : 78)) // 地區＋國名＋民主／威權
+const HEADS = computed(() => HEADS_BASE.value + inds.value.length * IND_H) // 再加上開著的指標，一個一列
 const MIN_COL = 50, MIN_SUB = 42, MIN_YEAR = 12 // 100% 時一欄最少幾 px（放得下三個字的名字＋兩邊的留白）、一年最少幾 px：畫面小就用捲的，不硬擠到看不到
 const NARROW = 720 // 畫面比這個窄＝手機版面
 const MIN_Z = 0.25, MAX_Z = 4 // 縮放範圍（100%＝整張表剛好放進畫面）
@@ -151,7 +158,7 @@ const STOPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4] // ＋�
 const FONTS = [0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2] // 字級（A－／A＋ 一次跳一格）
 // 操作模式：二選一（false＝捲動、true＝滾輪縮放＋拖曳）
 const OPS = [[false, '捲動', '捲動模式：滾輪＝一般捲動（預設）'], [true, '縮放拖曳', '縮放拖曳模式：滾輪＝縮放（以游標為中心），按住拖曳＝移動（表的四周可以拖出去）']]
-const SHOW = [['time', '時間'], ['photo', '照片'], ['ind', '指標']]
+const SHOW = [['time', '時間'], ['photo', '照片']]
 const CONTENTS = [['lead', '領導人', '格子上寫領導人'], ['party', '政黨', '格子上寫政黨（開「照片」時是黨徽）'], ['both', '一起', '格子上寫領導人，下面一行寫政黨（預設）']]
 const CONTENT_DEFAULT = 'both'
 const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右派藍（預設）'], ['party', '政黨色', '顏色＝黨的代表色']]
@@ -230,15 +237,18 @@ const size = reactive({ w: 1200, h: 800 })
 const compact = computed(() => size.w < NARROW)
 const EV_W = computed(() => (compact.value ? 0 : 150))
 const AXIS = computed(() => YEAR_W + EV_W.value)
-const show = reactive({ time: true, photo: false, ind: true }) // 照片（格子的底）預設關；指標（水平模式左邊的欄）預設開
-const showInd = computed(() => show.ind && !compact.value)
+const show = reactive({ time: true, photo: false }) // 照片（格子的底）預設關
+// 指標：每一項可以開關（工具列「指標」選單），預設全開；手機版面不顯示
+const indOn = reactive(IND_HEADS.map(() => true))
+const IND_ITEMS = IND_HEADS.map((x) => [...x, SOURCES[x[1]].short])
+const inds = computed(() => (compact.value ? [] : IND_HEADS.map((x, i) => ({ x, i })).filter(({ i }) => indOn[i])))
 const fs = ref(1) // 字級
 const wheel = ref(false) // 滾輪縮放模式（預設關：滾輪照一般捲動，像試算表）
 const nav = ref(false) // 拖曳模式（預設關）：按住拖曳＝移動，表的四周留空白可以拖出去
 const z = ref(1), zT = ref(1) // 現在的倍數、要去的倍數
 const f = computed(() => fs.value * Math.sqrt(z.value))
 // 左邊凍結欄的寬、上面凍結列的高（100%、預設字級時的 px）：直向＝年份＋大事、國名；水平＝國名＋指標、年份
-const LEFT0 = computed(() => (hz.value ? NAME_W + (showInd.value ? IND_HEADS.length * IND_W : 0) : AXIS.value))
+const LEFT0 = computed(() => (hz.value ? NAME_W + inds.value.length * IND_W : AXIS.value))
 const TOP0 = computed(() => (hz.value ? TOP_H : HEADS.value))
 const axisW = computed(() => LEFT0.value * f.value), headH = computed(() => TOP0.value * f.value)
 const footH = computed(() => (hz.value ? 40 : 150) * f.value) // 最下面資料來源那一列的高
@@ -356,14 +366,14 @@ function setContent(k) {
   if (!raf) apply(z.value)
 }
 // 回到預設：100%、預設字級、三樣都顯示、滾輪縮放模式、拖曳模式關掉、捲回左上角
-const isDefault = computed(() => zT.value === 1 && fs.value === 1 && show.time && !show.photo && paint.value === PAINT_DEFAULT && content.value === CONTENT_DEFAULT && nation.value === NATION_DEFAULT && !wheel.value && !nav.value && rev.value === REV_DEFAULT && dir.value === DIR_DEFAULT && show.ind && sort.k == null)
+const isDefault = computed(() => zT.value === 1 && fs.value === 1 && show.time && !show.photo && paint.value === PAINT_DEFAULT && content.value === CONTENT_DEFAULT && nation.value === NATION_DEFAULT && !wheel.value && !nav.value && rev.value === REV_DEFAULT && dir.value === DIR_DEFAULT && indOn.every(Boolean) && sort.k == null)
 function reset() {
   show.time = true
   paint.value = PAINT_DEFAULT
   content.value = CONTENT_DEFAULT
   nation.value = NATION_DEFAULT
   show.photo = false
-  show.ind = true
+  indOn.fill(true)
   dir.value = DIR_DEFAULT
   sort.k = null
   rev.value = REV_DEFAULT

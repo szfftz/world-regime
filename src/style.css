@@ -257,3 +257,13 @@ a.fcell:hover { color: var(--accent); }
 .rrow b { font-weight: 600; }
 .rrow small { color: var(--dim); }
 .rrow-b { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid-strong); background: rgba(var(--fg), 0.05); }
+/* 直向：國名下面的指標列 */
+.vind { position: absolute; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--grid); border-right: 1px solid var(--grid); font-size: 0.85em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; cursor: help; }
+.vind.demo2 { color: #2e8b57; font-weight: 600; }
+.vind.demo1 { color: #4fae7c; }
+.vind.auto1 { color: #c07a32; }
+.vind.auto2 { color: #a0522d; font-weight: 600; }
+.vlab { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 8px; border-top: 1px solid var(--grid); color: var(--text); font-size: 0.85em; text-decoration: none; white-space: nowrap; overflow: hidden; }
+.vlab b { font-weight: 600; }
+.vlab small { color: var(--dim); font-size: 0.85em; }
+.vlab:hover b, .vlab:hover small { color: var(--accent); }

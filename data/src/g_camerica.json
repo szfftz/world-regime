@@ -394,7 +394,7 @@
         },
         {
           "start": "2024-01-14",
-          "end": null,
+          "end": "2026-03-27",
           "name": "貝爾納多·阿雷巴洛",
           "en": "Bernardo Arévalo",
           "party": "種子運動",
@@ -405,6 +405,19 @@
           "acting": false,
           "office": "",
           "note": "胡安·荷西·阿雷巴洛之子"
+        },
+        {
+          "start": "2026-03-27",
+          "end": null,
+          "name": "貝爾納多·阿雷巴洛",
+          "en": "Bernardo Arévalo",
+          "party": "無黨籍",
+          "lean": "cl",
+          "auth": false,
+          "mil": false,
+          "acting": false,
+          "office": "",
+          "note": "種子運動 2026-03-27 遭正式撤銷登記，此後無黨籍"
         }
       ]
     },

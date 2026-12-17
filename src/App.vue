@@ -20,6 +20,8 @@
         <span v-for="l in LEGEND" :key="l.label" class="lg" :title="l.tip"><i :class="l.cls" :style="l.color && { background: l.color }"></i><span class="full">{{ l.label }}</span><span class="abbr">{{ l.abbr }}</span></span>
       </div>
       <span class="credit">
+        <!-- 滑鼠移到連結上：網址顯示在這裡（像瀏覽器左下角的狀態列） -->
+        <span v-if="hoverUrl" class="hover-url" :title="hoverUrl">{{ hoverUrl }}</span>
         <span class="ver" title="版本">v{{ VERSION }}</span>
         <a href="https://github.com/szfftz" target="_blank" rel="noopener">szfftz</a>
       </span>
@@ -48,6 +50,15 @@ const LEGEND = [
   { label: '代理', abbr: '代理', cls: 'acting', tip: '代理、看守、臨時：那一格的顏色壓暗' },
 ]
 // 全名排不排得下：量一次全名那一排總共要多寬，之後寬度變了就比一比
+// 滑過的連結網址（<a href>，以及表格上點了會開維基的格子、國名：data-url）
+const hoverUrl = ref('')
+function onOver(e) {
+  const el = e.target.closest?.('a[href], [data-url]')
+  const u = el ? el.getAttribute('href') || el.dataset.url : ''
+  let d = u
+  try { d = decodeURI(u) } catch { /* 網址有不合法的編碼：照原樣顯示 */ }
+  hoverUrl.value = u && !u.startsWith('#') ? d : ''
+}
 const lgs = ref(null), short = ref(false)
 let need = 0, ro
 function fit() {
@@ -57,11 +68,12 @@ function fit() {
   short.value = need > el.clientWidth + 0.5
 }
 onMounted(() => {
+  document.addEventListener('mouseover', onOver)
   ro = new ResizeObserver(fit)
   ro.observe(lgs.value)
   document.fonts?.ready.then(() => { need = 0; short.value = false; requestAnimationFrame(fit) }) // 字型載好後寬度會變：重量
 })
-onBeforeUnmount(() => ro?.disconnect())
+onBeforeUnmount(() => { ro?.disconnect(); document.removeEventListener('mouseover', onOver) })
 const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的 define）
 </script>
 
@@ -84,6 +96,7 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 .lg i.noted { width: 16px; background: #aeaeb2 repeating-linear-gradient(135deg, rgba(var(--shade), 0.75) 0 2px, transparent 2px 5px); } /* 示範用灰色，不是某一黨 */
 .lg i.acting { width: 16px; background: linear-gradient(90deg, #aeaeb2 50%, #68686b 50%); } /* 左：原本的顏色，右：壓暗後 */
 .credit { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; padding-left: 6px; white-space: nowrap; }
+.credit .hover-url { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 11px; }
 .credit .ver { padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
 .credit a { color: var(--muted); font-weight: 500; }
 .credit a:hover { color: var(--accent); }
