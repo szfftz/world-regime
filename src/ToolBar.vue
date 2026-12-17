@@ -5,7 +5,7 @@
   <div ref="bar" class="toolbar">
     <div ref="ctl" class="ctl" role="toolbar" aria-label="工具列">
       <slot />
-      <button v-show="hidden" ref="more" type="button" class="btn btn-sm btn-tb more" :class="{ active: open }" :aria-expanded="open" aria-haspopup="true" title="更多" aria-label="更多" @click.stop="open = !open">
+      <button v-show="hidden" ref="more" type="button" class="btn btn-sm btn-tb more" :class="{ active: open }" :aria-expanded="open" aria-haspopup="true" title="更多" aria-label="更多" @click.stop="toggleMore">
         <span class="material-symbols-outlined">more_vert</span>
       </button>
     </div>
@@ -14,7 +14,8 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { menuId, openMenu } from './mode.js'
 
 const bar = ref(null), ctl = ref(null), more = ref(null), pop = ref(null)
 const hidden = ref(0) // 收進選單的有幾組
@@ -56,6 +57,13 @@ function watchItems() {
   for (const el of items) mo.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] }) // style：v-show 藏起來、顯示出來時寬度也會變
 }
 const close = () => (open.value = false)
+// 「更多」也算一個下拉選單：打開時其他的關掉；別的打開時它關掉（但從「更多」裡面打開的選單不算：「更多」留著）
+const me = menuId()
+function toggleMore() {
+  open.value = !open.value
+  if (open.value) openMenu.value = me
+}
+watch(openMenu, (v) => { if (v !== me) nextTick(() => { if (!pop.value?.querySelector('.dm-pop, .cp-pop')) open.value = false }) }) // 打開的選單就在「更多」裡面：「更多」留著
 const onKey = (e) => e.key === 'Escape' && close()
 
 onMounted(() => {

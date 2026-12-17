@@ -30,3 +30,8 @@ export function setPicked(keys) {
   picked.value = new Set(keys)
   try { keys.length === ALL_KEYS.length ? localStorage.removeItem(PICK_KEY) : localStorage.setItem(PICK_KEY, JSON.stringify(keys)) } catch { /* 不能存：這次照樣換 */ }
 }
+
+// 下拉選單一次只開一個：打開的那一個把自己的代號放進來，其他看到不是自己就關掉
+export const openMenu = ref(null)
+let menuSeq = 0
+export const menuId = () => ++menuSeq

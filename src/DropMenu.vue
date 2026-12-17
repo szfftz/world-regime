@@ -12,14 +12,18 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { menuId, openMenu } from './mode.js'
 
 // on＝按鈕亮著（例：指標地圖選了某一項）；width＝卡片的寬
 const props = defineProps({ label: String, icon: String, title: String, on: Boolean, width: { type: Number, default: 280 } })
 const open = ref(false), btn = ref(null), pos = ref({})
+const me = menuId()
+watch(openMenu, (v) => v !== me && (open.value = false)) // 別的選單打開了：這個關掉
 function toggle() {
   open.value = !open.value
   if (!open.value) return
+  openMenu.value = me
   const r = btn.value.getBoundingClientRect(), w = Math.min(props.width, innerWidth - 24)
   pos.value = { width: `${w}px`, left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px`, maxHeight: `${innerHeight - r.bottom - 24}px` }
 }

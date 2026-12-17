@@ -22,8 +22,8 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { picked, setPicked } from './mode.js'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { menuId, openMenu, picked, setPicked } from './mode.js'
 import { COUNTRIES, flagOf, hasElections, regimeNow } from './shared.js'
 
 const ALL = COUNTRIES
@@ -48,9 +48,12 @@ const PRESETS = [
 const same = (keys) => keys.length === picked.value.size && keys.every((k) => picked.value.has(k))
 const open = ref(false), q = ref(''), btn = ref(null), pos = ref({})
 // 工具列會把超出的部分切掉（overflow: hidden）：選單用 fixed，位置照按鈕算，不超出畫面
+const me = menuId()
+watch(openMenu, (v) => v !== me && (open.value = false)) // 一次只開一個選單
 function toggleOpen() {
   open.value = !open.value
   if (!open.value) return
+  openMenu.value = me
   const r = btn.value.getBoundingClientRect(), w = Math.min(420, innerWidth - 24)
   pos.value = { left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px` }
 }

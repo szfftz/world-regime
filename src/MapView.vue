@@ -191,9 +191,9 @@ const MAP_NATIONS = [['none', '不標'], ...NATIONS]
 const mapNation = ref('none')
 const unitOn = computed(() => mapNation.value === 'name' || mapNation.value === 'both'), flagOn = computed(() => mapNation.value === 'flag' || mapNation.value === 'both')
 // 國家上寫什麼：領導人／政黨／兩個都寫
-const CONTENTS = [['lead', '領導人', '寫領導人'], ['party', '政黨', '寫政黨'], ['both', '一起', '領導人、政黨都寫（兩行）']]
+const CONTENTS = [['none', '不標', '國家上不寫領導人、政黨'], ['lead', '領導人', '寫領導人'], ['party', '政黨', '寫政黨'], ['both', '一起', '領導人、政黨都寫（兩行）']]
 const content = ref('lead')
-const showLead = computed(() => content.value !== 'party'), showParty = computed(() => content.value !== 'lead')
+const showLead = computed(() => content.value === 'lead' || content.value === 'both'), showParty = computed(() => content.value === 'party' || content.value === 'both')
 const show = reactive({ unit: false, name: true, photo: false })
 // 國家的顏色：左右光譜／黨的代表色
 const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右派藍'], ['party', '政黨色', '顏色＝黨的代表色']]
@@ -386,7 +386,7 @@ const shapes = computed(() => {
 // 字（和照片）排位置：每一國的字佔一個方框，從原本的位置出發，疊到就互相推開，同時有一點拉回原位的力
 const labels = computed(() => {
   const F = FACE.value, fs = tiny.value ? 9 : compact.value || view.value === 'world' ? 10 : 12
-  const list = shapes.value.filter((s) => s.cx > -50 && s.cx < size.w + 50 && s.cy > -50 && s.cy < size.h + 50 && (s.run || mapNation.value !== 'none') && (s.area >= (view.value === 'world' ? MIN_AREA : 60) || ALWAYS.includes(s.key))).map((s) => {
+  const list = shapes.value.filter((s) => s.cx > -50 && s.cx < size.w + 50 && s.cy > -50 && s.cy < size.h + 50 && (s.run || mapNation.value !== 'none') && (unitOn.value || flagOn.value || showLead.value || showParty.value || show.photo) && (s.area >= (view.value === 'world' ? MIN_AREA : 60) || ALWAYS.includes(s.key))).map((s) => {
     // 照片：只寫政黨的時候放黨徽（白底圓形），其他放人
     const logo = content.value === 'party' && s.run && partyLogo(s.run.country, s.run.party), img = show.photo && s.run && (logo || (content.value !== 'party' && photos[s.run.en]))
     const face = !!img
