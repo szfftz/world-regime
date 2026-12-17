@@ -17,7 +17,7 @@ export const ORDERS = [[true, '近到久', '時間由上往下：現在在最上
 
 // 國家怎麼標：國名／國旗／一起（編年表上面那一列；地圖另外多一個「不標」）
 export const NATIONS = [['name', '國名'], ['flag', '國旗'], ['both', '一起']]
-export const NATION_DEFAULT = 'both'
+export const NATION_DEFAULT = 'flag'
 export const nation = ref(NATION_DEFAULT)
 
 // 要顯示哪些國家（兩個分頁共用）：記在 localStorage，下次打開一樣；沒存過＝全部
