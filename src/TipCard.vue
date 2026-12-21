@@ -70,7 +70,7 @@ watch(() => props.tip, async (t) => {
 .tc-ind { white-space: normal; font-variant-numeric: tabular-nums; }
 .tc-src { margin-top: 4px; font-size: 11px; }
 /* 點了固定住的卡（滑鼠）：可以點裡面的連結 */
-.tipcard.pin { pointer-events: auto; max-width: min(340px, calc(100vw - 16px)); }
+.tipcard.pin { overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; max-width: min(340px, calc(100vw - 16px)); }
 .tipcard.pin .tc-open { --bs-btn-padding-y: 4px; --bs-btn-padding-x: 10px; --bs-btn-font-size: 12px; margin-top: 8px; }
 /* 觸控：畫面下面的一張卡 */
 .tipcard.sheet { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-width: none; padding: 14px; font-size: 13px; pointer-events: auto; animation: up 0.18s ease-out; }

@@ -25,12 +25,18 @@ function toggle() {
   if (!open.value) return
   openMenu.value = me
   const r = btn.value.getBoundingClientRect(), w = Math.min(props.width, innerWidth - 24)
-  pos.value = { width: `${w}px`, left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px`, maxHeight: `${innerHeight - r.bottom - 24}px` }
+  const room = innerHeight - r.bottom - 20
+  // 按鈕下面太矮（手機橫放）：改成貼著畫面下緣往上長
+  const y = room < 260 ? { bottom: '12px', maxHeight: `${innerHeight - 24}px` } : { top: `${r.bottom + 8}px`, maxHeight: `${room}px` }
+  pos.value = { width: `${w}px`, left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, ...y }
 }
 const close = () => (open.value = false)
 const onKey = (e) => e.key === 'Escape' && close()
-onMounted(() => { document.addEventListener('click', close); window.addEventListener('keydown', onKey) })
-onBeforeUnmount(() => { document.removeEventListener('click', close); window.removeEventListener('keydown', onKey) })
+// 轉向、改視窗寬：位置不對了，關掉（只看寬：手機鍵盤跳出來只會變矮）
+let vw = innerWidth
+const onResize = () => { if (innerWidth !== vw) vw = innerWidth, close() }
+onMounted(() => { window.addEventListener('resize', onResize); document.addEventListener('click', close); window.addEventListener('keydown', onKey) })
+onBeforeUnmount(() => { window.removeEventListener('resize', onResize); document.removeEventListener('click', close); window.removeEventListener('keydown', onKey) })
 </script>
 
 <style scoped>

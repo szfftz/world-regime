@@ -139,7 +139,7 @@ const rows = computed(() => {
 .dtable .grp small { color: var(--dim); }
 @media (max-width: 720px) {
   .srcs { padding: 10px 10px 8px; font-size: 12px; }
-  .dq { width: 9em; }
+  .dq { flex: 1 1 0; min-width: 0; }
   .dtable th, .dtable td { padding: 0 6px; }
   .dtable .cname { min-width: 120px; }
   .dtable .opt { display: none; }

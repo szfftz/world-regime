@@ -2,7 +2,7 @@
   <!-- 選要顯示哪些國家：一個按鈕（國家 已選/全部），按了掉出一個選單：常用組合、搜尋、照地區分組的勾選框 -->
   <div class="cp" @click.stop>
     <button ref="btn" type="button" class="btn btn-sm btn-tb" :class="{ active: open }" :aria-expanded="open" title="選要顯示哪些國家" @click="toggleOpen">
-      <span class="material-symbols-outlined">public</span>國家 {{ picked.size }}/{{ ALL.length }}<span class="material-symbols-outlined caret">expand_more</span>
+      <span class="material-symbols-outlined">public</span><span class="cp-word">國家</span> {{ picked.size }}/{{ ALL.length }}<span class="material-symbols-outlined caret">expand_more</span>
     </button>
     <div v-if="open" class="cp-pop kcard" role="dialog" aria-label="選要顯示哪些國家" :style="pos" @click.stop>
       <div class="cp-presets">
@@ -55,7 +55,7 @@ function toggleOpen() {
   if (!open.value) return
   openMenu.value = me
   const r = btn.value.getBoundingClientRect(), w = Math.min(420, innerWidth - 24)
-  pos.value = { left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px` }
+  pos.value = { left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px`, maxHeight: `min(620px, calc(100dvh - ${Math.round(r.bottom + 20)}px))` }
 }
 const groups = computed(() => {
   const out = []
@@ -79,13 +79,16 @@ function toggleGroup(g, on) {
 }
 // 點選單外面＝關掉
 const close = () => (open.value = false)
-onMounted(() => document.addEventListener('click', close))
-onBeforeUnmount(() => document.removeEventListener('click', close))
+// 轉向、改視窗寬：位置不對了，關掉（只看寬：搜尋時手機鍵盤跳出來只會變矮，不能關）
+let vw = innerWidth
+const onResize = () => { if (innerWidth !== vw) vw = innerWidth, close() }
+onMounted(() => { document.addEventListener('click', close); window.addEventListener('resize', onResize) })
+onBeforeUnmount(() => { document.removeEventListener('click', close); window.removeEventListener('resize', onResize) })
 </script>
 
 <style scoped>
 .cp { position: relative; }
-.cp-pop { position: fixed; z-index: 30; display: flex; flex-direction: column; gap: 8px; width: min(420px, calc(100vw - 24px)); max-height: min(70vh, 620px); padding: var(--card-pad); color: var(--text); font-size: 12px; }
+.cp-pop { position: fixed; z-index: 30; display: flex; flex-direction: column; gap: 8px; width: min(420px, calc(100vw - 24px)); padding: var(--card-pad); color: var(--text); font-size: 12px; }
 .cp-presets { display: flex; flex-wrap: wrap; gap: 4px; }
 .caret { margin: 0 -4px 0 -2px; font-size: 18px !important; opacity: 0.7; }
 /* 常用組合：一顆一顆膠囊，細框（跟按鈕組的框一樣） */
@@ -99,4 +102,12 @@ onBeforeUnmount(() => document.removeEventListener('click', close))
 .cp-item { display: flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
 .cp-item img { width: 16px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 input[type='checkbox'] { accent-color: var(--accent); }
+/* 手機：按鈕只留圖示和數字，位置讓給旁邊的按鈕 */
+@media (max-width: 720px) { .cp-word { display: none; } }
+/* 手指點的：一列高一點；常用組合排成一行左右滑，位置留給清單 */
+@media (pointer: coarse) {
+  .cp-item, .cp-region { min-height: 34px; margin: 0; font-size: 14px; }
+  .cp-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cp-presets .chip { flex: none; }
+}
 </style>

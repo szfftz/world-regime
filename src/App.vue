@@ -82,7 +82,8 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 </script>
 
 <style scoped>
-.page { display: flex; flex-direction: column; height: 100%; }
+/* 瀏海、圓角、下面的橫條：內容避開（index.html 的 viewport-fit=cover） */
+.page { display: flex; flex-direction: column; height: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--chrome); }
 /* 標題列：標題靠左、分頁在正中間、日／夜切換靠右 */
 .bar { position: relative; flex: none; display: flex; align-items: center; height: 52px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--chrome); }
 .bar h1 { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0.06em; white-space: nowrap; }
@@ -113,7 +114,22 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
   /* 手機：標題縮小；分頁照樣在正中間，左右留給標題、日／夜切換 */
   .bar { height: 46px; padding: 0 8px; }
   .bar h1 { max-width: calc(50% - 100px); font-size: 12px; letter-spacing: 0; }
-  .bar .tab { padding: 0 10px; font-size: 14px; }
+  .bar .tab { padding: 0 10px; font-size: 14px; white-space: nowrap; }
   .bar .tab.active::after { left: 8px; right: 8px; }
+  /* 圖例排不下：左右滑，不裁掉 */
+  .lgs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lgs::-webkit-scrollbar { display: none; }
 }
+/* 很窄的手機：標題放不下，讓給分頁（分頁靠左） */
+@media (max-width: 359px) {
+  .bar h1 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .bar .tabs { left: 4px; translate: none; }
+}
+/* 手機橫放：標題列、頁尾矮一點，高度留給內容 */
+@media (max-height: 480px) {
+  .bar { height: 38px; }
+  .foot { padding-top: 2px; padding-bottom: 2px; }
+}
+/* 觸控沒有滑過：點過的連結網址不要留在頁尾 */
+@media (hover: none) { .credit .hover-url { display: none; } }
 </style>

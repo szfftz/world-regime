@@ -11,13 +11,13 @@
         <button type="button" class="btn btn-sm btn-tb" title="回到現在（資料截止日）" :disabled="date === H.asOf && !playing" @click="go(H.asOf)"><span class="material-symbols-outlined">restart_alt</span><span class="lbl">回到現在</span></button>
       </div>
       <div class="tb-grp" role="radiogroup" aria-label="地圖範圍">
-        <button v-for="[k, l] in VIEWS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: view === k }" :aria-checked="view === k" :title="`地圖範圍：${l}`" @click="view = k">{{ l }}</button>
+        <button v-for="[k, l] in VIEWS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: view === k }" :aria-checked="view === k" :title="`地圖範圍：${l}`" @click="setView(k)">{{ l }}</button>
       </div>
       <!-- 顏色：左右色／政黨色；指標地圖：用某一項民主／自由指標替國家著色（V-Dem 兩項跟著日期逐年變） -->
       <div class="tb-grp" role="radiogroup" aria-label="顏色">
         <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: indSel == null && paint === k }" :aria-checked="indSel == null && paint === k" :title="tip" @click="paint = k; indSel = null">{{ l }}</button>
       </div>
-      <DropMenu :label="indSel == null ? '指標地圖' : IND_MAP[indSel].label" icon="monitoring" title="指標地圖：用民主／自由指標替國家著色" :on="indSel != null" :width="240">
+      <DropMenu :label="indSel == null ? '指標地圖' : `${IND_MAP[indSel].label} ${indInfo.year}`" icon="monitoring" title="指標地圖：用民主／自由指標替國家著色" :on="indSel != null" :width="240">
         <template #default="{ close }">
           <div class="dm-list">
             <button v-for="o in IND_MAP" :key="o.i" type="button" class="dm-opt" :class="{ on: indSel === o.i }" @click="indSel = o.i; close()">{{ o.label }}<small>{{ SOURCES[o.src].short }} {{ o.yearly ? '逐年' : o.year }}</small></button>
@@ -57,27 +57,32 @@
           <svg v-if="EV_W" class="leads" :style="{ left: `${YEAR_W}px` }" width="12" height="1"><path v-for="e in events" :key="e.date + e.label" :class="e.kind" :d="`M1 ${e.p}L9 ${e.ly}`" /></svg>
           <div v-for="e in (EV_W ? events : [])" :key="e.date + e.label" class="ev" :class="[e.kind, { past: e.date > date, at: e.date === date }]" :data-d="e.date" :title="`${e.tip}（點一下跳到這一天）`" :style="{ left: `${YEAR_W}px`, top: `${e.ly}px` }"><small>{{ ymd(e.date) }}</small>{{ e.label }}</div>
           <!-- 滑鼠移過去的預覽（點下去會選到這一天）、選到的那一天 -->
-          <div v-if="ghost" class="phead ghost" :style="{ top: `${Math.min(size.th - 1, ghost.y)}px` }"><span>{{ ghost.label }}</span></div>
-          <div class="phead" :class="{ low: headY > size.th - 12, high: headY < 12 }" :style="{ top: `${Math.min(size.th - 1, headY)}px` }"><span>{{ ymd(date) }}</span></div>
+          <div v-if="ghost" class="phead ghost" :style="{ top: `${Math.min(size.th - 1, ghost.y)}px` }"><span>{{ compact ? ghost.label.slice(0, 3) : ghost.label }}</span></div>
+          <div class="phead" :class="{ low: headY > size.th - 12, high: headY < 12 }" :style="{ top: `${Math.min(size.th - 1, headY)}px` }"><span>{{ compact ? `’${date.slice(2, 4)}` : ymd(date) }}</span></div>
         </div>
       </div>
 
       <!-- 右：世界地圖 -->
-      <div ref="mapEl" class="map" :class="{ tiny }">
-        <svg :width="size.w" :height="size.h" @mousemove="onMapHover" @mouseleave="hotKey = null, tip?.pin || (tip = null)" @click="onMapClick">
+      <div ref="mapEl" class="map" :class="{ tiny, tall, panning }">
+        <svg :width="size.w" :height="size.h" @mousemove="onMapHover" @mouseleave="hotKey = null, tip?.pin || (tip = null)" @click="onMapClick" @wheel.prevent="onMapWheel" @pointerdown="onMapDown" @pointermove="onMapPointer" @pointerup="onMapUp" @pointercancel="onMapUp" @dblclick.prevent="onMapDbl">
           <defs>
             <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="6" fill="rgba(14, 14, 15, 0.42)" /></pattern>
           </defs>
-          <path class="sphere" :d="layout.sphere" />
-          <path class="graticule" :d="layout.grat" />
-          <!-- 其他國家：灰色的底 -->
-          <path class="others" :d="layout.others" />
-          <g class="land">
-            <g v-for="s in shapes" :key="s.key" class="country" :class="{ none: !s.run }" :data-k="s.key">
-              <path :d="s.d" :fill="s.fill" />
-              <path v-if="s.run?.auth && indSel == null" :d="s.d" fill="url(#hatch)" class="over" />
-              <!-- 很小的國家（新加坡）：再畫一個點，才看得到、點得到 -->
-              <circle v-if="s.dot" :cx="s.cx" :cy="s.cy" :r="view === 'world' ? 3.5 : 5" :fill="s.fill" class="dot-c" />
+          <g :transform="mapT">
+            <path class="sphere" :d="layout.sphere" />
+            <path class="graticule" :d="layout.grat" />
+            <!-- 其他國家：灰色的底 -->
+            <path class="others" :d="layout.others" />
+            <g class="land">
+              <g v-for="s in shapes" :key="s.key" class="country" :class="{ none: !s.run }" :data-k="s.key">
+                <path :d="s.d" :fill="s.fill" />
+                <path v-if="s.run?.auth && indSel == null" :d="s.d" fill="url(#hatch)" class="over" />
+              </g>
+            </g>
+            <!-- 滑鼠移到的那一國：在最上面再畫一份，變亮、浮起來 -->
+            <g v-if="hot" :key="hot.key" class="lift">
+              <path :d="hot.d" :fill="hot.fill" />
+              <path v-if="hot.run?.auth && indSel == null" :d="hot.d" fill="url(#hatch)" />
             </g>
           </g>
           <!-- 字（和照片）：位置是 labels 排過的，互相不會蓋到；被推離原位比較遠的畫一條細線指回去 -->
@@ -95,17 +100,26 @@
             </text>
             <image v-if="s.flag" class="flag" :href="s.flag" :x="s.lx - s.flw / 2" :y="s.fly" :width="s.flw" :height="s.flh" preserveAspectRatio="none" />
           </g>
-          <!-- 滑鼠移到的那一國：在最上面再畫一份，變亮、浮起來 -->
-          <g v-if="hot" :key="hot.key" class="lift">
-            <path :d="hot.d" :fill="hot.fill" />
-            <path v-if="hot.run?.auth && indSel == null" :d="hot.d" fill="url(#hatch)" />
-          </g>
           <use v-if="hot" :href="`#lab-${hot.key}`" class="lift-label" />
+          <!-- 微型國家的圓點：畫在國界、浮起、國名之上；疊到的會排開，並用細線指回原位 -->
+          <g class="dots">
+            <g v-for="s in dots" :key="s.key" :data-k="s.key">
+              <line v-if="s.far" class="dot-lead" :x1="s.x0" :y1="s.y0" :x2="s.x" :y2="s.y" />
+              <circle :cx="s.x" :cy="s.y" :r="s.r" :fill="s.fill" class="dot-c" :class="{ hot: hotKey === s.key, none: !s.run }" />
+            </g>
+          </g>
         </svg>
+        <!-- 地圖控制：放大、縮小、回到原本的範圍 -->
+        <div class="map-ctl kcard" role="group" aria-label="地圖控制" @pointerdown.stop @dblclick.stop @wheel.stop>
+          <button type="button" title="放大（+）" :disabled="k >= MAX_K" @click="zoomStep(1)"><span class="material-symbols-outlined">zoom_in</span></button>
+          <button type="button" class="pct" title="縮放回到 100%" :disabled="k === 1 && pan.x === 0 && pan.y === 0" @click="resetZoom">{{ Math.round(k * 100) }}%</button>
+          <button type="button" title="縮小（-）" :disabled="k <= MIN_K" @click="zoomStep(-1)"><span class="material-symbols-outlined">zoom_out</span></button>
+          <button type="button" title="回到原本的範圍（0）" :disabled="k === 1 && pan.x === 0 && pan.y === 0" @click="resetZoom"><span class="material-symbols-outlined">restart_alt</span></button>
+        </div>
         <!-- 左上角：那一天的日期、各光譜幾國、平均落在哪裡 -->
         <!-- 指標地圖：圖例（政體＝四類各幾國；其他＝色階、最低／最高、平均），註明出處和年份 -->
         <div v-if="indSel != null" ref="sumEl" class="sum kcard">
-          <div class="kcard-head"><b class="kcard-title">{{ indInfo.label }}</b><span class="kcard-sub">{{ indInfo.year }}・{{ indInfo.n }} 國有資料</span></div>
+          <div class="kcard-head"><b class="kcard-title">{{ indInfo.label }} {{ indInfo.year }}</b><span class="kcard-sub">{{ indInfo.n }} 國有資料</span></div>
           <template v-if="indSel === 0">
             <div class="meter"><span v-for="(n, v) in indInfo.counts" :key="v" :style="{ flex: n, background: ROW_COLOR[v] }"></span></div>
             <div class="sum-tally"><span v-for="(n, v) in indInfo.counts" :key="v"><i class="dot" :style="{ background: ROW_COLOR[v] }"></i>{{ ROW_LABEL[v] }} <b>{{ n }}</b></span></div>
@@ -117,7 +131,7 @@
           <div class="ind-src">來源：<a :href="SOURCES[indInfo.src].url" target="_blank" rel="noopener">{{ SOURCES[indInfo.src].by }}</a><template v-if="indInfo.fixed">（只有 {{ indInfo.year }} 一年，不隨日期變）</template></div>
         </div>
         <div v-else ref="sumEl" class="sum kcard">
-          <div class="kcard-head"><b class="kcard-title">{{ ymd(date) }}</b><span class="kcard-sub">{{ live }} 國有領導人・{{ authN }} 國威權</span></div>
+          <div class="kcard-head"><b class="kcard-title">{{ date.replaceAll('-', '.') }}</b><span class="kcard-sub">{{ live }} 國有領導人・{{ authN }} 國威權</span></div>
           <div class="meter" :title="`平均：${avg.toFixed(2)}（-3 極左 … +3 極右）`">
             <span v-for="p in tallyBar" :key="p.key" :style="{ flex: p.n, background: p.color }"></span>
           </div>
@@ -127,7 +141,7 @@
           </div>
         </div>
         <!-- 右邊：滑鼠移到的那一國的歷任領導人（移開後留著，可以捲；點一列＝跳到那一任就任那天） -->
-        <aside v-if="panel" class="hist kcard">
+        <aside v-if="panel" class="hist kcard" :class="{ below }" :style="below ? { top: `${histTop}px`, bottom: `${size.sh + 16}px` } : null">
           <a class="kcard-head" :href="countryUrl(panel.c)" target="_blank" rel="noopener" :title="`維基百科：${panel.c.zhwiki || panel.c.zh}`"><b class="kcard-title"><img v-if="flagOf(panel.c.key)" class="hflag" :src="flagOf(panel.c.key)" alt="" />{{ panel.c.zh }}</b><span class="kcard-sub">{{ panel.c.office }}・{{ panel.rows.length }} 任</span><span class="material-symbols-outlined hn-link">open_in_new</span></a>
           <!-- 目前民主／威權、各項指標（出處見每一格的說明） -->
           <div class="hist-ind">
@@ -182,7 +196,7 @@ import { partyColor } from './partyColors.js'
 import { COLOR, LEANS, SCORE, UNKNOWN, colorOf, yr, ymd } from './parties.js'
 import { regimeNow, indicators, indOf, SOURCES, ROW_LABEL, BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, loadPhotos, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
 
-const YEAR_W = 28, HEAD = 40
+const HEAD = 40
 const NARROW = 720
 const SPEED = 3 // 播放：一秒走幾年
 const SHOW = [['photo', '照片']]
@@ -234,6 +248,40 @@ const VIEWS = [['world', '全球'], ['asia', '亞太'], ['europe', '歐洲'], ['
 const BOX = { world: [-168, -56, 180, 78], asia: [24, -47, 179, 56], africa: [-20, -36, 55, 38], europe: [-24, 34.5, 42, 70.5], americas: [-128, -55, -34, 58] }
 const view = ref('world')
 const MIN_AREA = 900, ALWAYS = ['tw', 'kr', 'jp', 'il'] // 比這個小（px²）的國家不寫字（全球範圍 900、其他範圍 60）；微型國家畫圓點，滑過去看右邊那一欄
+// 地圖縮放、平移：滾輪／兩指／＋－；拖曳移動。換範圍時回到 100%
+const MIN_K = 1, MAX_K = 8, ZSTOPS = [1, 1.25, 1.5, 2, 3, 4, 6, 8]
+const k = ref(1), pan = reactive({ x: 0, y: 0 })
+const mapT = computed(() => `translate(${pan.x} ${pan.y}) scale(${k.value})`)
+const panning = ref(false), moving = ref(false)
+let skipClick = false, moveTimer = 0
+const setView = (v) => { view.value = v; resetZoom() }
+function resetZoom() { k.value = 1; pan.x = pan.y = 0 }
+function clampPan() {
+  const m = 48
+  pan.x = Math.min(size.w - m, Math.max(m - k.value * size.w, pan.x))
+  pan.y = Math.min(size.h - m, Math.max(m - k.value * size.h, pan.y))
+}
+function zoomAt(nk, x, y) {
+  nk = Math.min(MAX_K, Math.max(MIN_K, nk))
+  const k0 = k.value || 1
+  pan.x = x - (nk / k0) * (x - pan.x)
+  pan.y = y - (nk / k0) * (y - pan.y)
+  k.value = nk
+  clampPan()
+}
+function zoomStep(dir) {
+  const next = dir > 0 ? ZSTOPS.find((s) => s > k.value * 1.01) : ZSTOPS.findLast((s) => s < k.value / 1.01)
+  zoomAt(next ?? k.value, size.w / 2, size.h / 2)
+}
+function markMoving() {
+  moving.value = true
+  clearTimeout(moveTimer)
+  moveTimer = setTimeout(() => { moving.value = false }, 140)
+}
+function mapXY(e) {
+  const r = mapEl.value.getBoundingClientRect()
+  return { x: e.clientX - r.left, y: e.clientY - r.top }
+}
 
 // ── 選到的那一天
 const tv = ref(TODAY)
@@ -263,13 +311,20 @@ function toggle() {
 // ── 左邊的時間軸
 const split = ref(null), tbody = ref(null), mapEl = ref(null), sumEl = ref(null)
 const size = reactive({ w: 800, h: 600, page: 1200, th: 600, sw: 240, sh: 96 })
-const compact = computed(() => size.page < NARROW)
+const compact = computed(() => size.page < NARROW || size.th < 380) // 手機直放、橫放：大事收起來
+const YEAR_W = computed(() => (compact.value ? 36 : 28)) // 手機寬一點，手指才拖得到
 const tiny = computed(() => size.h < 320)
 const HIST_W = 272
-const wide = computed(() => size.w >= 660 && !tiny.value)
+// 直的畫面（手機、平板直放）：由上往下排＝縮放鈕、地圖、歷任領導人、摘要；放不下歷任領導人（矮的手機）就把地圖放在中間
+const tall = computed(() => size.h > size.w * 1.1)
+const mapH = computed(() => (size.w - 28) * (view.value === 'world' ? 0.54 : 0.8))
+const TALL_TOP = 54
+const histTop = computed(() => Math.round(TALL_TOP + mapH.value + 8))
+const below = computed(() => tall.value && size.h - size.sh - 16 - histTop.value >= 180)
+const wide = computed(() => !below.value && size.w >= 660 && !tiny.value) // 歷任領導人放在右邊
 const FACE = computed(() => (tiny.value ? 16 : compact.value ? 22 : 28))
 const EV_W = computed(() => (compact.value ? 0 : 150))
-const AXIS = computed(() => YEAR_W + EV_W.value)
+const AXIS = computed(() => YEAR_W.value + EV_W.value)
 const py = computed(() => size.th / (Y1 - Y0))
 const ticks = computed(() => {
   const step = py.value >= 20 ? 1 : py.value >= 8 ? 2 : 5
@@ -321,7 +376,7 @@ function pick(e) {
   const r = tbody.value.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
   const ev = !scrubbing.value || e.type === 'pointerdown' ? e.target.closest?.('.ev[data-d]') : null
   let v = ev ? yr(ev.dataset.d) : Y0 + yy(y / py.value)
-  if (!ev && x < YEAR_W) v = Math.round(v)
+  if (!ev && x < YEAR_W.value) v = Math.round(v)
   return { v: Math.min(Y1, Math.max(Y0, v)) }
 }
 const ghost = ref(null)
@@ -352,9 +407,10 @@ const layout = computed(() => {
   const frame = { type: 'MultiPoint', coordinates: [x0, (x0 + x1) / 2, x1].flatMap((x) => [y0, (y0 + y1) / 2, y1].map((y) => [x, y])) }
   // 左上的摘要、右邊的歷任領導人蓋在地圖上：地圖的框避開右邊那一欄
   const right = w - pad - (wide.value ? HIST_W + 12 : 0)
-  const top = view.value === 'world' ? pad : pad
-  // 直的畫面（手機）：地圖靠上，下面留給摘要卡，不要互相蓋住
-  const bottom = h > w * 1.1 ? Math.min(h - pad, top + (right - pad) * 0.62) : h - pad
+  // 直的畫面：地圖靠上，下面留給歷任領導人、摘要；沒放歷任領導人時地圖在剩下的地方置中
+  const room = h - size.sh - 16 // 摘要卡的上緣
+  const top = !tall.value ? pad : below.value ? TALL_TOP : TALL_TOP + Math.max(0, (room - TALL_TOP - mapH.value) / 2)
+  const bottom = tall.value ? Math.min(room, top + mapH.value) : h - pad
   const proj = geoNaturalEarth1().fitExtent([[pad, top], [Math.max(pad + 80, right), Math.max(top + 80, bottom)]], frame)
   const path = geoPath(proj)
   const list = OURS.map(({ key, f, pt }) => {
@@ -364,7 +420,7 @@ const layout = computed(() => {
     const big = polys.map((p) => ({ type: 'Polygon', coordinates: p })).reduce((a, b) => (path.area(b) > path.area(a) ? b : a))
     const [cx, cy] = ANCHOR[key] ? proj(ANCHOR[key]) : path.centroid(big)
     const area = path.area(f)
-    return { key, zh: c.zh, c, d: path(f), cx, cy, area, dot: area < 40 }
+    return { key, zh: c.zh, c, d: path(f), cx, cy, area, dot: area < 4 }
   })
   return { list, others: path(OTHERS), sphere: path({ type: 'Sphere' }), grat: path(GRAT) }
 })
@@ -383,10 +439,43 @@ const shapes = computed(() => {
     return { ...s, run, fill: run?.acting ? dim(col) : col, tag: run ? termTags(run).filter((g) => g !== '現任').join('・') : '', ring: run ? tint(run) : vacant() }
   })
 })
+// 縮放、平移之後的畫面座標：字跟著國家走，面積變大的小國也開始寫字
+const placed = computed(() => shapes.value.map((s) => ({ ...s, cx: k.value * s.cx + pan.x, cy: k.value * s.cy + pan.y, area: s.area * k.value * k.value })))
+// 圓點：畫面座標。微型國家疊到就推開，停下來再排；大的先畫、小的後畫
+const SPREAD = 28
+const dots = computed(() => {
+  const r = view.value !== 'world' ? 5 : size.w < 480 ? 2.5 : 3.5, gap = r * 2 + 1.4
+  const list = placed.value.filter((s) => s.dot && s.cx > -40 && s.cx < size.w + 40 && s.cy > -40 && s.cy < size.h + 40).map((s) => ({ ...s, x: s.cx, y: s.cy, x0: s.cx, y0: s.cy, r, tiny: true }))
+  const steps = moving.value ? 0 : 160
+  for (let it = 0; it < steps; it++) {
+    for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+      const A = list[a], B = list[b]
+      if (!A.tiny && !B.tiny) continue
+      let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy)
+      if (d >= gap) continue
+      if (d < 0.01) { dx = a % 2 ? 0.01 : -0.01; dy = 0.01; d = Math.hypot(dx, dy) }
+      dx /= d; dy /= d
+      const push = gap - d
+      if (A.tiny && B.tiny) { A.x -= dx * push / 2; A.y -= dy * push / 2; B.x += dx * push / 2; B.y += dy * push / 2 }
+      else if (A.tiny) { A.x -= dx * push; A.y -= dy * push }
+      else { B.x += dx * push; B.y += dy * push }
+    }
+    const pull = it < 130 ? 0.03 : 0
+    for (const L of list) {
+      if (!L.tiny) { L.x = L.x0; L.y = L.y0; continue }
+      L.x += (L.x0 - L.x) * pull; L.y += (L.y0 - L.y) * pull
+      const dist = Math.hypot(L.x - L.x0, L.y - L.y0)
+      if (dist > SPREAD) { L.x = L.x0 + (L.x - L.x0) * SPREAD / dist; L.y = L.y0 + (L.y - L.y0) * SPREAD / dist }
+      L.x = Math.min(size.w - L.r - 2, Math.max(L.r + 2, L.x))
+      L.y = Math.min(size.h - L.r - 2, Math.max(L.r + 2, L.y))
+    }
+  }
+  return list.sort((a, b) => b.area - a.area).map((s) => ({ ...s, far: Math.hypot(s.x - s.x0, s.y - s.y0) > 2.5 }))
+})
 // 字（和照片）排位置：每一國的字佔一個方框，從原本的位置出發，疊到就互相推開，同時有一點拉回原位的力
 const labels = computed(() => {
   const F = FACE.value, fs = tiny.value ? 9 : compact.value || view.value === 'world' ? 10 : 12
-  const list = shapes.value.filter((s) => s.cx > -50 && s.cx < size.w + 50 && s.cy > -50 && s.cy < size.h + 50 && (s.run || mapNation.value !== 'none') && (unitOn.value || flagOn.value || showLead.value || showParty.value || show.photo) && (s.area >= (view.value === 'world' ? MIN_AREA : 60) || ALWAYS.includes(s.key))).map((s) => {
+  const list = placed.value.filter((s) => s.cx > -50 && s.cx < size.w + 50 && s.cy > -50 && s.cy < size.h + 50 && (s.run || mapNation.value !== 'none') && (unitOn.value || flagOn.value || showLead.value || showParty.value || show.photo) && (s.area >= (view.value === 'world' ? MIN_AREA : 60) || ALWAYS.includes(s.key))).map((s) => {
     // 照片：只寫政黨的時候放黨徽（白底圓形），其他放人
     const logo = content.value === 'party' && s.run && partyLogo(s.run.country, s.run.party), img = show.photo && s.run && (logo || (content.value !== 'party' && photos[s.run.en]))
     const face = !!img
@@ -395,14 +484,15 @@ const labels = computed(() => {
     const th = (flag ? flh + 3 : 0) + (unitOn.value ? fs * 1.05 : 0) + (showLead.value && s.run ? fs * 1.2 : 0) + (showParty.value && s.run ? fs * 1.1 : 0), fh = face ? F + 5 : 0
     return { s, face, img, logo: !!logo, flag, flw, flh, fh, th, hw: Math.max(tw, face ? F + 4 : 0) / 2 + 2, hh: (fh + th) / 2 + 1.5, x: s.cx, y: s.cy, x0: s.cx, y0: s.cy }
   })
-  for (let it = 0; it < 240; it++) {
+  const steps = moving.value ? 0 : 240 // 拖曳、縮放當中先不互推，字跟著國家走，停下來再排開
+  for (let it = 0; it < steps; it++) {
     for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
       const A = list[a], B = list[b]
       const ox = A.hw + B.hw - Math.abs(A.x - B.x), oy = A.hh + B.hh - Math.abs(A.y - B.y)
       if (ox <= 0 || oy <= 0) continue
       if (ox < oy) { const d = A.x <= B.x ? -ox : ox; A.x += d / 2; B.x -= d / 2 } else { const d = A.y <= B.y ? -oy : oy; A.y += d / 2; B.y -= d / 2 }
     }
-    for (const L of list) { const k = it < 200 ? 0.03 : 0; L.x += (L.x0 - L.x) * k; L.y += (L.y0 - L.y) * k; L.x = Math.min(size.w - L.hw - 2, Math.max(L.hw + 2, L.x)); L.y = Math.min(size.h - L.hh - 2, Math.max(L.hh + 2, L.y)) }
+    for (const L of list) { const pull = it < 200 ? 0.03 : 0; L.x += (L.x0 - L.x) * pull; L.y += (L.y0 - L.y) * pull; L.x = Math.min(size.w - L.hw - 2, Math.max(L.hw + 2, L.x)); L.y = Math.min(size.h - L.hh - 2, Math.max(L.hh + 2, L.y)) }
   }
   return list.map((L) => {
     const top = L.y - (L.fh + L.th) / 2
@@ -432,30 +522,116 @@ const hotKey = ref(null)
 const hot = computed(() => shapes.value.find((s) => s.key === hotKey.value && s.run))
 const pinKey = ref('tw'), histList = ref(null)
 const panel = computed(() => {
-  const s = wide.value && shapes.value.find((x) => x.key === pinKey.value)
+  const s = (wide.value || below.value) && shapes.value.find((x) => x.key === pinKey.value)
   if (!s) return null
   return { c: s.c, now: s.run ? termTip(s.run, {}) : null, rows: s.c.runs.map((t) => ({ t, on: t === s.run, color: tint(t), tags: termTags(t) })) }
 })
 watch(() => [pinKey.value, panel.value?.rows.find((r) => r.on)?.t.start], () => nextTick(() => histList.value?.querySelector('.on')?.scrollIntoView({ block: 'nearest' })))
-const shapeOf = (e) => { const k = e.target.closest?.('[data-k]')?.dataset.k; return k && shapes.value.find((s) => s.key === k) }
+const shapeOf = (e) => {
+  // 圓點可能互相重疊：點在圓點範圍內時，選圓心最近的那一國
+  if (e.clientX != null) {
+    const p = mapXY(e)
+    let best = null, bestD = Infinity
+    for (const s of dots.value) {
+      const d = Math.hypot(p.x - s.x, p.y - s.y), rad = s.r + 0.6
+      if (d <= rad && d <= bestD) { bestD = d; best = s }
+    }
+    if (best) return best
+  }
+  const key = e.target.closest?.('[data-k]')?.dataset.k
+  if (key) return shapes.value.find((s) => s.key === key)
+  // 手指不準：沒點到任何國家時，選 14px 內最近的圓點
+  if (e.pointerType !== 'touch') return
+  const p = mapXY(e), dist = (s) => Math.hypot(p.x - s.x, p.y - s.y)
+  return dots.value.map((s) => [dist(s), s]).filter(([d]) => d <= 14).sort((a, b) => a[0] - b[0])[0]?.[1]
+}
 function onMapHover(e) {
-  if (tip.value?.pin) return
+  if (tip.value?.pin || panning.value || pointers.size) return
   const s = shapeOf(e)
   hotKey.value = s?.run ? s.key : null
   if (s) pinKey.value = s.key
-  tip.value = s?.run && !wide.value ? termTip(s.run, tipPos(e)) : null
+  tip.value = s?.run && !panel.value ? termTip(s.run, tipPos(e)) : null
 }
 function onMapClick(e) {
+  if (skipClick) { skipClick = false; return }
   const s = shapeOf(e)
-  if (e.pointerType === 'touch' || e.pointerType === 'pen') tip.value = s?.run ? { ...termTip(s.run, tipPos(e)), pin: true } : null
-  else if (s && wide.value) pinKey.value = s.key
+  if (panel.value) { if (s) pinKey.value = s.key; tip.value = null } // 歷任領導人那一欄看得到：換成這一國，不用再出一張卡
   else tip.value = s?.run ? { ...termTip(s.run, tipPos(e)), pin: true } : null
+}
+const pointers = new Map()
+let drag = null, pinch = null
+function onMapDown(e) {
+  skipClick = false
+  if (e.pointerType === 'mouse' && e.button !== 0) return
+  e.currentTarget.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId, mapXY(e))
+  if (pointers.size === 1) {
+    const p = pointers.get(e.pointerId)
+    drag = { x: p.x, y: p.y, panX: pan.x, panY: pan.y, moved: 0 }
+    pinch = null
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()]
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: k.value, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }
+    drag = null
+    panning.value = true
+    markMoving()
+  }
+}
+function onMapPointer(e) {
+  if (!pointers.has(e.pointerId)) return
+  pointers.set(e.pointerId, mapXY(e))
+  if (pointers.size === 2 && pinch) {
+    const [a, b] = [...pointers.values()]
+    const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2
+    pan.x += mx - pinch.mx
+    pan.y += my - pinch.my
+    pinch.mx = mx
+    pinch.my = my
+    if (pinch.d > 0) zoomAt(pinch.k * (d / pinch.d), mx, my)
+    skipClick = true
+    markMoving()
+    return
+  }
+  if (!drag) return
+  const p = pointers.get(e.pointerId)
+  const dx = p.x - drag.x, dy = p.y - drag.y
+  drag.moved = Math.max(drag.moved, Math.hypot(dx, dy))
+  if (drag.moved < 5) return
+  panning.value = true
+  skipClick = true
+  hotKey.value = null
+  pan.x = drag.panX + dx
+  pan.y = drag.panY + dy
+  clampPan()
+  markMoving()
+}
+function onMapUp(e) {
+  pointers.delete(e.pointerId)
+  if (pointers.size < 2) pinch = null
+  if (pointers.size === 1) {
+    const p = [...pointers.values()][0]
+    drag = { x: p.x, y: p.y, panX: pan.x, panY: pan.y, moved: 0 }
+  }
+  if (!pointers.size) { drag = null; panning.value = false }
+}
+function onMapWheel(e) {
+  const { x, y } = mapXY(e)
+  zoomAt(k.value * Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0024)), x, y)
+  markMoving()
+}
+function onMapDbl(e) {
+  const { x, y } = mapXY(e)
+  zoomAt(k.value * 1.6, x, y)
+  markMoving()
 }
 function onKey(e) {
   if (e.altKey || e.metaKey || e.ctrlKey || e.target.tagName === 'INPUT') return
   if (e.key === 'ArrowLeft' && prevDay.value) go(prevDay.value)
   else if (e.key === 'ArrowRight' && nextDay.value) go(nextDay.value)
   else if (e.key === ' ') toggle()
+  else if (e.key === '+' || e.key === '=') zoomStep(1)
+  else if (e.key === '-' || e.key === '_') zoomStep(-1)
+  else if (e.key === '0') resetZoom()
   else return
   e.preventDefault()
 }
@@ -467,6 +643,7 @@ onMounted(() => {
     if (!m.width) return
     size.w = Math.round(m.width), size.h = Math.round(m.height), size.page = split.value.clientWidth, size.th = tbody.value.clientHeight
     size.sw = sumEl.value.offsetWidth, size.sh = sumEl.value.offsetHeight
+    clampPan()
   })
   ro.observe(split.value)
   ro.observe(mapEl.value)
@@ -478,6 +655,7 @@ onBeforeUnmount(() => {
   ro?.disconnect()
   playing.value = false
   cancelAnimationFrame(raf)
+  clearTimeout(moveTimer)
   window.removeEventListener('keydown', onKey)
 })
 </script>
@@ -506,14 +684,25 @@ onBeforeUnmount(() => {
 
 /* 右：地圖 */
 .map { flex: 1; min-width: 0; position: relative; overflow: hidden; background: var(--bg); }
-.map svg { display: block; }
-.sphere { fill: var(--map-glow); stroke: var(--line); stroke-width: 0.5; }
-.graticule { fill: none; stroke: rgba(var(--fg), 0.06); stroke-width: 0.5; }
-.others { fill: var(--vacant-land); stroke: var(--map-glow); stroke-width: 0.4; }
+.map svg { display: block; cursor: grab; touch-action: none; }
+.map.panning svg, .map.panning svg * { cursor: grabbing; }
+.map-ctl { position: absolute; left: 12px; top: 12px; z-index: 4; display: flex; flex-direction: column; overflow: hidden; }
+.map-ctl button { display: grid; place-items: center; width: 36px; height: 32px; border: 0; border-bottom: 1px solid var(--card-line); background: transparent; color: var(--text); cursor: pointer; }
+.map-ctl button:last-child { border-bottom: 0; }
+.map-ctl button:hover:not(:disabled) { background: rgba(var(--fg), 0.1); }
+.map-ctl button:disabled { color: var(--dim); cursor: default; }
+.map-ctl .pct { height: 26px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.map-ctl .material-symbols-outlined { font-size: 20px; }
+.sphere { fill: var(--map-glow); stroke: var(--line); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.graticule { fill: none; stroke: rgba(var(--fg), 0.06); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.others { fill: var(--vacant-land); stroke: var(--map-glow); stroke-width: 0.4; vector-effect: non-scaling-stroke; }
 .land { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3)); }
-.country path { stroke: var(--map-glow); stroke-width: 0.5; stroke-linejoin: round; transition: fill 0.25s; }
+.country path { stroke: var(--map-glow); stroke-width: 0.5; stroke-linejoin: round; transition: fill 0.25s; vector-effect: non-scaling-stroke; }
 .country .over { pointer-events: none; transition: none; }
-.dot-c { stroke: #fff; stroke-width: 1.2; }
+.dots { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3)); }
+.dot-lead { stroke: var(--muted); stroke-width: 0.8; opacity: 0.7; pointer-events: none; }
+.dot-c { stroke: #fff; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.dot-c.hot { filter: brightness(1.18); stroke: rgba(255, 255, 255, 0.95); }
 .lift-label { pointer-events: none; }
 .lift { pointer-events: none; filter: brightness(1.18) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55)); }
 .lift path { stroke: rgba(255, 255, 255, 0.8); stroke-width: 1; }
@@ -584,9 +773,21 @@ onBeforeUnmount(() => {
 .hr-wiki .material-symbols-outlined { font-size: 16px; }
 .hr-date { flex: none; color: var(--text); opacity: 0.8; font-size: 10.5px; line-height: 1.25; text-align: right; font-variant-numeric: tabular-nums; }
 .map.tiny .label text { font-size: 9px; stroke-width: 2px; }
+.hist.below { left: 8px; right: 8px; width: auto; }
+/* 直的畫面：縮放鈕橫排在地圖上面，摘要卡跟畫面一樣寬 */
+.map.tall .map-ctl { left: 8px; top: 8px; flex-direction: row; }
+.map.tall .map-ctl button { width: 44px; height: 38px; border-bottom: 0; border-right: 1px solid var(--card-line); }
+.map.tall .map-ctl button:last-child { border-right: 0; }
+.map.tall .sum { left: 8px; right: 8px; bottom: 8px; width: auto; }
+/* 很矮（手機橫放）：縮放鈕移到右上，不跟摘要疊在一起；摘要只留長條 */
+.map.tiny .map-ctl { left: auto; right: 8px; top: 8px; }
+.map.tiny .sum-tally { display: none; }
 .map.tiny .sum { width: 200px; padding: 6px 8px; font-size: 11px; }
 @media (max-width: 720px) {
   .sum { left: 8px; bottom: 8px; width: 210px; padding: 8px; font-size: 11px; }
   .sum .kcard-title { font-size: 15px; }
 }
+/* 工具列放不下日期（摘要卡上有）：省下來的位置讓播放鍵留在工具列上 */
+@media (max-width: 720px) { .ctl .day { display: none; } }
+@media (max-width: 359px) { .ctl .tb-grp > .btn-tb { --bs-btn-padding-x: 6px; } }
 </style>

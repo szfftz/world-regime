@@ -69,7 +69,7 @@
           <!-- 地區：最上面一列，橫跨這一區的每一欄 -->
           <div v-for="g in regionSpans" :key="g.region" class="rband" :title="g.region" :style="{ left: `${g.col * px}px`, width: `${g.n * px}px`, height: `${REG_H * f}px` }"><span>{{ g.region }}</span></div>
           <div v-for="c in cols" :key="c.key" class="head" :class="{ first: c.first }" :style="{ left: `${c.col * px}px`, width: `${px}px`, top: `${REG_H * f}px`, bottom: 'auto', height: `${(HEADS_BASE - REG_H) * f}px` }">
-            <b :class="{ stack: nation === 'both' }" :data-c="c.key" :data-url="countryUrl(c)" :data-name="c.zh" :title="`維基百科：${c.zhwiki || c.zh}`"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
+            <b :class="{ stack: nation === 'both' }" :data-c="c.key" :data-url="countryUrl(c)" :data-name="c.zh" :title="c.zh + (c.zhwiki ? `　維基百科：${c.zhwiki}` : '')"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ countryLabel(c) }}</template></b>
             <i v-if="c.reg" class="reg" :class="c.reg.demo ? 'demo' : 'auto'" :data-c="c.key">{{ c.reg.label }}</i>
           </div>
           <template v-for="c in cols" :key="c.key + 'i'"><span v-for="({ i }, j) in inds" :key="i" class="vind" :class="c.ind[i][4]" :data-c="c.key" :title="c.ind[i][2]" :style="{ left: `${c.col * px}px`, width: `${px}px`, top: `${(HEADS_BASE + j * IND_H) * f}px`, height: `${IND_H * f}px` }">{{ c.ind[i][1] ?? '—' }}</span></template>
@@ -80,7 +80,7 @@
           <div v-for="g in regionRows" :key="g.region" class="rrow" :style="{ top: `${g.col * px}px`, height: `${px}px` }"><b>{{ g.region }}</b><small>{{ g.n }} 國</small></div>
           <div v-for="c in cols" :key="c.key" class="crow" :class="{ first: c.first }" :style="{ top: `${c.col * px}px`, height: `${px}px` }">
             <div class="rname" :style="{ width: `${NAME_W * f}px` }" :data-c="c.key" :data-url="countryUrl(c)" :data-name="c.zh">
-              <b><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ c.zh }}</template></b>
+              <b :title="c.zh"><img v-if="nation !== 'name' && flagOf(c.key)" class="flag" :src="flagOf(c.key)" :alt="c.zh" /><template v-if="nation !== 'flag' || !flagOf(c.key)">{{ countryLabel(c) }}</template></b>
               <i v-if="c.reg" class="reg" :class="c.reg.demo ? 'demo' : 'auto'">{{ c.reg.label }}</i>
             </div>
             <span v-for="{ i } in inds" :key="i" class="ival" :class="c.ind[i][4]" :data-c="c.key" :title="c.ind[i][2]" :style="{ width: `${indW * f}px` }">{{ c.ind[i][1] ?? '—' }}</span>
@@ -103,7 +103,7 @@
           <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth, light: isLight(paint === 'party' ? b.pcolor : b.lcolor) && !(show.photo && (content === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en])) }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url"
             :style="{ ...place(b), ...bg(paint === 'party' ? b.pcolor : b.lcolor, content === 'party' ? partyLogo(b.t.country, b.t.party) : photos[b.t.en], b.t.auth, content === 'party') }">
             <i v-for="c in b.cuts" :key="c" class="cut" :style="{ top: `${cut(b, c) * py}px` }"></i>
-            <span v-if="fits(b, 'name')" :style="{ top: `${headH}px`, left: `${axisW}px` }"><template v-if="content !== 'party'"><b>{{ b.t.name }}</b><em v-for="g in b.tags" :key="g" :class="{ now: g === '現任' }">{{ g }}</em></template><b v-if="content === 'party' || (content === 'both' && fits(b, 'party'))" class="pty" :class="{ sub: content === 'both' }">{{ b.t.party || '—' }}</b><template v-if="show.time"><small v-if="fits(b, 'd1')">{{ dates(b.t)[0] }}</small><small v-if="fits(b, 'd2')">{{ dates(b.t)[1] }}</small></template></span>
+            <span v-if="fits(b, 'name')" :style="{ top: `${headH}px`, left: `${axisW}px` }"><template v-if="content !== 'party'"><b :class="{ wrap: nameWrap(b) }"><template v-for="(p, i) in breakParts(b.t.name)" :key="i"><wbr v-if="i" />{{ p }}</template></b><em v-for="g in shownTags(b)" :key="g" :class="{ now: g === '現任' }">{{ g }}</em></template><b v-if="content === 'party' || (content === 'both' && fits(b, 'party'))" class="pty" :class="{ sub: content === 'both' }"><template v-for="(p, i) in breakParts(b.t.party || '—')" :key="i"><wbr v-if="i" />{{ p }}</template></b><template v-if="show.time"><small v-if="fits(b, 'd1')">{{ dates(b.t)[0] }}</small><small v-if="fits(b, 'd2')">{{ dates(b.t)[1] }}</small></template></span>
           </div>
         </div>
         <!-- 表格最下面：資料來源。直向＝每一欄（國家）的歷任資料出處；水平＝每一個指標欄的出處，時間那一塊寫領導人、黨色、照片的出處 -->
@@ -138,6 +138,7 @@ import IndPicker from './IndPicker.vue'
 import { partyColor } from './partyColors.js'
 import { LEAN_LABEL, colorOf, isLight, yr, ymd } from './parties.js'
 import { COUNTRIES, EVS, SOURCES, leaderSrc, indValues, indicators, regimeNow, regimeRuns, countryTip, flagOf, partyLogo, H, NOW, Y0, Y1, countryUrl, cutsOf, endOf, loadPhotos, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
+import { breakParts, dateTextWidth, fitCountryName, textWidth, wrapLines } from './shortNames.js'
 
 const props = defineProps({ active: { type: Boolean, default: true } }) // 這個分頁是不是正在看（藏起來時不收鍵盤）
 const YEAR_W = 28 // 年份欄的寬（100%、預設字級時的 px）
@@ -148,6 +149,7 @@ const HEADS_BASE = computed(() => (nation.value === 'both' ? 98 : 78)) // 地區
 const HEADS = computed(() => HEADS_BASE.value + inds.value.length * IND_H) // 再加上開著的指標，一個一列
 const MIN_COL = 50, MIN_SUB = 42, MIN_YEAR = 12 // 100% 時一欄最少幾 px（放得下三個字的名字＋兩邊的留白）、一年最少幾 px：畫面小就用捲的，不硬擠到看不到
 const NARROW = 720 // 畫面比這個窄＝手機版面
+const SHORT = 420 // 表格區比這個矮＝手機橫放
 const MIN_Z = 0.25, MAX_Z = 4 // 縮放範圍（100%＝整張表剛好放進畫面）
 const STOPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4] // ＋／－ 按鈕一次跳一格
 const FONTS = [0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2] // 字級（A－／A＋ 一次跳一格）
@@ -183,6 +185,13 @@ function sortBy(k) {
 }
 { const q = new URLSearchParams(location.search).get('sort'); if (q) sortBy(q.replace(/^-/, '')), q.startsWith('-') && sortBy(q.replace(/^-/, '')) } // 網址 ?sort=2（第 3 個指標，高到低）、?sort=-2（低到高）、?sort=name
 const arrow = (k) => (sort.k === k ? (sort.desc ? '▼' : '▲') : '')
+// 國名：欄寬放得下全名就用全名，放不下用簡稱（阿聯、波赫…）；滑過仍看得到全名
+const countryLabel = (c) => {
+  const flagBeside = hz.value && nation.value !== 'name' && flagOf(c.key) // 直向「一起」國旗疊在國名上面，不佔左右寬
+  const width = hz.value ? NAME_W * f.value - 12 - (flagBeside ? 18 * f.value : 0) : px.value - 2
+  const size = 11 * f.value * (hz.value ? 1.05 : 1.09)
+  return fitCountryName(c, width, `600 ${size}px ${getComputedStyle(document.body).fontFamily}`, hz.value ? 0 : size * 0.02)
+}
 const cols = computed(() => {
   let list = COUNTRIES.filter((c) => picked.value.has(c.key))
   const sorted = hz.value && sort.k != null
@@ -229,7 +238,8 @@ const blocks = COUNTRIES.flatMap((c) => c.runs.flatMap((t) => ['lead'].map((kind
 const scroller = ref(null)
 const size = reactive({ w: 1200, h: 800 })
 // 左邊凍結的兩欄：年份、世界大事。手機版面：大事收起來
-const compact = computed(() => size.w < NARROW)
+// 手機橫放（很矮）：直向時也收起來，不然國名下面的指標列會把格子擠到只剩兩三行
+const compact = computed(() => size.w < NARROW || (size.h < SHORT && !hz.value))
 const EV_W = computed(() => (compact.value ? 0 : 150))
 const AXIS = computed(() => YEAR_W + EV_W.value)
 const show = reactive({ time: true, photo: false }) // 照片（格子的底）預設關
@@ -277,11 +287,64 @@ function place(b) {
   if (hz.value) return { top: `${b.col * px.value}px`, height: `${px.value - 2}px`, left: `${b.a * py.value}px`, width: `${b.h}px` }
   return { left: `${b.col * px.value}px`, width: `${b.span * px.value - 2}px`, top: `${top(b) * py.value}px`, height: `${b.h}px` }
 }
-// 格子裡放得下什麼（換算回預設字級）：直向看格子的高；水平看格子的寬（名字、日期）和列高（第二行以下）
+// 格子裡放得下什麼：字不超出格子。名字四字以內可佔用左右留白、維持一行；再長就折行。折行後的黨名、日期依剩下的高度決定寫不寫
+const PAD = 8 // .blk span 的 p-1（0.25rem）兩邊
+const face = () => getComputedStyle(document.body).fontFamily
+const cellW = (b) => (hz.value ? b.h : b.span * px.value - 2)
+const cellH = (b) => (hz.value ? px.value - 2 : b.h)
+const innerW = (b) => Math.max(0, cellW(b) - PAD) // 折行時真正排字的寬
+function nameFont() { return `600 ${11 * f.value}px ${face()}` }
+function partyFont() { return `${content.value === 'both' ? 400 : 500} ${11 * f.value * (content.value === 'both' ? 0.82 : 0.92)}px ${face()}` }
+function dateFont() { return `500 ${11 * f.value * 0.77}px ${face()}` }
+function tagFont() { return `500 ${11 * f.value * 0.7}px ${face()}` }
+function linesOf(text, font, inner) {
+  return wrapLines(text, inner, font)
+}
+function nameLines(b) {
+  if (content.value === 'party') return 0
+  if (!nameWrap(b)) return 1
+  return wrapLines(b.t.name, innerW(b), nameFont())
+}
+function shownTags(b) {
+  if (content.value === 'party') return []
+  return (b.tags || []).filter((g) => textWidth(g, tagFont()) + 2 <= innerW(b)) // 註記比格子寬就不寫，避免被切掉
+}
+function tagLines(b) {
+  const tags = shownTags(b)
+  if (!tags.length) return 0
+  const inner = innerW(b) // 註記跟在名字後面，折行寬是扣掉留白之後的
+  let w = nameWrap(b) ? inner : textWidth(b.t.name, nameFont()), extra = 0
+  for (const g of tags) {
+    const tw = textWidth(g, tagFont()) + 4
+    if (w + tw > inner) { extra++; w = tw }
+    else w += tw
+  }
+  return extra
+}
+function partyLines(b) {
+  return linesOf(b.t.party || '—', partyFont(), innerW(b))
+}
+function nameBlockH(b) { return (nameLines(b) + tagLines(b)) * 11 * f.value * 1.2 }
+function partyBlockH(b) { return partyLines(b) * 11 * f.value * (content.value === 'both' ? 0.82 : 0.92) * 1.2 }
 function fits(b, what) {
-  if (!hz.value) return { name: b.hf >= 11, party: true, d1: b.hf >= 27, d2: b.hf >= 36 }[what]
-  const rh = px.value / f.value
-  return { name: b.hf >= 24 && rh >= 13, party: rh >= 28, d1: rh >= (content.value === 'both' ? 42 : 28) && b.hf >= 64, d2: rh >= (content.value === 'both' ? 54 : 40) && b.hf >= 64 }[what]
+  const ih = cellH(b), inner = Math.max(0, cellW(b) - 2)
+  const nLines = nameLines(b)
+  const slack = 1 // 行高量出來跟畫面差不到 1px
+  const nameOk = content.value === 'party'
+    ? partyLines(b) < 99 && PAD + partyBlockH(b) + slack <= ih
+    : nLines >= 1 && nLines < 99 && textWidth(b.t.name[0] ?? '', nameFont()) <= inner && PAD + nameBlockH(b) + slack <= ih
+  const partyOk = partyLines(b) < 99 && PAD + (content.value === 'party' ? 0 : nameBlockH(b)) + partyBlockH(b) + slack <= ih
+  if (what === 'name') return nameOk
+  if (what === 'party') return nameOk && partyOk
+  const used = PAD + (content.value === 'party' ? partyBlockH(b) : nameBlockH(b) + (content.value === 'both' && partyOk ? partyBlockH(b) : 0))
+  const dLh = 11 * f.value * 0.77 * 1.1
+  const dateOk = (s) => dateTextWidth(s, dateFont()) <= Math.max(0, cellW(b) - 4) // 日期不折行：左邊留白之後還要放得進格子
+  if (what === 'd1') return nameOk && dateOk(dates(b.t)[0]) && used + dLh + slack <= ih
+  return fits(b, 'd1') && dateOk(dates(b.t)[1]) && used + 2 * dLh + slack <= ih
+}
+// 名字比格子寬才折行；四個字放得下就維持一行（左邊留白 4px，右邊可以貼齊格子）
+function nameWrap(b) {
+  return textWidth(b.t.name, nameFont()) > Math.max(0, cellW(b) - 4)
 }
 // 格子裡的兩行日期：上面那一行是格子上緣的日期（遠到近＝就任、卸任；近到遠＝卸任、就任）
 const dates = (t) => { const d = [ymd(t.start), endOf(t)]; return rev.value ? d.reverse() : d }
@@ -432,7 +495,7 @@ function onUp(e) {
     // 點格子不直接開維基：把資訊卡固定在點的地方旁邊（手機、電腦一樣），卡上有開維基的連結。
     // 已經有固定的卡：點別的地方＝收掉。上面的國名是連結，點了開國家的條目
     const hold = { pin: true } // 手機跟電腦一樣：卡片固定在點的地方旁邊（不會超出畫面，見 TipCard）
-    const src = el?.closest('a[data-src]') // 欄名下面、表格最下面的來源連結, srt = el?.closest('[data-sort]')
+    const src = el?.closest('a[data-src]'), srt = el?.closest('[data-sort]') // 欄名下面、表格最下面的來源連結；可以排序的欄名
     if (src) window.open(src.href, '_blank', 'noopener') // 欄名下面的來源：開來源網站
     else if (srt) sortBy(srt.dataset.sort), (tip.value = null) // 欄名：排序
     else if (blk) tip.value = { ...termTip(blocks[blk.dataset.i].t, tipPos(e)), ...hold }

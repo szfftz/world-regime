@@ -86,10 +86,12 @@ onBeforeUnmount(() => {
 .toolbar { position: relative; }
 .more { margin-left: auto; }
 /* 掉下來的選單：貼著工具列右下，裡面一組一行 */
-.more-pop { position: absolute; right: 10px; top: calc(100% - 4px); z-index: 30; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: calc(100vw - 20px); padding: 10px; background: var(--tb-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.more-pop { position: absolute; right: 10px; top: calc(100% - 4px); z-index: 30; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 110px); overflow-y: auto; padding: 10px; background: var(--tb-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* 選單裡每一組維持一行（跟在工具列上一樣），不要被擠成好幾行 */
 .more-pop :deep(> *) { flex: none; }
 .more-pop :deep(.tb-grp) { flex-wrap: nowrap; max-width: 100%; }
+@media (max-width: 720px) { .more-pop { right: 8px; max-width: calc(100vw - 16px); } }
+@media (max-width: 359px) { .more-pop :deep(.btn-tb) { --bs-btn-padding-x: 7px; } }
 .more-pop :deep(.form-range) { width: 110px; }
 /* 手機版面工具列上只留圖示的按鈕：在選單裡有位置，把字放回來 */
 .more-pop :deep(.lbl) { display: inline; }

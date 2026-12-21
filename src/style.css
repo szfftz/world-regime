@@ -166,12 +166,13 @@ a { color: inherit; text-decoration: none; }
 .blk:hover { z-index: 5; transform: scale(1.12); filter: brightness(1.15); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--lift); }
 /* 名字：四邊跟格子留 Bootstrap 的 p-1（0.25rem）；格子比畫面長、捲過頭時留在看得到的地方（貼著凍結的列、欄）；
    註記接在名字後面，欄太窄放不下就折到下一行 */
-.blk span { position: sticky; display: block; width: fit-content; max-width: 100%; padding: 0.25rem; text-shadow: 0 0 2px rgba(0, 0, 0, 0.5); }
+.blk span { position: sticky; display: block; width: fit-content; max-width: 100%; padding: 0.25rem; overflow: hidden; text-shadow: 0 0 2px rgba(0, 0, 0, 0.5); }
 .blk b { font-weight: 600; white-space: nowrap; }
-.blk small { display: block; line-height: 1.1; white-space: nowrap; opacity: 0.92; font-size: 0.77em; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.blk b.wrap { white-space: normal; overflow-wrap: anywhere; } /* 名字比格子寬才折行，不超出格子 */
+.blk small { display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; opacity: 0.92; font-size: 0.77em; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .blk .cut { position: absolute; left: 0; right: 0; border-top: 1px dashed #fff; opacity: 0.3; } /* 連任的交界 */
 .blk.noted { background-image: repeating-linear-gradient(135deg, rgba(var(--shade), 0.4) 0 2px, transparent 2px 6px); } /* 非民選：黨色＋斜線 */
-.blk em { display: inline-block; margin-left: 1px; padding: 0 1px; vertical-align: 0.1em; border-radius: 2px; background: rgba(var(--shade), 0.75); font-style: normal; font-size: 0.7em; letter-spacing: -0.03em; white-space: nowrap; } /* 註記（官派、代理、補選、現任）：接在名字後面 */
+.blk em { display: inline-block; max-width: 100%; margin-left: 1px; padding: 0 1px; vertical-align: 0.1em; border-radius: 2px; background: rgba(var(--shade), 0.75); font-style: normal; font-size: 0.7em; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; } /* 註記（官派、代理、補選、現任）：接在名字後面；放不下就整顆折到下一行 */
 .blk em.now { padding: 0; background: none; opacity: 0.9; } /* 現任：不要黑底 */
 .blk.elect { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); opacity: 0.85; } /* 2026 當選、還沒就職：淡一點、描一圈白邊 */
 .blk.acting::before { content: ''; position: absolute; inset: 0; background: rgba(var(--shade), 0.45); } /* 代理：黨色壓暗、字不變 */
@@ -189,15 +190,16 @@ a { color: inherit; text-decoration: none; }
 
 /* 載入中的畫面（樣子寫在 index.html；這裡只管它在分頁裡的位置：佔滿標題列和頁尾中間） */
 .page > .loading { position: relative; inset: auto; flex: 1; min-height: 0; background: var(--bg); color: var(--muted); }
-/* 編年表上面的國名：上一行是地區（每一區的第一國才寫，往右延伸到後面幾欄）；每一區的第一欄左邊一條比較明顯的線 */
-.heads .head { overflow: visible; }
+/* 編年表上面的國名：上一行是地區（每一區的第一國才寫，往右延伸到後面幾欄）；每一區的第一欄左邊一條比較明顯的線。國名不超出這一欄 */
+.heads .head { overflow: hidden; }
+.heads .head b { max-width: 100%; overflow: hidden; }
 .heads .head .subs { justify-content: flex-start; padding-left: 4px; text-align: left; pointer-events: none; }
 .heads .head.first { border-left: 1px solid var(--grid-strong); }
 .heads .head .subs span { cursor: default; }
 /* 並排模式：國名下面再分「左右｜黨色」兩欄 */
 .head .pair { display: flex; color: var(--dim); font-size: 0.75em; }
 .head .pair span { flex: 1; }
-.blk b.pty { white-space: normal; font-weight: 500; font-size: 0.92em; } /* 並排模式的黨色欄：黨名可以換行 */
+.blk b.pty { white-space: normal; overflow-wrap: anywhere; font-weight: 500; font-size: 0.92em; } /* 黨名可以換行；括號裡的英文沒有空白也折，不超出格子 */
 /* 國旗（國名那一列）：跟字一樣高，旁邊有字時留一點空 */
 .head b .flag { height: 0.95em; margin-right: 0.3em; vertical-align: -0.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .head b .flag:only-child { margin-right: 0; height: 1.25em; }
@@ -222,7 +224,7 @@ a { color: inherit; text-decoration: none; }
 .crow { position: absolute; left: 0; right: 0; display: flex; align-items: stretch; border-bottom: 1px solid var(--grid); }
 .crow.first { border-top: 1px solid var(--grid-strong); }
 .rname { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 6px; overflow: hidden; white-space: nowrap; cursor: pointer; }
-.rname b { font-weight: 600; font-size: 1.05em; line-height: 1.2; }
+.rname b { max-width: 100%; overflow: hidden; font-weight: 600; font-size: 1.05em; line-height: 1.2; }
 .rname b:hover { color: var(--accent); }
 .rname .flag { height: 0.95em; margin-right: 0.3em; vertical-align: -0.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .rname .reg { margin-top: 2px; align-self: flex-start; font-size: 0.72em; line-height: 1.4; }
@@ -280,3 +282,16 @@ a.fcell:hover { color: var(--accent); }
 input[type='search']::-webkit-search-cancel-button { cursor: pointer; }
 /* 勾選框：主色 */
 input[type='checkbox'] { accent-color: var(--accent); width: 14px; height: 14px; }
+
+/* ── 手指點的裝置：選單、卡片裡的按鈕加高（工具列本身維持跟桌機一樣高）；輸入框 16px，iOS 點了才不會把整頁放大 */
+@media (pointer: coarse) {
+  .more-pop .btn-tb, .dm-pop .btn-tb, .cp-pop .btn-tb { min-height: 38px; }
+  .dm-pop .dm-opt { min-height: 40px; font-size: 14px; }
+  .hz .corner .head .src { pointer-events: none; } /* 欄名整格都是排序，不會誤點到來源跳走（表格最下面還有來源連結） */
+  .tipcard .tc-close { width: 38px; height: 38px; justify-content: center; }
+  .tipcard .tc-open { min-height: 38px; }
+  .form-control, .form-control-sm { font-size: 16px; }
+  input[type='checkbox'] { width: 18px; height: 18px; }
+}
+/* 手機橫放：工具列上下的留白小一點 */
+@media (max-height: 480px) { .toolbar { padding-top: 2px; padding-bottom: 4px; } }
