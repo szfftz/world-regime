@@ -8,6 +8,12 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <!-- 日／夜模式（src/theme.js）：自己選過的用記住的，沒有就看現在幾點（06–18 日間）；畫面出來前先設好，才不會閃一下 -->
     <script>(function () { var t; try { t = localStorage.getItem('theme') } catch (e) {} if (t !== 'light' && t !== 'dark') { var h = new Date().getHours(); t = h >= 6 && h < 18 ? 'light' : 'dark' } document.documentElement.dataset.bsTheme = t })()</script>
+    <!-- Google Analytics（Google Tag Manager：GTM-MV6TRBLR，容器裡是 GA4 G-DEX3JREJK3）：GTM 官方程式碼，要先推 gtm.start 事件，容器的觸發條件才會跑 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MV6TRBLR');</script>
     <!-- 數字、英文 Overpass；中文用裝置內建的蘋方（PingFang TC），沒有的裝置才用這裡載的 Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +24,7 @@
     <link rel="stylesheet" crossorigin href="./assets/index-Ncsr_JhZ.css">
   </head>
   <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV6TRBLR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- 載入中的畫面：程式、資料、字型還沒載好前先顯示這個（寫在這裡才會馬上出現）；Vue 掛上去的時候整個換掉 -->
     <style>
       .loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0e0e0f; color: #aeaeb2; font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif; letter-spacing: 0.08em; }
