@@ -23,7 +23,15 @@ function lines(terms) {
   return out
 }
 // 國家（照地區排）；每一段任期記著是哪一國。還在任的（end 是 null）畫到 H.until，now＝true
-export const COUNTRIES = H.countries.map((c) => ({ ...c, runs: lines(c.terms.map((t) => ({ ...t, end: t.end ?? H.until, now: !t.end, country: c.key }))) }))
+// 國家的順序：照地區（scripts/build_data.py 的 REGIONS）；台灣一律排在所屬地區（東亞）的第一個
+function taiwanFirst(list) {
+  const i = list.findIndex((c) => c.key === 'tw')
+  if (i < 0) return list
+  const out = list.filter((c) => c.key !== 'tw'), j = out.findIndex((c) => c.region === list[i].region)
+  out.splice(j < 0 ? out.length : j, 0, list[i])
+  return out
+}
+export const COUNTRIES = taiwanFirst(H.countries).map((c) => ({ ...c, runs: lines(c.terms.map((t) => ({ ...t, end: t.end ?? H.until, now: !t.end, country: c.key }))) }))
 export const BY_KEY = Object.fromEntries(COUNTRIES.map((c) => [c.key, c]))
 // 各光譜幾人次（同一人連任算一次）
 export const count = (() => {

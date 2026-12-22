@@ -18,7 +18,7 @@ UNTIL = f'{int(AS_OF[:4]) + 1}-12-31'  # 時間軸畫到明年底（現任的格
 
 # 欄的順序（一組一個地區）
 REGIONS = [
-    ('東亞', 'cn tw jp kr kp mn'),
+    ('東亞', 'tw cn jp kr kp mn'),  # 台灣一律排在東亞第一個（前端 shared.js 也會照這個規則排）
     ('東南亞', 'ph vn la kh th mm my sg bn id tl'),
     ('南亞', 'in pk bd lk np bt mv af'),
     ('中亞・高加索', 'kz uz kg tj tm ge am az'),
