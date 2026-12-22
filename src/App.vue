@@ -3,7 +3,7 @@
   <div class="page">
     <header class="bar">
       <!-- 標題在左上；三個分頁（編年表／地圖／資料）在正中間；日／夜切換在右邊 -->
-      <h1>{{ TITLE }}</h1>
+      <h1>{{ TITLE }}<small class="since">{{ SINCE }} 二戰結束至今</small></h1>
       <nav class="tabs" role="tablist" aria-label="分頁">
         <button v-for="[k, l] in TABS" :key="k" type="button" role="tab" class="tab" :class="{ active: mode === k }" :aria-selected="mode === k" @click="setMode(k)">{{ l }}</button>
       </nav>
@@ -39,14 +39,15 @@ import Chrono from './Chrono.vue'
 import DataView from './DataView.vue'
 import Loading from './Loading.vue'
 import { COLOR, LEANS, UNKNOWN } from './parties.js'
-import { count } from './shared.js'
+import { H, count } from './shared.js'
 import { ROW_COLOR, ROW_LABEL } from './indicators.js'
 import { TABS, look, mode, setMode } from './mode.js'
 import { theme, toggleTheme } from './theme.js'
 
 // 地圖分頁第一次打開才載入（界線檔比較大）；載的時候中間顯示「載入中」。頁尾有 margin-top: auto，中間還沒東西的時候也留在最下面，不會跑上來
 const MapView = defineAsyncComponent({ loader: () => import('./MapView.vue'), loadingComponent: Loading, delay: 0 })
-const TITLE = '全球政權光譜' // 網頁的標題（index.html 的 <title> 也要一起改）
+const TITLE = '全球政權光譜' // 網頁的標題（index.html 的 <title>、載入中的字也要一起改）
+const SINCE = H.start.split('-').map(Number).join('.') // 資料從哪一天開始（1945-09-02 二戰結束 → 1945.9.2）
 // 頁尾的圖例：左到右七個光譜、無法歸類、威權（斜線）、代理（壓暗）；abbr＝畫面窄的時候用的簡稱
 const LEAD_LEGEND = [
   ...LEANS.map((l) => ({ label: l.label, abbr: l.abbr, color: COLOR[l.key], tip: `${l.tip}（${count[l.key] ?? 0} 人次，同一人連任算一次）` })),
@@ -97,6 +98,7 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 .page { display: flex; flex-direction: column; height: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--chrome); }
 /* 標題列：標題靠左、分頁在正中間、日／夜切換靠右 */
 .bar { position: relative; flex: none; display: flex; align-items: center; height: 52px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--chrome); }
+.bar h1 .since { margin-left: 0.6em; color: var(--dim); font-size: 0.72em; font-weight: 500; letter-spacing: 0.02em; }
 .bar h1 { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0.06em; white-space: nowrap; }
 .bar .tabs { position: absolute; left: 50%; top: 0; bottom: 0; translate: -50% 0; display: flex; gap: 4px; }
 .bar .tab { position: relative; display: flex; align-items: center; padding: 0 20px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: color 0.15s; }
@@ -122,6 +124,7 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 .credit a { color: var(--muted); font-weight: 500; }
 .credit a:hover { color: var(--accent); }
 @media (max-width: 720px) {
+  .bar h1 .since { display: none; } /* 手機版面：標題旁邊放不下（會被截成「…」），只留標題；日期仍在網頁標題（分頁上） */
   /* 手機：標題縮小；分頁照樣在正中間，左右留給標題、日／夜切換 */
   .bar { height: 46px; padding: 0 8px; }
   .bar h1 { max-width: calc(50% - 100px); font-size: 12px; letter-spacing: 0; }

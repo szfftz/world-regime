@@ -1,25 +1,16 @@
 <template>
   <!-- 編年表分頁：像試算表——上面一列（國家）、左邊兩欄（年份、世界大事）凍結，其他照一般捲動；上面的工具列：顯示什麼、字級、縮放、操作模式 -->
   <div class="pane">
-    <!-- 工具列（Bootstrap 元件、Material Symbols 圖示）：國家、指標、方向、顏色、顯示設定、縮放、回到預設 -->
+    <!-- 工具列（Bootstrap 元件、Material Symbols 圖示）：國家、指標、看什麼、顏色、方向、顯示設定、縮放、回到預設 -->
     <ToolBar>
       <CountryPicker />
       <IndPicker v-show="!compact" :items="INDS" :on="indOn" />
-      <!-- 看什麼：領導人為主／政體為主／只看一種 -->
-      <DropMenu :label="LOOKS.find(([k]) => k === look)[1]" icon="layers" title="看什麼：領導人、政體誰當主體，或只看一種" :on="look !== LOOK_DEFAULT" :width="260">
-        <template #default="{ close }">
-          <div class="dm-list">
-            <button v-for="[k, l, t] in LOOKS" :key="k" type="button" class="dm-opt" :class="{ on: look === k }" :title="t" @click="look = k; close()">{{ l }}<small>{{ t.replace(/（預設）$/, '') }}</small></button>
-          </div>
-        </template>
-      </DropMenu>
+      <!-- 看什麼：領導人為主／政體為主／只看一種；顏色：左右色／政黨色（只看政體時沒有領導人的格子，不顯示） -->
+      <ChoiceMenu :items="LOOKS" :value="look" :def="LOOK_DEFAULT" icon="layers" title="看什麼：領導人、政體誰當主體，或只看一種" :width="280" @pick="(k) => (look = k)" />
+      <ChoiceMenu v-show="look !== 'regimeOnly'" :items="PAINTS" :value="paint" :def="PAINT_DEFAULT" icon="palette" title="領導人格子的顏色" :width="280" @pick="(k) => (paint = k)" />
       <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
       <div class="tb-grp" role="radiogroup" aria-label="方向">
         <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
-      </div>
-      <!-- 格子的顏色：左右光譜（左紅右藍）／黨的代表色 -->
-      <div class="tb-grp" role="radiogroup" aria-label="顏色">
-        <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: paint === k }" :aria-checked="paint === k" :title="tip" @click="paint = k">{{ l }}</button>
       </div>
       <!-- 顯示：比較少換的設定收在一個選單裡，每一組有標題 -->
       <DropMenu label="顯示" icon="tune" title="顯示設定：國家怎麼標、格子寫什麼、時間方向、字級">
@@ -98,7 +89,7 @@
           <span v-for="y in ticks" :key="y" class="year" :title="y" :style="{ top: `${yy(y - Y0) * py}px`, width: `${YEAR_W * f}px` }">’{{ String(y).slice(2) }}</span>
           <!-- 大事：日期＋名稱；擠在一起的往下排開，引線指回實際的時間 -->
           <svg v-if="EV_W" class="leads" :style="{ left: `${YEAR_W * f}px` }" width="12" height="1"><path v-for="e in events" :key="e.date + e.label" :class="e.kind" :d="`M1 ${e.p}L${9 * f} ${e.ly}`" /></svg>
-          <div v-for="e in (EV_W ? events : [])" :key="e.date + e.label" class="ev" :class="e.kind" :title="e.tip" :style="{ left: `${YEAR_W * f}px`, top: `${e.ly}px` }"><small>{{ ymd(e.date) }}</small>{{ e.label }}</div>
+          <div v-for="e in (EV_W ? events : [])" :key="e.date + e.label" class="ev" :class="e.kind" :title="e.tip" :style="{ left: `${YEAR_W * f}px`, top: `${e.ly}px`, maxWidth: `${EV_W * f - 2}px` }"><small>{{ ymd(e.date) }}</small>{{ e.label }}</div>
         </div>
         <!-- 格子：一格一人，點了開維基 -->
         <div class="body" :style="{ backgroundSize: hz ? `100% ${px}px` : `${px}px 100%` }">
@@ -142,13 +133,14 @@
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import ChoiceMenu from './ChoiceMenu.vue'
 import CountryPicker from './CountryPicker.vue'
 import DropMenu from './DropMenu.vue'
 import IndPicker from './IndPicker.vue'
 import TipCard from './TipCard.vue'
 import ToolBar from './ToolBar.vue'
 import { INDS, ROW_COLOR, ROW_LABEL, SOURCES, indValues, indicators, regimeNow, regimeRuns } from './indicators.js'
-import { LOOKS, LOOK_DEFAULT, NATIONS, NATION_DEFAULT, ORDERS, REV_DEFAULT, look, nation, picked, rev } from './mode.js'
+import { LOOKS, LOOK_DEFAULT, NATIONS, NATION_DEFAULT, ORDERS, PAINTS, PAINT_DEFAULT, REV_DEFAULT, look, nation, picked, rev } from './mode.js'
 import { LEAN_LABEL, colorOf, isLight, yr, ymd } from './parties.js'
 import { partyColor } from './partyColors.js'
 import { COUNTRIES, EVS, H, NOW, Y0, Y1, countryTip, countryUrl, cutsOf, endOf, flagOf, leaderSrc, partyLogo, photos, stripTip, termTags, termTip, termUrl, tipPos } from './shared.js'
@@ -172,8 +164,6 @@ const OPS = [[false, '捲動', '捲動模式：滾輪＝一般捲動（預設）
 const SHOW = [['time', '時間'], ['photo', '照片']]
 const CONTENTS = [['lead', '領導人', '格子上寫領導人'], ['party', '政黨', '格子上寫政黨（開「照片」時是黨徽）'], ['both', '一起', '格子上寫領導人，下面一行寫政黨（預設）']]
 const CONTENT_DEFAULT = 'both'
-const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右派藍（預設）'], ['party', '政黨色', '顏色＝黨的代表色']]
-const PAINT_DEFAULT = 'lean'
 // 方向：直向（預設）／水平
 const DIRS = [['v', '直向', '直向：國家一欄一欄、時間由上往下（預設）'], ['h', '水平', '水平：國家一列一列、時間由左往右；左邊列出各項民主／自由指標']]
 const DIR_DEFAULT = 'v'
@@ -345,8 +335,8 @@ function fitOf(b) {
   const w = hz.value ? b.h : px.value - 2, h = hz.value ? px.value - 2 : b.h // 格子的寬、高
   const inner = Math.max(0, w - PAD) // 折行時真正排字的寬
   const nameFont = `600 ${em}px ${family}`, tagFont = `500 ${em * 0.7}px ${family}`, partyEm = em * (both ? 0.82 : 0.92), partyFont = `${both ? 400 : 500} ${partyEm}px ${family}`
-  // 名字＋註記那一塊
-  let wrap = false, tags = [], nameH = 0
+  // 名字＋註記那一塊；textW＝字最寬的那一行（水平模式：連任的虛線要避開的寬）
+  let wrap = false, tags = [], nameH = 0, textW = 0
   if (!party) {
     const name = b.t.name, nameW = textWidth(name, nameFont)
     wrap = nameW > Math.max(0, w - 4)
@@ -360,6 +350,7 @@ function fitOf(b) {
       else x += tw
     }
     nameH = (lines + extra) * em * 1.2
+    textW = wrap || extra ? inner : x
     if (PAD + nameH + SLACK > h) return null
   }
   // 黨名那一塊
@@ -369,16 +360,20 @@ function fitOf(b) {
     partyH = lines * partyEm * 1.2
     partyOk = lines < 99 && PAD + nameH + partyH + SLACK <= h
     if (party && !partyOk) return null
+    if (partyOk) textW = Math.max(textW, Math.min(inner, textWidth(b.t.party || '—', partyFont)))
   }
+  // span＝字那一塊沿著時間那一邊佔多長（直向＝高、水平＝寬）：連任的虛線落在這裡面就不畫，免得穿過字
   const out = { wrap, tags, party: partyOk, d1: false, d2: false, dates: null }
-  if (!show.time) return out
+  const done = (hgt) => ((out.span = (hz.value ? PAD + textW : hgt) + 2), out)
+  if (!show.time) return done(PAD + nameH + (partyOk ? partyH : 0))
   // 日期：不折行，左邊留白之後還要放得進格子
   const used = PAD + nameH + (partyOk ? partyH : 0), line = em * 0.77 * 1.1, dateFont = `500 ${em * 0.77}px ${family}`
   const wide = (s) => dateTextWidth(s, dateFont) <= Math.max(0, w - 4)
   out.dates = dates(b.t)
   out.d1 = wide(out.dates[0]) && used + line + SLACK <= h
   out.d2 = out.d1 && wide(out.dates[1]) && used + 2 * line + SLACK <= h
-  return out
+  for (const [i, ok] of [[0, out.d1], [1, out.d2]]) if (ok) textW = Math.max(textW, dateTextWidth(out.dates[i], dateFont))
+  return done(used + (out.d2 ? 2 : out.d1 ? 1 : 0) * line)
 }
 // 政體：每一國 V-Dem 每年的分類，連續同一類合成一段（a、b＝離最早那一天幾年，跟任期的格子一樣）
 const regimes = computed(() => look.value === 'leadOnly' ? [] : cols.value.flatMap((c) => regimeRuns(c.key).map(([a, b, v]) => {
@@ -411,7 +406,9 @@ const shown = computed(() => {
     s.light = isLight(color) && !img // 淺色的格子字改深色；有照片時上面蓋著一層顏色，維持白字
     s.style = { ...place(s), ...bg(color, img, b.t.auth, logo) }
     s.fit = main ? fitOf(s) : null
+    // 連任的虛線：政體為主時不畫；落在字那一塊裡面的也不畫（離格子開頭的距離見 cutStyle）
     if (!main) s.cuts = []
+    else if (s.fit) s.cuts = s.cuts.filter((c) => (flip.value ? s.b - s.a - c : c) * py.value >= s.fit.span)
     return s
   })
 })

@@ -278,6 +278,68 @@
    "zhwiki": "安道爾首相",
    "terms": [
     {
+     "start": "1937-01-01",
+     "end": "1960-12-31",
+     "name": "凱拉特",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": false,
+     "mil": false,
+     "acting": false,
+     "office": "總理事長",
+     "note": "總委員會總理事長（Síndic General）：1982 年設政府首腦前的執政者；1937 年就任（確切日期不詳），任期最長的總理事長"
+    },
+    {
+     "start": "1960-12-31",
+     "end": "1966-12-31",
+     "name": "雷格·里博",
+     "en": "Julià Reig Ribó",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": false,
+     "mil": false,
+     "acting": false,
+     "office": "總理事長",
+     "note": "總理事長；推動社會保險與普選"
+    },
+    {
+     "start": "1966-12-31",
+     "end": "1972-12-31",
+     "name": "埃斯庫德",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": false,
+     "mil": false,
+     "acting": false,
+     "office": "總理事長",
+     "note": "總理事長"
+    },
+    {
+     "start": "1972-12-31",
+     "end": "1978-12-29",
+     "name": "雷格·里博",
+     "en": "Julià Reig Ribó",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": false,
+     "mil": false,
+     "acting": false,
+     "office": "總理事長",
+     "note": "總理事長（第二次）"
+    },
+    {
+     "start": "1978-12-29",
+     "end": "1982-01-08",
+     "name": "桑格拉",
+     "party": "無黨籍",
+     "lean": null,
+     "auth": false,
+     "mil": false,
+     "acting": false,
+     "office": "總理事長",
+     "note": "最後一位握有行政權的總理事長；1982-01-04 總委員會改選，政府首腦 1982-01-08 就職"
+    },
+    {
      "start": "1982-01-08",
      "end": "1984-05-21",
      "name": "里巴斯·雷格",

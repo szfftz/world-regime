@@ -13,19 +13,8 @@
       <div class="tb-grp" role="radiogroup" aria-label="地圖範圍">
         <button v-for="[k, l] in VIEWS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: view === k }" :aria-checked="view === k" :title="`地圖範圍：${l}`" @click="setView(k)">{{ l }}</button>
       </div>
-      <!-- 顏色：左右色／政黨色；指標地圖：用某一項民主／自由指標替國家著色（V-Dem 兩項跟著日期逐年變） -->
-      <div class="tb-grp" role="radiogroup" aria-label="顏色">
-        <button v-for="[k, l, tip] in PAINTS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: indSel == null && paint === k }" :aria-checked="indSel == null && paint === k" :title="tip" @click="paint = k; indSel = null">{{ l }}</button>
-      </div>
-      <DropMenu :label="indSel == null ? '指標地圖' : `${indInfo.label} ${indInfo.year}`" icon="monitoring" title="指標地圖：用民主／自由指標替國家著色" :on="indSel != null" :width="240">
-        <template #default="{ close }">
-          <div class="dm-list">
-            <button v-for="(o, i) in INDS" :key="i" type="button" class="dm-opt" :class="{ on: indSel === i }" @click="indSel = i; close()">{{ o.long ?? o.label }}<small>{{ SOURCES[o.src].short }} {{ o.yearly ? '逐年' : SOURCES[o.src].year }}</small></button>
-            <div class="dm-sep"></div>
-            <button type="button" class="dm-opt" :class="{ on: indSel == null }" @click="indSel = null; close()">關閉（用左右色／政黨色）</button>
-          </div>
-        </template>
-      </DropMenu>
+      <!-- 顏色（一個選單）：領導人的左右色／政黨色，或指標地圖＝用某一項民主／自由指標替國家著色（V-Dem 兩項跟著日期逐年變） -->
+      <ChoiceMenu :items="COLOR_ITEMS" :value="colorKey" :def="PAINT_DEFAULT" :label="indSel == null ? undefined : `${indInfo.label} ${indInfo.year}`" :icon="indSel == null ? 'palette' : 'monitoring'" title="國家的顏色：領導人的左右色、政黨色，或民主／自由指標" :width="300" @pick="pickColor" />
       <!-- 顯示：國家怎麼標、國家上寫什麼、照片、時間方向 -->
       <DropMenu label="顯示" icon="tune" title="顯示設定：國家怎麼標、國家上寫什麼、照片、時間方向">
         <div class="dm-row"><span>國家</span>
@@ -55,7 +44,7 @@
           <!-- 左右光譜的長條：那一年有領導人的國家的平均（左紅右藍），畫在年份欄裡 -->
           <svg class="drift" :style="{ left: `${YEAR_W - 6}px` }" width="5" :height="size.th"><rect v-for="d in drift" :key="d.y" x="0" :y="d.top" width="5" :height="d.h" :fill="d.color" /></svg>
           <svg v-if="EV_W" class="leads" :style="{ left: `${YEAR_W}px` }" width="12" height="1"><path v-for="e in events" :key="e.date + e.label" :class="e.kind" :d="`M1 ${e.p}L9 ${e.ly}`" /></svg>
-          <div v-for="e in (EV_W ? events : [])" :key="e.date + e.label" class="ev" :class="[e.kind, { past: e.date > date, at: e.date === date }]" :data-d="e.date" :title="`${e.tip}（點一下跳到這一天）`" :style="{ left: `${YEAR_W}px`, top: `${e.ly}px` }"><small>{{ ymd(e.date) }}</small>{{ e.label }}</div>
+          <div v-for="e in (EV_W ? events : [])" :key="e.date + e.label" class="ev" :class="[e.kind, { past: e.date > date, at: e.date === date }]" :data-d="e.date" :title="`${e.tip}（點一下跳到這一天）`" :style="{ left: `${YEAR_W}px`, top: `${e.ly}px`, maxWidth: `${EV_W - 2}px` }"><small>{{ ymd(e.date) }}</small>{{ e.label }}</div>
           <!-- 滑鼠移過去的預覽（點下去會選到這一天）、選到的那一天 -->
           <div v-if="ghost" class="phead ghost" :style="{ top: `${Math.min(size.th - 1, ghost.y)}px` }"><span>{{ compact ? ghost.label.slice(0, 3) : ghost.label }}</span></div>
           <div class="phead" :class="{ low: headY > size.th - 12, high: headY < 12 }" :style="{ top: `${Math.min(size.th - 1, headY)}px` }"><span>{{ compact ? `’${date.slice(2, 4)}` : ymd(date) }}</span></div>
@@ -188,12 +177,13 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import { geoBounds, geoContains, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import WORLD from 'world-atlas/countries-50m.json'
+import ChoiceMenu from './ChoiceMenu.vue'
 import CountryPicker from './CountryPicker.vue'
 import DropMenu from './DropMenu.vue'
 import TipCard from './TipCard.vue'
 import ToolBar from './ToolBar.vue'
 import { INDS, RAMP, SOURCES, VDEM_YEARS, indAt, indicators, regimeNow } from './indicators.js'
-import { NATIONS, ORDERS, picked, rev } from './mode.js'
+import { NATIONS, ORDERS, PAINTS, PAINT_DEFAULT, picked, rev } from './mode.js'
 import { COLOR, LEANS, SCORE, UNKNOWN, colorOf, yr, ymd } from './parties.js'
 import { partyColor } from './partyColors.js'
 import { BY_KEY, COUNTRIES, EVS, H, NOW as TODAY, Y0, Y1, countryUrl, endOf, flagOf, fromYr, partyLogo, photos, termTags, termTip, termUrl, tipPos } from './shared.js'
@@ -213,11 +203,18 @@ const content = ref('lead')
 const showLead = computed(() => content.value === 'lead' || content.value === 'both'), showParty = computed(() => content.value === 'party' || content.value === 'both')
 const show = reactive({ photo: false })
 // 國家的顏色：左右光譜／黨的代表色
-const PAINTS = [['lean', '左右色', '顏色＝左右光譜：左派紅、右派藍'], ['party', '政黨色', '顏色＝黨的代表色']]
-const paint = ref('lean')
+const paint = ref(PAINT_DEFAULT)
 const tint = (t) => (paint.value === 'party' ? partyColor(t.country, t.party, t.pcolor) : colorOf(t))
 // ── 指標地圖：indSel＝indicators.js 的 INDS 第幾項（null＝關掉，用左右色／政黨色）；色階低＝褐、高＝綠
 const indSel = ref(null)
+// 顏色選單：領導人兩種、指標地圖每一項（值寫成 ind0、ind1…）
+const COLOR_ITEMS = [{ head: '領導人' }, ...PAINTS, { head: '指標地圖' },
+  ...INDS.map((o, i) => [`ind${i}`, o.long ?? o.label, `${SOURCES[o.src].by.replace(/（.*）|，.*$/, '')}・${o.yearly ? '跟著日期逐年變' : `${SOURCES[o.src].year} 年`}`])]
+const colorKey = computed(() => (indSel.value == null ? paint.value : `ind${indSel.value}`))
+function pickColor(k) {
+  if (k.startsWith('ind')) indSel.value = +k.slice(3)
+  else paint.value = k, indSel.value = null
+}
 // V-Dem 兩項用地圖那一天的年份（超出資料的範圍：用最早／最晚那一年）；其他只有最新一年
 const indYear = computed(() => Math.min(VDEM_YEARS[1], Math.max(VDEM_YEARS[0], +date.value.slice(0, 4))))
 const indVal = (key, i = indSel.value) => indAt(key, i, indYear.value)

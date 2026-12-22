@@ -23,6 +23,13 @@ export const LOOKS = [
   ['leadOnly', '只看領導人', '只畫歷任領導人'], ['regimeOnly', '只看政體', '只畫 V-Dem 每年的政體'],
 ]
 export const LOOK_DEFAULT = 'lead'
+
+// 格子（國家）的顏色：左右色／政黨色（編年表、地圖共用）
+export const PAINTS = [
+  ['lean', '左右色', '照左右光譜：紅＝左派、藍＝右派，越深越極端；灰＝中間，黃＝無左右（君主、看守、軍人過渡等）'],
+  ['party', '政黨色', '照黨的代表色（英文維基百科 Module:Political party）；同一個黨永遠同一個顏色'],
+]
+export const PAINT_DEFAULT = 'lean'
 const lookQ = new URLSearchParams(location.search).get('look')
 export const look = ref(LOOKS.some(([k]) => k === lookQ) ? lookQ : LOOK_DEFAULT)
 
