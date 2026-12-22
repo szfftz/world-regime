@@ -1,5 +1,5 @@
-// 編年表欄窄時用的國名簡稱：全名放得下就用全名，放不下才換成這裡的簡稱（兩三個字，欄寬 50px 也放得下）
-// 沒列的國家全名本來就短，不用簡稱
+// 編年表的字放不放得下：量字寬、算折成幾行；欄窄時用的國名簡稱。
+// 國名簡稱：全名放得下就用全名，放不下才換成這裡的簡稱（兩三個字，欄寬 50px 也放得下）；沒列的國家全名本來就短，不用簡稱
 export const SHORT = {
   sa: '沙烏地', ae: '阿聯',
   dz: '阿爾及', mr: '茅利塔', cd: '剛果金', cg: '剛果布', gq: '赤幾', cf: '中非', st: '聖多美', bf: '布吉納', gw: '幾比索', mg: '馬達',
@@ -8,12 +8,30 @@ export const SHORT = {
   pg: '巴紐', sb: '索羅門', mh: '馬紹爾', fm: '密克',
 }
 
+// 量過的記起來（字型 → 字 → 寬）：同一個字級下，名字、黨名、日期每次重排都會再量一次。
+// 縮放的動畫每一格字級都不一樣：字型的種類多了就整個清掉重來，不會一直長大
+const widths = new Map()
+function cached(font, text, measure) {
+  let of = widths.get(font)
+  if (!of) {
+    if (widths.size >= 24) widths.clear()
+    widths.set(font, (of = new Map()))
+  }
+  let w = of.get(text)
+  if (w === undefined) of.set(text, (w = measure()))
+  return w
+}
+// 網頁字型載好後字寬會變：量過的作廢
+export const clearTextCache = () => widths.clear()
+
 let ctx
 // 量一段字有多寬（跟畫面上同一套字型）
 export function textWidth(text, font) {
-  ctx ??= document.createElement('canvas').getContext('2d')
-  ctx.font = font
-  return ctx.measureText(text).width
+  return cached(font, text, () => {
+    ctx ??= document.createElement('canvas').getContext('2d')
+    ctx.font = font
+    return ctx.measureText(text).width
+  })
 }
 
 // 全名放得進 width 就用全名，不然用簡稱
@@ -64,16 +82,18 @@ export function breakParts(text) {
 let dateEl
 // 日期用 tabular-nums，比 canvas 量到的寬；照畫面上的寫法量
 export function dateTextWidth(text, font) {
-  dateEl ??= document.createElement('span')
-  if (!dateEl.isConnected) {
-    dateEl.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;font-weight:500'
-    document.body.appendChild(dateEl)
-  }
-  dateEl.style.font = font
-  dateEl.style.letterSpacing = '-0.03em'
-  dateEl.style.fontVariantNumeric = 'tabular-nums'
-  dateEl.textContent = text
-  return dateEl.getBoundingClientRect().width
+  return cached(`date|${font}`, text, () => {
+    dateEl ??= document.createElement('span')
+    if (!dateEl.isConnected) {
+      dateEl.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap'
+      document.body.appendChild(dateEl)
+    }
+    dateEl.style.font = font // font 這個簡寫會把 font-variant 重設，後面兩行要每次再設
+    dateEl.style.letterSpacing = '-0.03em'
+    dateEl.style.fontVariantNumeric = 'tabular-nums'
+    dateEl.textContent = text
+    return dateEl.getBoundingClientRect().width
+  })
 }
 
 // 一段字折成幾行；一個字都比 inner 寬就回 99，代表放不進去

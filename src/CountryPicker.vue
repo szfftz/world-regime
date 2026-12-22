@@ -22,41 +22,38 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { menuId, openMenu, picked, setPicked } from './mode.js'
-import { COUNTRIES, flagOf, hasElections, regimeNow } from './shared.js'
+import { computed, ref } from 'vue'
+import { hasElections, regimeNow } from './indicators.js'
+import { useMenu } from './menu.js'
+import { picked, setPicked } from './mode.js'
+import { BY_KEY, COUNTRIES, flagOf } from './shared.js'
 
 const ALL = COUNTRIES
-const has = (keys) => keys.filter((k) => ALL.some((c) => c.key === k))
+const has = (keys) => keys.split(' ').filter((k) => BY_KEY[k])
 // 常用組合（只留資料裡有的國家）
 const PRESETS = [
   ['全部', ALL.map((c) => c.key)],
   ['清除', []],
-  // 目前民主／威權（V-Dem 最新一年；沒評的用 EIU、自由之家，見 shared.js 的 regimeNow）
+  // 目前民主／威權（V-Dem 最新一年；沒評的用 EIU、自由之家，見 indicators.js 的 regimeNow）
   ['民主', ALL.filter((c) => regimeNow(c.key)?.demo === true).map((c) => c.key)],
   ['威權', ALL.filter((c) => regimeNow(c.key)?.demo === false).map((c) => c.key)],
-  // 有沒有多黨選舉（V-Dem：封閉威權＝沒有；見 shared.js 的 hasElections）
+  // 有沒有多黨選舉（V-Dem：封閉威權＝沒有；見 indicators.js 的 hasElections）
   ['有民主選舉', ALL.filter((c) => hasElections(c.key) === true).map((c) => c.key), '有多黨選舉：V-Dem 選舉威權、選舉民主、自由民主（V-Dem 沒評的看自由之家）'],
   ['無民主選舉', ALL.filter((c) => hasElections(c.key) === false).map((c) => c.key), '沒有多黨選舉：V-Dem 封閉威權（一黨專政、君主專制、軍政府）'],
-  ['重要', has('cn tw us jp ca de fr kr gb it es se br sg my id in ru mx ph ua pl au nz'.split(' '))],
-  ['G7', has('us ca gb fr de it jp'.split(' '))],
-  ['G20', has('ar au br ca cn fr de in id it jp kr mx ru sa za tr gb us'.split(' '))],
-  ['歐盟', has('at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se'.split(' '))],
-  ['北約', has('al be bg ca hr cz dk ee fi fr de gr hu is it lv lt lu me nl mk no pl pt ro sk si es se tr gb us'.split(' '))],
-  ['東協', has('bn kh id la my mm ph sg th vn tl'.split(' '))],
+  ['重要', has('cn tw us jp ca de fr kr gb it es se br sg my id in ru mx ph ua pl au nz')],
+  ['G7', has('us ca gb fr de it jp')],
+  ['G20', has('ar au br ca cn fr de in id it jp kr mx ru sa za tr gb us')],
+  ['歐盟', has('at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se')],
+  ['北約', has('al be bg ca hr cz dk ee fi fr de gr hu is it lv lt lu me nl mk no pl pt ro sk si es se tr gb us')],
+  ['東協', has('bn kh id la my mm ph sg th vn tl')],
 ]
 const same = (keys) => keys.length === picked.value.size && keys.every((k) => picked.value.has(k))
-const open = ref(false), q = ref(''), btn = ref(null), pos = ref({})
-// 工具列會把超出的部分切掉（overflow: hidden）：選單用 fixed，位置照按鈕算，不超出畫面
-const me = menuId()
-watch(openMenu, (v) => v !== me && (open.value = false)) // 一次只開一個選單
-function toggleOpen() {
-  open.value = !open.value
-  if (!open.value) return
-  openMenu.value = me
-  const r = btn.value.getBoundingClientRect(), w = Math.min(420, innerWidth - 24)
-  pos.value = { left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px`, maxHeight: `min(620px, calc(100dvh - ${Math.round(r.bottom + 20)}px))` }
-}
+const q = ref(''), btn = ref(null)
+// 開關、位置見 menu.js（跟其他下拉選單一樣：一次只開一個，點外面、按 Esc 關掉）
+const { open, pos, toggle: toggleOpen } = useMenu(btn, (r) => {
+  const w = Math.min(420, innerWidth - 24)
+  return { left: `${Math.max(12, Math.min(r.left, innerWidth - w - 12))}px`, top: `${r.bottom + 8}px`, maxHeight: `min(620px, calc(100dvh - ${Math.round(r.bottom + 20)}px))` }
+})
 const groups = computed(() => {
   const out = []
   for (const c of ALL) {
@@ -77,24 +74,16 @@ function toggleGroup(g, on) {
   for (const c of g.list) on ? s.add(c.key) : s.delete(c.key)
   setPicked([...s])
 }
-// 點選單外面＝關掉
-const close = () => (open.value = false)
-// 轉向、改視窗寬：位置不對了，關掉（只看寬：搜尋時手機鍵盤跳出來只會變矮，不能關）
-let vw = innerWidth
-const onResize = () => { if (innerWidth !== vw) vw = innerWidth, close() }
-onMounted(() => { document.addEventListener('click', close); window.addEventListener('resize', onResize) })
-onBeforeUnmount(() => { document.removeEventListener('click', close); window.removeEventListener('resize', onResize) })
 </script>
 
 <style scoped>
 .cp { position: relative; }
 .cp-pop { position: fixed; z-index: 30; display: flex; flex-direction: column; gap: 8px; width: min(420px, calc(100vw - 24px)); padding: var(--card-pad); color: var(--text); font-size: 12px; }
-.cp-presets { display: flex; flex-wrap: wrap; gap: 4px; }
+.cp-presets { flex: none; display: flex; flex-wrap: wrap; gap: 4px; }
 .caret { margin: 0 -4px 0 -2px; font-size: 18px !important; opacity: 0.7; }
 /* 常用組合：一顆一顆膠囊，細框（跟按鈕組的框一樣） */
 .chip { border: 1px solid var(--tb-line) !important; }
 .cp-q { flex: none; }
-.cp-presets { flex: none; }
 .cp-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
 .cp-region { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; font-weight: 700; }
 .cp-region small { color: var(--dim); font-weight: 500; }

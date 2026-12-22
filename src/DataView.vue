@@ -23,7 +23,7 @@
       <table class="dtable">
         <thead>
           <tr>
-            <th v-for="[k, l, t, sub] in COLS" :key="k" :class="{ on: sort.k === k, num: NUM.has(k), opt: OPT.has(k), cname: k === 'name' }" :title="`${t}\n點一下排序；再點反過來；第三次回到照地區排`" @click="sortBy(k)"><b>{{ l }}<i class="arr">{{ sort.k === k ? (sort.desc ? '▼' : '▲') : '' }}</i></b><small>{{ sub || '&nbsp;' }}</small></th>
+            <th v-for="[k, l, t, sub] in COLS" :key="k" :class="{ on: sort.k === k, num: NUM.has(k), opt: OPT.has(k), cname: k === 'name' }" :title="`${t}\n點一下排序；再點反過來；第三次回到照地區排`" @click="sortBy(k)"><b>{{ l }}<i class="arr">{{ sort.k === k ? (sort.desc ? '▼' : '▲') : '' }}</i></b><small>{{ sub || '\u00a0' }}</small></th>
           </tr>
         </thead>
         <tbody>
@@ -35,7 +35,7 @@
               <td class="num opt">{{ r.n }}</td>
               <td class="src"><a :href="r.src.url" target="_blank" rel="noopener" :title="r.src.title">{{ r.src.title }}</a><a v-if="r.src.en" class="en" :href="r.src.enUrl" target="_blank" rel="noopener" :title="`英文維基：${r.src.en}`">EN</a></td>
               <td class="opt ctr"><a v-if="r.src.file" :href="`${REPO}/blob/main/data/verify/${r.src.file}.md`" target="_blank" rel="noopener" :title="`查核紀錄：data/verify/${r.src.file}.md`">查核</a></td>
-              <td v-for="(x, i) in r.ind" :key="i" class="ind" :class="CLS[x[1]]" :title="x[2]">{{ x[1] ?? '—' }}</td>
+              <td v-for="(x, i) in r.ind" :key="i" class="ind" :class="x.cls" :title="x.tip">{{ x.text ?? '—' }}</td>
             </tr>
           </template>
         </tbody>
@@ -47,17 +47,17 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
 import ToolBar from './ToolBar.vue'
-import { COUNTRIES, SOURCES, countryUrl, flagOf, indValues, indicators, leaderSrc, regimeNow } from './shared.js'
+import { COUNTRIES, countryUrl, flagOf, leaderSrc } from './shared.js'
+import { INDS, SOURCES, indValues, indicators, regimeNow } from './indicators.js'
 
 const REPO = 'https://github.com/szfftz/world-regime'
-// [欄, 名稱, 說明, 第二行小字（來源）]
+// [欄, 名稱, 說明, 第二行小字（來源）]；後面接各項指標（欄＝indicators.js 的 INDS 第幾項）
 const COLS = [
   ['name', '國家', '國名：點了開維基百科；後面是目前民主／威權', '目前民主／威權'], ['office', '畫的職位', '這一國畫的是哪一個職位（實際掌權者）'], ['n', '任數', '1945 年起的任期數（同一人連任算一次）'],
   ['src', '歷任資料出處', '職位的維基百科條目（中文；EN＝英文）', '維基百科'], ['file', '查核', '獨立查核的紀錄檔', 'GitHub'],
-  [0, '政體', 'V-Dem 政體分類，最新一年', 'V-Dem'], [1, '自由民主', 'V-Dem 自由民主指數（0–1）', 'V-Dem'], [2, '民主指數', 'EIU 民主指數 2025（0–10）', 'EIU'], [3, '自由度', '自由之家 2026（0–100）', '自由之家'], [4, '新聞自由', '無國界記者 2026（名次）', '無國界記者'], [5, '經濟自由', '傳統基金會 2026（0–100）', '傳統基金會'],
+  ...INDS.map((x, i) => [i, x.label, x.yearly ? x.title : `${x.title}，${SOURCES[x.src].year}`, SOURCES[x.src].short]),
 ]
-const CLS = { 封閉威權: 'auto2', 選舉威權: 'auto1', 選舉民主: 'demo1', 自由民主: 'demo2' } // 政體的字色（跟編年表一樣）
-const NUM = new Set(['n', 0, 1, 2, 3, 4, 5])
+const NUM = new Set(['n', ...INDS.keys()]) // 數字的欄：靠右、第一次點由高到低
 const OPT = new Set(['office', 'n', 'file']) // 手機版面不顯示的欄
 const ZH = new Intl.Collator('zh-Hant-TW-u-co-stroke')
 const ALL = COUNTRIES.map((c, i) => ({ key: c.key, c, i, n: c.runs.length, src: leaderSrc(c.key), reg: regimeNow(c.key), ind: indicators(c.key), val: indValues(c.key) }))

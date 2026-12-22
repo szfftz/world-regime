@@ -18,16 +18,17 @@ export function yr(d) {
   const [y, m, dd] = d.split('-').map(Number)
   return y + (Date.UTC(y, m - 1, dd) - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1))
 }
-// 日期的寫法：年份省掉 19／20，寫成 ’51.02.01；現任寫「現任」
-export const ymd = (d, asOf) => (d === asOf ? '現任' : (/^(19|20)/.test(d) ? `’${d.slice(2)}` : d).replaceAll('-', '.'))
+// 日期的寫法：年份省掉 19／20，寫成 ’51.02.01
+export const ymd = (d) => (/^(19|20)/.test(d) ? `’${d.slice(2)}` : d).replaceAll('-', '.')
 
 // 沒有左右之分、無法歸類（看守、技術官僚、無意識形態的軍人過渡政權、占領當局等）：黃色，不硬給左右
 export const UNKNOWN = '#d9a400'
 export const colorOf = (t) => COLOR[t.lean] ?? UNKNOWN
 // 格子上名字旁邊的註記：軍政府、非民主、代理
 export const tagsOf = (t) => [t.mil ? '軍政府' : t.auth && '威權', t.acting && '代理'].filter(Boolean)
-// 同一人連任才合成一格：同一個人、同樣的光譜和註記、日期相接
-export const sameRun = (a, b) => a.name === b.name && a.end === b.start && a.lean === b.lean && !!a.auth === !!b.auth && !!a.mil === !!b.mil && !!a.acting === !!b.acting && (a.office ?? '') === (b.office ?? '')
+// 同一人連任才合成一格：同一個人、同一個黨、同樣的光譜和註記、同一個職位、日期相接（data/SPEC.md）。
+// 任內換黨的（資料裡分成兩筆）不合：後半段要畫新的黨名、黨色
+export const sameRun = (a, b) => a.name === b.name && a.end === b.start && (a.party ?? '') === (b.party ?? '') && a.lean === b.lean && !!a.auth === !!b.auth && !!a.mil === !!b.mil && !!a.acting === !!b.acting && (a.office ?? '') === (b.office ?? '')
 // 顏色淺（例：中間的偏白色、黃色的黨色）：格子上的字改成深色
 export const isLight = (hex) => {
   if (!/^#[0-9a-f]{6}$/i.test(hex ?? '')) return false

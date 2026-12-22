@@ -15,7 +15,7 @@
 
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { menuId, openMenu } from './mode.js'
+import { menuId, openMenu } from './menu.js'
 
 const bar = ref(null), ctl = ref(null), more = ref(null), pop = ref(null)
 const hidden = ref(0) // 收進選單的有幾組

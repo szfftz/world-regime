@@ -1,33 +1,29 @@
 <template>
   <!-- 資訊卡：照片（維基百科條目的主圖，有才放）、名字、註記、生卒、黨籍、任期。
-       滑鼠：跟著游標的浮動卡；觸控（tip.sheet）：點一下格子／縣市，從畫面下面出來的一張卡，裡面有開維基的按鈕 -->
-  <div v-if="tip" class="tipcard kcard" :class="{ sheet: tip.sheet, pin: tip.pin }" ref="el" :style="tip.sheet ? null : { ...tip.pos, transform: `translate(${shift.x}px, ${shift.y}px)` }" @pointerdown.stop @click.stop>
+       滑過：跟著游標的浮動卡；點一下（tip.pin）：固定在點的地方旁邊，可以點裡面開維基的按鈕、關閉鈕（手機、電腦一樣） -->
+  <div v-if="tip" ref="el" class="tipcard kcard" :class="{ pin: tip.pin }" :style="{ ...tip.pos, transform: `translate(${shift.x}px, ${shift.y}px)` }" @pointerdown.stop @click.stop>
     <img v-if="tip.photo" class="tc-photo" :src="tip.photo" alt="" />
     <div class="tc-body">
       <div class="tc-name kcard-title">{{ tip.name }}<span v-for="g in tip.tags" :key="g" class="badge">{{ g }}</span></div>
-      <!-- plain＝只有名字和連結的卡（縣市）；其他是人的卡：生卒、黨籍、任期 -->
+      <!-- plain＝國家、政體細線的卡（名字＋一行說明）；其他是人的卡：生卒、黨籍、任期 -->
       <div v-if="tip.plain" class="tc-row tc-unit">{{ tip.unit }}</div>
       <!-- 國家的卡：各項民主／自由指標，最後一行是出處 -->
       <template v-if="tip.rows">
         <div v-for="r in tip.rows" :key="r" class="tc-row tc-ind">{{ r }}</div>
         <div class="tc-row tc-dim tc-src">{{ tip.src }}</div>
       </template>
-      <template v-else>
+      <template v-else-if="!tip.plain">
         <div v-if="tip.life" class="tc-row tc-life">{{ tip.life }}</div>
         <div class="tc-row tc-party"><img v-if="tip.plogo" class="tc-logo" :src="tip.plogo" alt="" /><i class="dot" :style="{ background: tip.pcolor }"></i>{{ tip.party }}</div>
         <div class="tc-row"><i class="dot" :style="{ background: tip.color }"></i>{{ tip.lean }}</div>
         <div class="tc-row tc-unit">{{ tip.unit }}</div>
-        <!-- 當選、還沒就職的：當選日、就職日 -->
-        <div v-if="tip.elect" class="tc-row tc-date">{{ tip.elect }}</div>
-        <template v-else>
-          <div class="tc-row tc-date">{{ tip.from }} – {{ tip.to }}</div>
-          <div class="tc-row tc-dim">在任 {{ tip.dur }}<template v-if="tip.terms > 1">・連任，共 {{ tip.terms }} 任</template></div>
-        </template>
+        <div class="tc-row tc-date">{{ tip.from }} – {{ tip.to }}</div>
+        <div class="tc-row tc-dim">在任 {{ tip.dur }}<template v-if="tip.terms > 1">・連任，共 {{ tip.terms }} 任</template></div>
       </template>
       <div v-if="tip.note" class="tc-row tc-dim">{{ tip.note }}</div>
-      <a v-if="tip.sheet || tip.pin" class="btn btn-sm btn-tb active tc-open" :href="tip.url" target="_blank" rel="noopener"><span class="material-symbols-outlined">open_in_new</span>維基百科</a>
+      <a v-if="tip.pin" class="btn btn-sm btn-tb active tc-open" :href="tip.url" target="_blank" rel="noopener"><span class="material-symbols-outlined">open_in_new</span>維基百科</a>
     </div>
-    <button v-if="tip.sheet || tip.pin" type="button" class="btn btn-sm btn-tb tc-close" aria-label="關閉" @click="$emit('close')"><span class="material-symbols-outlined">close</span></button>
+    <button v-if="tip.pin" type="button" class="btn btn-sm btn-tb tc-close" aria-label="關閉" @click="$emit('close')"><span class="material-symbols-outlined">close</span></button>
   </div>
 </template>
 
@@ -42,7 +38,7 @@ defineEmits(['close'])
 const el = ref(null), shift = reactive({ x: 0, y: 0 })
 const M = 8
 watch(() => props.tip, async (t) => {
-  if (!t || t.sheet) return
+  if (!t) return
   await nextTick()
   if (!el.value) return
   const r = el.value.getBoundingClientRect(), x = r.left - shift.x, y = r.top - shift.y // 沒推過的位置
@@ -69,16 +65,8 @@ watch(() => props.tip, async (t) => {
 .tc-dim { color: var(--dim); white-space: normal; }
 .tc-ind { white-space: normal; font-variant-numeric: tabular-nums; }
 .tc-src { margin-top: 4px; font-size: 11px; }
-/* 點了固定住的卡（滑鼠）：可以點裡面的連結 */
-.tipcard.pin { overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; max-width: min(340px, calc(100vw - 16px)); }
-.tipcard.pin .tc-open { --bs-btn-padding-y: 4px; --bs-btn-padding-x: 10px; --bs-btn-font-size: 12px; margin-top: 8px; }
-/* 觸控：畫面下面的一張卡 */
-.tipcard.sheet { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-width: none; padding: 14px; font-size: 13px; pointer-events: auto; animation: up 0.18s ease-out; }
-.tipcard.sheet .tc-photo { width: 84px; height: 112px; }
-.tipcard.sheet .tc-body { flex: 1; }
-.tc-open { margin-top: 10px; --bs-btn-padding-y: 7px; --bs-btn-padding-x: 12px; --bs-btn-font-size: 13px; }
-/* 關閉鈕固定在卡片右上角（內容多寡都不會把它擠到下面） */
-.tipcard.sheet, .tipcard.pin { padding-right: 46px; }
+/* 點了固定住的卡：可以點裡面的連結；關閉鈕固定在卡片右上角（內容多寡都不會把它擠到下面） */
+.tipcard.pin { overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; max-width: min(340px, calc(100vw - 16px)); padding-right: 46px; }
+.tc-open { --bs-btn-padding-y: 4px; --bs-btn-padding-x: 10px; --bs-btn-font-size: 12px; margin-top: 8px; }
 .tc-close { position: absolute; right: 8px; top: 8px; --bs-btn-padding-y: 6px; --bs-btn-padding-x: 6px; }
-@keyframes up { from { transform: translateY(16px); opacity: 0; } }
 </style>

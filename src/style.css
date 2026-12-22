@@ -17,14 +17,8 @@
   /* 工具列（照 Google 試算表深色模式）：膠囊的底、字、滑過的底、開著的底和字 */
   --tb-bg: #2a2d31; --tb-text: #e3e3e3; --tb-hover: rgba(232, 234, 237, 0.1); --tb-on: #004a77; --tb-on-hover: #005a8f; --tb-on-text: #c2e7ff; --tb-off: #6f7377; --tb-line: rgba(232, 234, 237, 0.2);
   --btn: #3a3a3c; /* 工具列按鈕 */
-  --btn-on: #636366;
-  --btn-on-text: #fff;
-  --btn-off: #303032;
-  --btn-off-text: #5a5a5e;
   --track: #48484a; /* 滑桿的軌道 */
   --lift: 0 8px 22px rgba(0, 0, 0, 0.6); /* 滑過時浮起來的陰影 */
-  --well: rgba(0, 0, 0, 0.35); /* 凹下去的小框（地圖的日期） */
-  --well-edge: rgba(0, 0, 0, 0.5);
   --map-glow: #1a1a1c; /* 地圖的海 */
   --vacant-land: #2e2e31; /* 地圖：不在資料裡的國家 */
   --grid: rgba(255, 255, 255, 0.09); /* 格線 */
@@ -36,7 +30,6 @@
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.45);
   --card-blur: blur(14px) saturate(1.2);
   --card-pad: 12px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   /* 數字（和英文）用 Overpass；中文用 Apple 的中文字體蘋方（PingFang TC，Apple 裝置內建）；沒有蘋方的裝置（Windows、Android）落到 Noto Sans TC */
   --font: 'Overpass', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   font-family: var(--font);
@@ -69,18 +62,11 @@
   --card-bg: rgba(255, 255, 255, 0.85);
   --card-line: rgba(0, 0, 0, 0.08);
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 24px rgba(0, 0, 0, 0.12);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   /* 工具列（照 Google 試算表淺色模式） */
   --tb-bg: #f0f4f9; --tb-text: #444746; --tb-hover: rgba(68, 71, 70, 0.08); --tb-on: #d3e3fd; --tb-on-hover: #c2d7f8; --tb-on-text: #041e49; --tb-off: #b4b8bd; --tb-line: rgba(68, 71, 70, 0.28);
   --btn: #e5e5ea;
-  --btn-on: #1c1c1e;
-  --btn-on-text: #fff;
-  --btn-off: #ececf0;
-  --btn-off-text: #b0b0b5;
   --track: #d1d1d6;
   --lift: 0 8px 22px rgba(0, 0, 0, 0.22);
-  --well: rgba(0, 0, 0, 0.06);
-  --well-edge: rgba(0, 0, 0, 0.12);
   --map-glow: #ffffff;
   --vacant-land: #ececef;
   color-scheme: light;
@@ -104,17 +90,14 @@ a { color: inherit; text-decoration: none; }
 
 /* Bootstrap 元件：小一號，選到的＝白 */
 .btn-sm, .btn-group-sm > .btn { --bs-btn-padding-y: 1px; --bs-btn-padding-x: 7px; --bs-btn-font-size: 12px; --bs-btn-border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-weight: 500; }
-.btn-outline-secondary { --bs-btn-color: var(--muted); --bs-btn-border-color: var(--line); --bs-btn-hover-bg: rgba(var(--fg), 0.07); --bs-btn-hover-border-color: var(--muted); --bs-btn-hover-color: var(--text); --bs-btn-active-bg: var(--accent); --bs-btn-active-border-color: var(--accent); --bs-btn-active-color: var(--bg); --bs-btn-disabled-color: var(--dim); --bs-btn-disabled-border-color: var(--line); }
-/* 工具列的按鈕：扁平（沒有框），滑鼠移上去才有底色，開著的＝亮灰底、白字 */
-.btn-tb { --bs-btn-padding-y: 2px; --bs-btn-padding-x: 10px; --bs-btn-border-radius: 999px; --bs-btn-font-size: 13px; min-height: 30px; --bs-btn-color: var(--muted); --bs-btn-bg: transparent; --bs-btn-border-color: transparent; --bs-btn-hover-color: var(--text); --bs-btn-hover-bg: rgba(var(--fg), 0.07); --bs-btn-hover-border-color: transparent; --bs-btn-active-color: var(--btn-on-text); --bs-btn-active-bg: var(--accent-soft); --bs-btn-active-border-color: transparent; --bs-btn-disabled-color: var(--btn-off-text); --bs-btn-disabled-border-color: transparent; transition: background-color 0.15s, color 0.15s; }
 .btn-tb .material-symbols-outlined { font-size: 20px; }
 /* 工具列按鈕的樣子照 Google 試算表／簡報：平常沒有底色（只有圖示、字）；滑鼠移上去出現一層淡淡的膠囊底；
    開著的＝Google 的淡藍膠囊（深色模式是深藍底、淺藍字）；不能按的字變淡。不放大、沒有陰影 */
-.btn-tb { --bs-btn-border-radius: 999px; --bs-btn-border-width: 0; --bs-btn-color: var(--tb-text); --bs-btn-bg: transparent; --bs-btn-hover-color: var(--tb-text); --bs-btn-hover-bg: var(--tb-hover); --bs-btn-active-color: var(--tb-on-text); --bs-btn-active-bg: var(--tb-on); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-color: var(--tb-off); font-weight: 500; transition: background-color 0.15s, color 0.15s; }
+.btn-tb { --bs-btn-padding-y: 2px; --bs-btn-padding-x: 10px; --bs-btn-font-size: 13px; --bs-btn-border-radius: 999px; --bs-btn-border-width: 0; min-height: 30px; --bs-btn-color: var(--tb-text); --bs-btn-bg: transparent; --bs-btn-hover-color: var(--tb-text); --bs-btn-hover-bg: var(--tb-hover); --bs-btn-active-color: var(--tb-on-text); --bs-btn-active-bg: var(--tb-on); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-color: var(--tb-off); font-weight: 500; transition: background-color 0.15s, color 0.15s; }
 .btn-tb.active:hover { background-color: var(--tb-on-hover); }
 .btn-tb:disabled { opacity: 1; }
 /* 只有一個圖示的按鈕（不在一組裡面的：更多、日夜切換…）＝正圓形 */
-.btn-tb.round, .ctl > .btn-tb:has(> .material-symbols-outlined:only-child), .bar .btn-tb:has(> .material-symbols-outlined:only-child) { width: 32px; height: 32px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
+.ctl > .btn-tb:has(> .material-symbols-outlined:only-child), .bar .btn-tb:has(> .material-symbols-outlined:only-child) { width: 32px; height: 32px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
 /* 手機版面把字藏起來、只剩圖示的（回到預設）：也是圓的 */
 @media (max-width: 720px) { .ctl > .btn-tb:has(> .lbl) { width: 32px; height: 32px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; } }
 .btn:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -137,7 +120,6 @@ a { color: inherit; text-decoration: none; }
 .tb-grp > * { align-self: center; }
 .tb-grp > .btn-tb { align-self: stretch; --bs-btn-border-radius: 0; border-radius: 0; }
 .tb-grp > .btn-tb + .btn-tb { box-shadow: inset 1px 0 0 var(--tb-line); }
-.ctl .vr { display: none; } /* 一組一組已經有框，中間不用再畫直線 */
 .ctl .form-range { width: 96px; margin: 0 4px; }
 .pct { min-width: 40px; padding-right: 4px; color: var(--tb-text); text-align: right; font-variant-numeric: tabular-nums; }
 /* 手機版面：有圖示的按鈕只留圖示 */
@@ -149,10 +131,8 @@ a { color: inherit; text-decoration: none; }
 /* ── 編年表的樣子（地圖分頁左邊的時間軸也用）：欄名、年份、大事、格子 */
 .head { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-right: 1px solid var(--grid); text-align: center; font-size: 1.09em; line-height: 1.2; white-space: nowrap; }
 .head b { font-weight: 600; letter-spacing: 0.02em; }
-.head .subs { display: flex; color: var(--dim); font-size: 0.83em; }
-.head .subs span { flex: 1; }
-.heads .head b, .heads .subs span { cursor: pointer; }
-.heads .head b:hover, .heads .subs span:hover { color: var(--accent); }
+.heads .head b { cursor: pointer; }
+.heads .head b:hover { color: var(--accent); }
 .year { position: absolute; left: 0; transform: translateY(-50%); color: var(--muted); font-size: 0.91em; text-align: center; font-variant-numeric: tabular-nums; }
 .leads { position: absolute; top: 0; overflow: visible; }
 .leads path { fill: none; stroke: var(--ev); opacity: 0.6; stroke-width: 1; }
@@ -171,10 +151,10 @@ a { color: inherit; text-decoration: none; }
 .blk b.wrap { white-space: normal; overflow-wrap: anywhere; } /* 名字比格子寬才折行，不超出格子 */
 .blk small { display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; opacity: 0.92; font-size: 0.77em; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .blk .cut { position: absolute; left: 0; right: 0; border-top: 1px dashed #fff; opacity: 0.3; } /* 連任的交界 */
+.hz .blk .cut { top: 0; bottom: 0; right: auto; border-top: 0; border-left: 1px dashed #fff; } /* 水平模式：時間是橫的，交界＝直線 */
 .blk.noted { background-image: repeating-linear-gradient(135deg, rgba(var(--shade), 0.4) 0 2px, transparent 2px 6px); } /* 非民選：黨色＋斜線 */
 .blk em { display: inline-block; max-width: 100%; margin-left: 1px; padding: 0 1px; vertical-align: 0.1em; border-radius: 2px; background: rgba(var(--shade), 0.75); font-style: normal; font-size: 0.7em; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; } /* 註記（官派、代理、補選、現任）：接在名字後面；放不下就整顆折到下一行 */
 .blk em.now { padding: 0; background: none; opacity: 0.9; } /* 現任：不要黑底 */
-.blk.elect { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); opacity: 0.85; } /* 2026 當選、還沒就職：淡一點、描一圈白邊 */
 .blk.acting::before { content: ''; position: absolute; inset: 0; background: rgba(var(--shade), 0.45); } /* 代理：黨色壓暗、字不變 */
 
 /* ── 觸控螢幕：沒有滑鼠移上去這回事（不然點過的按鈕、格子會一直停在放大的樣子） */
@@ -193,12 +173,7 @@ a { color: inherit; text-decoration: none; }
 /* 編年表上面的國名：上一行是地區（每一區的第一國才寫，往右延伸到後面幾欄）；每一區的第一欄左邊一條比較明顯的線。國名不超出這一欄 */
 .heads .head { overflow: hidden; }
 .heads .head b { max-width: 100%; overflow: hidden; }
-.heads .head .subs { justify-content: flex-start; padding-left: 4px; text-align: left; pointer-events: none; }
 .heads .head.first { border-left: 1px solid var(--grid-strong); }
-.heads .head .subs span { cursor: default; }
-/* 並排模式：國名下面再分「左右｜黨色」兩欄 */
-.head .pair { display: flex; color: var(--dim); font-size: 0.75em; }
-.head .pair span { flex: 1; }
 .blk b.pty { white-space: normal; overflow-wrap: anywhere; font-weight: 500; font-size: 0.92em; } /* 黨名可以換行；括號裡的英文沒有空白也折，不超出格子 */
 /* 國旗（國名那一列）：跟字一樣高，旁邊有字時留一點空 */
 .head b .flag { height: 0.95em; margin-right: 0.3em; vertical-align: -0.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
@@ -233,7 +208,18 @@ a { color: inherit; text-decoration: none; }
 .ival.demo1 { color: #4fae7c; }
 .ival.auto1 { color: #c07a32; }
 .ival.auto2 { color: #a0522d; font-weight: 600; }
-.strip { position: absolute; height: 3px; z-index: 2; pointer-events: auto; }
+.strip { position: absolute; height: 3px; z-index: 2; pointer-events: auto; overflow: visible; cursor: pointer; transition: height 0.12s ease-out, margin-top 0.12s, filter 0.12s, box-shadow 0.12s; }
+/* 細線只有 3px：滑過的範圍往上下加寬，比較好對準。列高跟著縮放變，範圍不超過這一列，免得滑到隔壁列 */
+.strip::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * min(18px, var(--rh, 36px) * 0.6)); bottom: calc(-1 * min(3px, var(--rh, 36px) * 0.08)); }
+.strip b { display: none; }
+/* 滑過：細線往上加高、變亮、浮起來，上面寫這一國、這幾年、哪一種政體 */
+.strip:hover { z-index: 6; height: 16px; margin-top: -13px; padding: 0 4px; overflow: hidden; border-radius: 2px; filter: brightness(1.15); box-shadow: var(--lift); display: flex; align-items: center; }
+.strip:hover b { display: block; color: #fff; font-size: 10px; font-weight: 600; font-style: normal; line-height: 1; white-space: nowrap; text-shadow: 0 0 2px rgba(0, 0, 0, 0.45); }
+.strip.light:hover b { color: #1a1a1a; text-shadow: none; }
+@media (hover: none) {
+  .strip:hover { display: block; height: 3px; margin-top: 0; padding: 0; overflow: visible; filter: none; box-shadow: none; }
+  .strip:hover b { display: none; }
+}
 /* 水平模式的欄名：點了排序 */
 .hz .corner .head.srt { cursor: pointer; }
 .hz .corner .head.srt:hover b, .hz .corner .head.srt.on b { color: var(--accent); }
@@ -272,7 +258,7 @@ a.fcell:hover { color: var(--accent); }
 /* 淺色的格子（中間＝淡灰、淺色的黨色）：字改深色、不要陰影，加一圈細框看得出格子 */
 .blk.light { color: #26262a; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
 .blk.light span { text-shadow: none; }
-.blk.light .cut { border-top-color: #26262a; }
+.blk.light .cut { border-color: #26262a; }
 
 /* ── 輸入框（搜尋）：跟工具列的按鈕組一樣是膠囊形、細框，focus 時框變主色 */
 .form-control, .form-select { height: 32px; padding: 0 14px; border: 1px solid var(--tb-line); border-radius: 999px; background-color: transparent; color: var(--text); font-size: 13px; line-height: 30px; }

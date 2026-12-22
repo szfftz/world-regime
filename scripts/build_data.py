@@ -54,7 +54,8 @@ def get(url, tries=8):
                 return json.loads(body)
             except json.JSONDecodeError:
                 pass
-        time.sleep(min(120, 5 * 2 ** i))
+        if i < tries - 1:  # 最後一次失敗就不用再等
+            time.sleep(min(120, 5 * 2 ** i))
     print(f'  抓不到（先跳過，下次再抓）：{url[:100]}', file=sys.stderr)
     return None
 
@@ -102,6 +103,8 @@ def enrich(titles, cache):
                         if not v:
                             continue
                         t, prec = v['time'], v['precision']
+                        if prec < 9:  # 只知道哪個年代、世紀（維基數據寫成 1900、2000）：不是真的年份，不用
+                            continue
                         e[key] = t[1:11] if prec >= 11 else t[1:5]
                         break
         for t in batch:

@@ -15,10 +15,6 @@ export function toggleTheme() {
   try { localStorage.setItem(KEY, theme.value) } catch { /* 不能存（無痕模式等）：這次照樣切，下次回到看時間 */ }
 }
 
-// JS 裡要用到的顏色（要是 #rrggbb：編年表會在後面接透明度）
-const C = {
-  dark: { plain: '#48484a', vacant: '#232325' },
-  light: { plain: '#8e8e93', vacant: '#e5e5ea' },
-}
-export const plain = () => C[theme.value].plain // 不顯示政黨色時格子、縣市的顏色
-export const vacant = () => C[theme.value].vacant // 地圖：那一天沒有首長
+// JS 裡要用到的顏色（#rrggbb）。地圖：那一天沒有領導人、沒勾、指標沒有資料的國家
+const VACANT = { dark: '#232325', light: '#e5e5ea' }
+export const vacant = () => VACANT[theme.value]
