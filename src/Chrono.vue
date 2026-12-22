@@ -1,17 +1,13 @@
 <template>
   <!-- 編年表分頁：像試算表——上面一列（國家）、左邊兩欄（年份、世界大事）凍結，其他照一般捲動；上面的工具列：顯示什麼、字級、縮放、操作模式 -->
   <div class="pane">
-    <!-- 工具列（Bootstrap 元件、Material Symbols 圖示）：國家、指標、看什麼、顏色、方向、顯示設定、縮放、回到預設 -->
+    <!-- 工具列（Bootstrap 元件、Material Symbols 圖示）：國家、指標、看什麼、顏色、顯示設定、方向、縮放、回到預設 -->
     <ToolBar>
       <CountryPicker />
       <IndPicker v-show="!compact" :items="INDS" :on="indOn" />
       <!-- 看什麼：領導人為主／政體為主／只看一種；顏色：左右色／政黨色（只看政體時沒有領導人的格子，不顯示） -->
       <ChoiceMenu :items="LOOKS" :value="look" :def="LOOK_DEFAULT" icon="layers" title="看什麼：領導人、政體誰當主體，或只看一種" :width="280" @pick="(k) => (look = k)" />
       <ChoiceMenu v-show="look !== 'regimeOnly'" :items="PAINTS" :value="paint" :def="PAINT_DEFAULT" icon="palette" title="領導人格子的顏色" :width="280" @pick="(k) => (paint = k)" />
-      <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
-      <div class="tb-grp" role="radiogroup" aria-label="方向">
-        <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
-      </div>
       <!-- 顯示：比較少換的設定收在一個選單裡，每一組有標題 -->
       <DropMenu label="顯示" icon="tune" title="顯示設定：國家怎麼標、格子寫什麼、時間方向、字級">
         <div class="dm-row"><span>國家</span>
@@ -36,6 +32,10 @@
           <div class="tb-grp" role="radiogroup" aria-label="操作模式"><button v-for="[k, l, tip] in OPS" :key="l" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: nav === k }" :aria-checked="nav === k" :title="tip" @click="setOp(k)">{{ l }}</button></div>
         </div>
       </DropMenu>
+      <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
+      <div class="tb-grp" role="radiogroup" aria-label="方向">
+        <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
+      </div>
       <div class="tb-grp" role="group" aria-label="縮放">
         <button type="button" class="btn btn-sm btn-tb" title="縮小（-）" :disabled="zT <= MIN_Z" @click="zoomStep(-1)"><span class="material-symbols-outlined">zoom_out</span></button>
         <input type="range" class="form-range" :min="-2" :max="2" step="0.01" :value="Math.log2(zT)" aria-label="縮放" @input="zoomTo(2 ** +$event.target.value)" />
