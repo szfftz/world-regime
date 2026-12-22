@@ -31,6 +31,7 @@
 - 查核：每個檔案都由另一個人獨立對照英文維基百科的歷任列表逐筆查過（`data/VERIFY_BRIEF.md`），紀錄在 `data/verify/*.md`；
   `data/verify/auto.md` 是自動檢查（格式、簡體字、跟維基數據的就任日比對）。
 - `npm run build:data`：合併成 `src/data/world.json`，並查照片、中文條目名、生卒（快取在 `data/raw/`，被維基限速時會等、會跳過下次再抓）。
+- `npm run check`：資料檢查（不連網）：任期有沒有空檔、重疊、日期格式，第一任是不是 1945-09-02 在任，指標、體制、黨徽、出處、地圖對照、國家群組、世界大事有沒有對不上的。有問題會列出來、結束碼 1。
 - `python3 scripts/verify_data.py`：自動檢查（要 `pip install opencc-python-reimplemented`）。
 - `python3 scripts/build_parties.py`：黨徽 → `src/data/parties.json`（用維基數據找每個領導人的所屬政黨，名字對得上才放；人工指定寫在 `data/party_overrides.json`）。
 - 黨色：資料裡的 `pcolor`（英文維基 Module:Political party）優先，沒有的在 `src/partyColors.js`。
@@ -53,5 +54,6 @@
 ```sh
 npm install
 npm run serve   # http://localhost:8083
+npm run check   # 資料檢查
 npm run build
 ```
