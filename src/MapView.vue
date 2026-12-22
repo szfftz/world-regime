@@ -146,7 +146,7 @@
             <span class="hn-body">
               <span class="hn-name">{{ panel.now.name }}<em v-for="g in panel.now.tags" :key="g">{{ g }}</em></span>
               <span v-if="panel.now.life" class="hn-dim">{{ panel.now.life }}</span>
-              <span class="hn-row"><img v-if="panel.now.plogo" class="hn-logo" :src="panel.now.plogo" alt="" /><i class="dot" :style="{ background: panel.now.pcolor }"></i>{{ panel.now.party }}</span>
+              <span class="hn-row"><i class="dot" :style="{ background: panel.now.pcolor }"></i>{{ panel.now.party }}<img v-if="panel.now.plogo" class="hn-logo" :src="panel.now.plogo" alt="" /></span>
               <span class="hn-row"><i class="dot" :style="{ background: panel.now.color }"></i>{{ panel.now.lean }}</span>
               <span class="hn-row">{{ panel.now.from }} – {{ panel.now.to }}</span>
               <span class="hn-dim">在任 {{ panel.now.dur }}<template v-if="panel.now.terms > 1">・共 {{ panel.now.terms }} 任</template></span>

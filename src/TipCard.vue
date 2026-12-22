@@ -14,7 +14,7 @@
       </template>
       <template v-else-if="!tip.plain">
         <div v-if="tip.life" class="tc-row tc-life">{{ tip.life }}</div>
-        <div class="tc-row tc-party"><img v-if="tip.plogo" class="tc-logo" :src="tip.plogo" alt="" /><i class="dot" :style="{ background: tip.pcolor }"></i>{{ tip.party }}</div>
+        <div class="tc-row tc-party"><i class="dot" :style="{ background: tip.pcolor }"></i><span>{{ tip.party }}</span><img v-if="tip.plogo" class="tc-logo" :src="tip.plogo" alt="" /></div>
         <div class="tc-row"><i class="dot" :style="{ background: tip.color }"></i>{{ tip.lean }}</div>
         <div class="tc-row tc-unit">{{ tip.unit }}</div>
         <div class="tc-row tc-date">{{ tip.from }} – {{ tip.to }}</div>
@@ -57,7 +57,7 @@ watch(() => props.tip, async (t) => {
 /* 黨色方塊跟黨名的字對齊：思源黑體的字落在行框中線偏上一點，方塊照行框置中會看起來偏低，往上提 1px */
 .tc-row .dot { position: relative; top: -1px; }
 .tc-unit { color: var(--muted); }
-/* 黨徽：白底小方塊（黨徽多半是給白底設計的），放在黨名前面 */
+/* 黨徽：白底小方塊（黨徽多半是給白底設計的），放在黨名後面 */
 .tc-logo { flex: none; width: 22px; height: 22px; padding: 2px; border-radius: 5px; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
 .tc-party { margin: 2px 0; white-space: normal; }
 .tc-life { margin: -2px 0 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
