@@ -120,7 +120,7 @@ const VERSION = __APP_VERSION__ // package.json 的 version（vite.config.js 的
 .lg i.acting { width: 16px; background: linear-gradient(90deg, #aeaeb2 50%, #68686b 50%); } /* 左：原本的顏色，右：壓暗後 */
 .credit { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; padding-left: 6px; white-space: nowrap; }
 .credit .hover-url { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 11px; }
-.credit .ver { padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
+.credit .ver { color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; } /* 版本：純文字，不加框 */
 .credit a { color: var(--muted); font-weight: 500; }
 .credit a:hover { color: var(--accent); }
 @media (max-width: 720px) {
