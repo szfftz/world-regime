@@ -34,25 +34,34 @@
 </template>
 
 <script setup>
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Chrono from './Chrono.vue'
 import DataView from './DataView.vue'
 import Loading from './Loading.vue'
 import { COLOR, LEANS, UNKNOWN } from './parties.js'
 import { count } from './shared.js'
-import { TABS, mode, setMode } from './mode.js'
+import { ROW_COLOR, ROW_LABEL } from './indicators.js'
+import { TABS, look, mode, setMode } from './mode.js'
 import { theme, toggleTheme } from './theme.js'
 
 // 地圖分頁第一次打開才載入（界線檔比較大）；載的時候中間顯示「載入中」。頁尾有 margin-top: auto，中間還沒東西的時候也留在最下面，不會跑上來
 const MapView = defineAsyncComponent({ loader: () => import('./MapView.vue'), loadingComponent: Loading, delay: 0 })
 const TITLE = '全球政權光譜' // 網頁的標題（index.html 的 <title> 也要一起改）
 // 頁尾的圖例：左到右七個光譜、無法歸類、威權（斜線）、代理（壓暗）；abbr＝畫面窄的時候用的簡稱
-const LEGEND = [
+const LEAD_LEGEND = [
   ...LEANS.map((l) => ({ label: l.label, abbr: l.abbr, color: COLOR[l.key], tip: `${l.tip}（${count[l.key] ?? 0} 人次，同一人連任算一次）` })),
   { label: '無左右', abbr: '無', color: UNKNOWN, tip: `沒有左右之分或無法歸類（看守、技術官僚、無意識形態的軍人過渡政權、占領當局等；${count.null ?? 0} 人次）` },
   { label: '威權／軍政府', abbr: '威權', cls: 'noted', tip: '非民主（一黨專政、獨裁、軍政府、君主專制）：那一格的顏色加斜線' },
   { label: '代理', abbr: '代理', cls: 'acting', tip: '代理、看守、臨時：那一格的顏色壓暗' },
 ]
+// 政體（V-Dem 政體分類）的四種顏色
+const REGIME_ABBR = ['封閉', '選威', '選民', '自民']
+const REGIME_LEGEND = ROW_LABEL.map((label, i) => ({ label, abbr: REGIME_ABBR[i], color: ROW_COLOR[i], tip: `V-Dem 政體分類（Regimes of the World）：${label}` }))
+// 編年表政體為主：政體的顏色排前面；只看政體：只有政體；其他（地圖、資料、領導人為主）：領導人的顏色
+const LEGEND = computed(() => {
+  if (mode.value !== 'chrono' || look.value === 'lead' || look.value === 'leadOnly') return LEAD_LEGEND
+  return look.value === 'regimeOnly' ? REGIME_LEGEND : [...REGIME_LEGEND, ...LEAD_LEGEND]
+})
 // 全名排不排得下：量一次全名那一排總共要多寬，之後寬度變了就比一比
 // 滑過的連結網址（<a href>，以及表格上點了會開維基的格子、國名：data-url）
 const hoverUrl = ref('')
@@ -71,6 +80,8 @@ function fit() {
   if (!need && !short.value) need = [...el.children].reduce((w, c) => w + c.offsetWidth, 0) + 12 * (el.children.length - 1)
   short.value = need > el.clientWidth + 0.5
 }
+// 圖例換了：全名那一排的寬重量
+watch(LEGEND, () => { need = 0; short.value = false; nextTick(fit) })
 onMounted(() => {
   document.addEventListener('mouseover', onOver)
   ro = new ResizeObserver(fit)

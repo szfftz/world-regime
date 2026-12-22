@@ -43,6 +43,7 @@
   - 世界新聞自由指數 2026（無國界記者）
   - 經濟自由度指數 2026（傳統基金會）
   EIU、自由之家、無國界記者、傳統基金會的數字取自英文維基百科整理的表（The Economist Democracy Index、List of freedom indices、World Press Freedom Index）。
+- `src/data/systems.json`：政府體制（總統制、半總統制、內閣制、君主立憲…），人工整理自英文維基百科 List of countries by system of government（2026-12-20 版，法理上的體制）；代號的意思、畫面上的分類見 `src/indicators.js` 的 `GOV_CODE`。
 - 君主一律不分左右（黃色）；議會制時期畫總理；內戰畫控制首都和大部分國土的一方。
 - 地圖用現在的國界（例：德國 1949–1990 的資料是西德，畫在整個德國）。左右光譜是簡化的歸類，有爭議的寫在每一任的 note 和查核紀錄。
 - 2025–2026 年的變動以 2026-12 的英文維基百科為準。

@@ -5,6 +5,14 @@
     <ToolBar>
       <CountryPicker />
       <IndPicker v-show="!compact" :items="INDS" :on="indOn" />
+      <!-- 看什麼：領導人為主／政體為主／只看一種 -->
+      <DropMenu :label="LOOKS.find(([k]) => k === look)[1]" icon="layers" title="看什麼：領導人、政體誰當主體，或只看一種" :on="look !== LOOK_DEFAULT" :width="260">
+        <template #default="{ close }">
+          <div class="dm-list">
+            <button v-for="[k, l, t] in LOOKS" :key="k" type="button" class="dm-opt" :class="{ on: look === k }" :title="t" @click="look = k; close()">{{ l }}<small>{{ t.replace(/（預設）$/, '') }}</small></button>
+          </div>
+        </template>
+      </DropMenu>
       <!-- 方向：直向（國家一欄一欄、時間由上往下）／水平（國家一列一列、時間由左往右，左邊放得下各項指標） -->
       <div class="tb-grp" role="radiogroup" aria-label="方向">
         <button v-for="[k, l, t] in DIRS" :key="k" type="button" role="radio" class="btn btn-sm btn-tb" :class="{ active: dir === k }" :aria-checked="dir === k" :title="t" @click="setDir(k)">{{ l }}</button>
@@ -43,7 +51,7 @@
         <button type="button" class="btn btn-sm btn-tb" title="放大（+）" :disabled="zT >= MAX_Z" @click="zoomStep(1)"><span class="material-symbols-outlined">zoom_in</span></button>
         <span class="pct">{{ Math.round(z * 100) }}%</span>
       </div>
-      <button type="button" class="btn btn-sm btn-tb" title="縮放 100%、字級、顯示項目、方向、排序、操作模式都回到預設（0）" :disabled="isDefault" @click="reset"><span class="material-symbols-outlined">restart_alt</span><span class="lbl">回到預設</span></button>
+      <button type="button" class="btn btn-sm btn-tb" title="縮放 100%、字級、看什麼、顯示項目、方向、排序、操作模式都回到預設（0）" :disabled="isDefault" @click="reset"><span class="material-symbols-outlined">restart_alt</span><span class="lbl">回到預設</span></button>
     </ToolBar>
 
     <div ref="scroller" class="scroller" :class="{ dragging, nav, hz }" tabindex="0" :style="{ fontSize: `${11 * f}px` }"
@@ -99,8 +107,12 @@
           <div class="line today" :title="`今天 ${ymd(H.asOf)}`" :style="{ [hz ? 'left' : 'top']: `${yy(NOW - Y0) * py}px` }"></div>
           <!-- 水平、照地區排：每一區前面那一列的底 -->
           <div v-for="g in regionRows" :key="g.region" class="rrow-b" :style="{ top: `${g.col * px}px`, height: `${px}px` }"></div>
-          <!-- 水平模式：每一列下緣一條細線＝V-Dem 每年的政體（綠＝民主、褐＝威權，越深越極端） -->
-          <template v-if="hz && inds.length"><i v-for="s in strips" :key="s.id" class="strip" :class="{ light: s.v === 2 }" :data-s="s.id" :aria-label="s.tip" :style="{ left: `${s.a * py}px`, width: `${(s.b - s.a) * py}px`, top: `${(s.col + 1) * px - 4}px`, background: ROW_COLOR[s.v], '--rh': `${px}px` }"><b>{{ s.label }}</b></i></template>
+          <!-- 政體（V-Dem 每年，連續同一類合成一段；綠＝民主、褐＝威權，越深越極端）。
+               領導人為主：格子邊上（水平＝下緣、直向＝右緣）一條細線，滑過加寬、寫出哪一類；政體為主、只看政體：整格，寫類別和年份 -->
+          <template v-if="look === 'lead'"><i v-for="s in regimes" :key="s.id" class="strip" :class="{ light: s.light, v: !hz }" :data-s="s.id" :aria-label="s.tip" :style="stripStyle(s)"><b>{{ s.label }}</b></i></template>
+          <div v-for="s in regimeCells" :key="s.id" class="blk rblk" :class="{ light: s.light }" :data-s="s.id" :aria-label="s.tip" :style="s.style">
+            <span v-if="s.fit" :style="{ top: `${headH}px`, left: `${axisW}px` }"><b>{{ s.label }}</b><small v-if="s.yr">{{ s.yr }}</small></span>
+          </div>
           <!-- b.fit＝這一格放得下什麼（名字、註記、黨名、兩行日期），見 fitOf()；放不下名字就整格不寫字 -->
           <div v-for="b in shown" :key="b.id" class="blk" :class="{ acting: b.t.acting, noted: b.t.auth, light: b.light }" :aria-label="b.tip" :data-i="b.i" :data-url="b.url" :style="b.style">
             <i v-for="c in b.cuts" :key="c" class="cut" :style="cutStyle(b, c)"></i>
@@ -116,7 +128,7 @@
           <div v-else class="fcell fname"><b>資料來源</b><small>歷任領導人：各國職位的維基百科條目與歷任列表（點下面的條目名開啟）；大事：維基百科</small></div>
         </div>
         <div class="foot-b">
-          <div v-if="hz" class="fnote" :style="{ left: `${axisW}px` }">歷任領導人：英文維基百科各國歷任列表，逐筆查核（每一國的出處見「資料」分頁）・黨色：英文維基百科 Module:Political party・照片、黨徽：維基百科、維基共享資源・政體細線：V-Dem（Our World in Data）</div>
+          <div v-if="hz" class="fnote" :style="{ left: `${axisW}px` }">歷任領導人：英文維基百科各國歷任列表，逐筆查核（每一國的出處見「資料」分頁）・黨色：英文維基百科 Module:Political party・照片、黨徽：維基百科、維基共享資源・政體：V-Dem（Our World in Data）</div>
           <template v-else>
             <a v-for="c in cols" :key="c.key" class="fcol" data-src :href="c.src.url" target="_blank" rel="noopener" :title="`${c.zh}的資料來源：${c.src.title}`" :style="{ left: `${c.col * px}px`, width: `${px}px` }"><small>{{ c.src.site }}</small><span>{{ c.src.title }}</span></a>
           </template>
@@ -136,7 +148,7 @@ import IndPicker from './IndPicker.vue'
 import TipCard from './TipCard.vue'
 import ToolBar from './ToolBar.vue'
 import { INDS, ROW_COLOR, ROW_LABEL, SOURCES, indValues, indicators, regimeNow, regimeRuns } from './indicators.js'
-import { NATIONS, NATION_DEFAULT, ORDERS, REV_DEFAULT, nation, picked, rev } from './mode.js'
+import { LOOKS, LOOK_DEFAULT, NATIONS, NATION_DEFAULT, ORDERS, REV_DEFAULT, look, nation, picked, rev } from './mode.js'
 import { LEAN_LABEL, colorOf, isLight, yr, ymd } from './parties.js'
 import { partyColor } from './partyColors.js'
 import { COUNTRIES, EVS, H, NOW, Y0, Y1, countryTip, countryUrl, cutsOf, endOf, flagOf, leaderSrc, partyLogo, photos, stripTip, termTags, termTip, termUrl, tipPos } from './shared.js'
@@ -291,10 +303,21 @@ const ticks = computed(() => {
 const SPAN = Y1 - Y0
 const flip = computed(() => rev.value && !hz.value)
 const yy = (v) => (flip.value ? SPAN - v : v)
-// 一格的位置、大小（b.h＝沿著時間那一邊的長度）
-function place(b) {
-  const at = `${yy(flip.value ? b.b : b.a) * py.value}px`, across = `${b.col * px.value}px`, thick = `${px.value - 2}px`, long = `${b.h}px`
-  return hz.value ? { top: across, height: thick, left: at, width: long } : { left: across, width: thick, top: at, height: long }
+// 時間 a 到 b（離最早那一天幾年）、第 col 欄（列）、離欄（列）開頭 off px、厚 thick px 的那一塊的位置、大小。
+// 沿著時間那一邊少 1px，前後兩格中間留一條縫
+function rect(a, b, col, off, thick) {
+  const at = `${yy(flip.value ? b : a) * py.value}px`, long = `${Math.max(1, (b - a) * py.value - 1)}px`, across = `${col * px.value + off}px`, th = `${thick}px`
+  return hz.value ? { left: at, width: long, top: across, height: th } : { top: at, height: long, left: across, width: th }
+}
+// 看什麼：主體畫整格（厚＝欄寬 − 2），另一個畫成邊上的細線
+const leadMain = computed(() => look.value === 'lead' || look.value === 'leadOnly')
+const regimeMain = computed(() => look.value === 'regime' || look.value === 'regimeOnly')
+const LEAD_THIN = 5 // 政體為主時，領導人那一條的厚
+const place = (b) => (leadMain.value ? rect(b.a, b.b, b.col, 0, px.value - 2) : rect(b.a, b.b, b.col, px.value - 2 - LEAD_THIN, LEAD_THIN))
+// 政體細線（領導人為主）：貼在這一欄（列）的邊上、壓著格子 2px。厚度交給 CSS（滑過會加寬），這裡只給位置、長度
+function stripStyle(s) {
+  const at = `${yy(flip.value ? s.b : s.a) * py.value}px`, long = `${(s.b - s.a) * py.value}px`, across = `${(s.col + 1) * px.value - 4}px`
+  return { ...(hz.value ? { left: at, width: long, top: across } : { top: at, height: long, left: across }), background: s.color, '--rh': `${px.value}px` }
 }
 // 連任的虛線：離這一格開頭（直向＝上緣、水平＝左緣）多遠
 const cutStyle = (b, c) => ({ [hz.value ? 'left' : 'top']: `${(flip.value ? b.b - b.a - c : c) * py.value}px` })
@@ -357,18 +380,38 @@ function fitOf(b) {
   out.d2 = out.d1 && wide(out.dates[1]) && used + 2 * line + SLACK <= h
   return out
 }
-// 水平模式每一列下緣的政體細線（V-Dem 每年）
-const strips = computed(() => cols.value.flatMap((c) => regimeRuns(c.key).map(([a, b, v]) => ({ id: c.key + a, key: c.key, zh: c.zh, col: c.col, v, y0: a, y1: b - 1, label: ROW_LABEL[v], url: countryUrl(c), a: Math.max(0, a - Y0), b: Math.min(Y1, b) - Y0, tip: `${c.zh} ${a}–${b - 1}：${ROW_LABEL[v]}（V-Dem）` })).filter((s) => s.b > s.a)))
+// 政體：每一國 V-Dem 每年的分類，連續同一類合成一段（a、b＝離最早那一天幾年，跟任期的格子一樣）
+const regimes = computed(() => look.value === 'leadOnly' ? [] : cols.value.flatMap((c) => regimeRuns(c.key).map(([a, b, v]) => {
+  const label = ROW_LABEL[v], color = ROW_COLOR[v]
+  return { id: c.key + a, key: c.key, zh: c.zh, col: c.col, v, y0: a, y1: b - 1, years: `${a}–${b - 1}`, label, color, light: isLight(color), url: countryUrl(c),
+    a: Math.max(0, a - Y0), b: Math.min(Y1, b) - Y0, tip: `${c.zh} ${a}–${b - 1}：${label}（V-Dem）` }
+}).filter((s) => s.b > s.a)))
+// 政體整格（政體為主、只看政體）：位置、顏色、放得下什麼（fit＝寫不寫類別；yr＝下面一行的年份：1990–2025，太窄改 '90–'25，再放不下不寫）。
+// 字小一號（0.92em）、左右只留 2px（.rblk span），四個字的類別在 100% 的直向欄寬也放得下
+const RPAD = 6 // 左右各 2px，再留 2px 餘裕
+const regimeCells = computed(() => {
+  if (!regimeMain.value) return []
+  const em = 11 * f.value * 0.92, family = face(), font = `600 ${em}px ${family}`, small = `500 ${em * 0.84}px ${family}`
+  return regimes.value.map((s) => {
+    const len = Math.max(1, (s.b - s.a) * py.value - 1), w = hz.value ? len : px.value - 2, h = hz.value ? px.value - 2 : len
+    const one = textWidth(s.label, font) + RPAD <= w && PAD + em * 1.2 + SLACK <= h
+    const tall = one && PAD + em * 1.2 + em * 0.84 * 1.1 + SLACK <= h
+    const yr = tall ? [s.years, `'${String(s.y0).slice(2)}–'${String(s.y1).slice(2)}`].find((t) => dateTextWidth(t, small) + RPAD <= w) : null
+    return { ...s, fit: one, yr, style: { ...rect(s.a, s.b, s.col, 0, px.value - 2), backgroundColor: s.color } }
+  })
+})
 // 畫出來的格子：勾了的國家的每一段任期，加上這一刻的位置（col、h）、底（style、light）、放得下的字（fit）。
-// 算好放在這裡（computed），滑過、出資訊卡時重畫就不用每一格重量一次字寬
+// 算好放在這裡（computed），滑過、出資訊卡時重畫就不用每一格重量一次字寬。政體為主：只是邊上一條細線，不寫字、不放照片、不畫連任的虛線
 const shown = computed(() => {
-  const at = colOf.value, byParty = paint.value === 'party', logo = content.value === 'party'
+  if (look.value === 'regimeOnly') return []
+  const at = colOf.value, byParty = paint.value === 'party', logo = content.value === 'party', main = leadMain.value
   return blocks.filter((b) => b.t.country in at).map((b) => {
     const s = { ...b, col: at[b.t.country], h: Math.max(1, (b.b - b.a) * py.value - 1) }
-    const color = byParty ? b.pcolor : b.lcolor, img = show.photo ? (logo ? b.logo : b.photo) : null
+    const color = byParty ? b.pcolor : b.lcolor, img = main && show.photo ? (logo ? b.logo : b.photo) : null
     s.light = isLight(color) && !img // 淺色的格子字改深色；有照片時上面蓋著一層顏色，維持白字
     s.style = { ...place(s), ...bg(color, img, b.t.auth, logo) }
-    s.fit = fitOf(s)
+    s.fit = main ? fitOf(s) : null
+    if (!main) s.cuts = []
     return s
   })
 })
@@ -439,9 +482,10 @@ function setDir(k) {
   toHome()
   if (!raf) apply(z.value)
 }
-// 回到預設：100%、預設字級、顯示項目、方向、排序、操作模式都還原，捲回左上角
-const isDefault = computed(() => zT.value === 1 && fs.value === 1 && show.time && !show.photo && paint.value === PAINT_DEFAULT && content.value === CONTENT_DEFAULT && nation.value === NATION_DEFAULT && !nav.value && rev.value === REV_DEFAULT && dir.value === DIR_DEFAULT && indOn.every(Boolean) && sort.k == null)
+// 回到預設：100%、預設字級、看什麼、顯示項目、方向、排序、操作模式都還原，捲回左上角
+const isDefault = computed(() => zT.value === 1 && fs.value === 1 && look.value === LOOK_DEFAULT && show.time && !show.photo && paint.value === PAINT_DEFAULT && content.value === CONTENT_DEFAULT && nation.value === NATION_DEFAULT && !nav.value && rev.value === REV_DEFAULT && dir.value === DIR_DEFAULT && indOn.every(Boolean) && sort.k == null)
 function reset() {
+  look.value = LOOK_DEFAULT
   show.time = true
   show.photo = false
   paint.value = PAINT_DEFAULT

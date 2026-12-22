@@ -117,13 +117,13 @@
           <button type="button" title="回到原本的範圍（0）" :disabled="k === 1 && pan.x === 0 && pan.y === 0" @click="resetZoom"><span class="material-symbols-outlined">restart_alt</span></button>
         </div>
         <!-- 左下角的摘要卡。平常：那一天的日期、各光譜幾國、平均落在哪裡；
-             指標地圖：圖例（政體＝四類各幾國；其他＝色階、最低／最高、平均），註明出處和年份 -->
+             指標地圖：圖例（分類的：政體、體制＝每一類各幾國；數字的：色階、最低／最高、平均），註明出處和年份 -->
         <div ref="sumEl" class="sum kcard">
           <template v-if="indSel != null">
             <div class="kcard-head"><b class="kcard-title">{{ indInfo.label }} {{ indInfo.year }}</b><span class="kcard-sub">{{ indInfo.n }} 國有資料</span></div>
-            <template v-if="indSel === 0">
-              <div class="meter"><span v-for="(n, v) in indInfo.counts" :key="v" :style="{ flex: n, background: ROW_COLOR[v] }"></span></div>
-              <div class="sum-tally"><span v-for="(n, v) in indInfo.counts" :key="v"><i class="dot" :style="{ background: ROW_COLOR[v] }"></i>{{ ROW_LABEL[v] }} <b>{{ n }}</b></span></div>
+            <template v-if="indInfo.cats">
+              <div class="meter"><span v-for="c in indInfo.cats" :key="c.label" :style="{ flex: c.n, background: c.color }"></span></div>
+              <div class="sum-tally"><span v-for="c in indInfo.cats" :key="c.label"><i class="dot" :style="{ background: c.color }"></i>{{ c.label }} <b>{{ c.n }}</b></span></div>
             </template>
             <template v-else>
               <div class="meter ramp" :style="{ background: `linear-gradient(90deg, ${RAMP.join(', ')})` }"></div>
@@ -192,7 +192,7 @@ import CountryPicker from './CountryPicker.vue'
 import DropMenu from './DropMenu.vue'
 import TipCard from './TipCard.vue'
 import ToolBar from './ToolBar.vue'
-import { INDS, RAMP, ROW_COLOR, ROW_LABEL, SOURCES, VDEM_YEARS, indAt, indicators, regimeNow } from './indicators.js'
+import { INDS, RAMP, SOURCES, VDEM_YEARS, indAt, indicators, regimeNow } from './indicators.js'
 import { NATIONS, ORDERS, picked, rev } from './mode.js'
 import { COLOR, LEANS, SCORE, UNKNOWN, colorOf, yr, ymd } from './parties.js'
 import { partyColor } from './partyColors.js'
@@ -224,16 +224,17 @@ const indVal = (key, i = indSel.value) => indAt(key, i, indYear.value)
 function indColor(key) {
   const v = indVal(key)
   if (v == null) return null
-  if (indSel.value === 0) return ROW_COLOR[v]
-  const [lo, hi] = INDS[indSel.value].range, t = Math.min(1, Math.max(0, (v - lo) / (hi - lo))) * (RAMP.length - 1), k = Math.min(RAMP.length - 2, Math.floor(t))
+  const o = INDS[indSel.value]
+  if (o.cats) return o.cats[v].color
+  const [lo, hi] = o.range, t = Math.min(1, Math.max(0, (v - lo) / (hi - lo))) * (RAMP.length - 1), k = Math.min(RAMP.length - 2, Math.floor(t))
   return mix(RAMP[k], RAMP[k + 1], t - k)
 }
-// 圖例：有資料的國家數、政體各類幾國、數值的最低／最高／平均
+// 圖例：有資料的國家數；分類的：每一類幾國（沒有的不列）；數字的：最低／最高／平均
 const indInfo = computed(() => {
   const i = indSel.value ?? 0, o = INDS[i], vals = COUNTRIES.filter((c) => picked.value.has(c.key)).map((c) => indVal(c.key, i)).filter((v) => v != null)
   const fmt = (v) => v.toFixed(o.digits)
   return { label: o.long ?? o.label, src: o.src, year: o.yearly ? indYear.value : SOURCES[o.src].year, fixed: !o.yearly, n: vals.length,
-    counts: [0, 1, 2, 3].map((v) => vals.filter((x) => x === v).length),
+    cats: o.cats?.map((c, v) => ({ ...c, n: vals.filter((x) => x === v).length })).filter((c) => c.n),
     lo: o.range ? `${fmt(o.range[0])}（低）` : '', hi: o.range ? `${fmt(o.range[1])}（高）` : '', avg: vals.length && o.range ? fmt(vals.reduce((a, b) => a + b, 0) / vals.length) : '—' }
 })
 // 地圖範圍：經緯度的框（西、南、東、北）

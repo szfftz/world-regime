@@ -208,18 +208,28 @@ a { color: inherit; text-decoration: none; }
 .ival.demo1 { color: #4fae7c; }
 .ival.auto1 { color: #c07a32; }
 .ival.auto2 { color: #a0522d; font-weight: 600; }
-.strip { position: absolute; height: 3px; z-index: 2; pointer-events: auto; overflow: visible; cursor: pointer; transition: height 0.12s ease-out, margin-top 0.12s, filter 0.12s, box-shadow 0.12s; }
-/* 細線只有 3px：滑過的範圍往上下加寬，比較好對準。列高跟著縮放變，範圍不超過這一列，免得滑到隔壁列 */
+/* 政體細線（領導人為主）：水平＝每一列下緣、直向＝每一欄右緣，3px */
+.strip { position: absolute; height: 3px; z-index: 2; pointer-events: auto; overflow: visible; cursor: pointer; transition: height 0.12s ease-out, width 0.12s ease-out, margin 0.12s, box-shadow 0.12s; }
+.strip.v { width: 3px; }
+/* 細線只有 3px：滑過的範圍往格子那一邊加寬，比較好對準。欄寬、列高跟著縮放變，範圍不超過這一欄（列），免得滑到隔壁 */
 .strip::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * min(18px, var(--rh, 36px) * 0.6)); bottom: calc(-1 * min(3px, var(--rh, 36px) * 0.08)); }
+.strip.v::before { top: 0; bottom: 0; left: calc(-1 * min(18px, var(--rh, 50px) * 0.4)); right: calc(-1 * min(3px, var(--rh, 50px) * 0.06)); }
 .strip b { display: none; }
-/* 滑過：細線往上加高、變亮、浮起來，上面寫這一國、這幾年、哪一種政體 */
-.strip:hover { z-index: 6; height: 16px; margin-top: -13px; padding: 0 4px; overflow: hidden; border-radius: 2px; filter: brightness(1.15); box-shadow: var(--lift); display: flex; align-items: center; }
+/* 滑過：細線往格子那一邊加寬、浮起來（顏色不變＝那一類政體的顏色），上面寫哪一種政體 */
+.strip:hover { z-index: 6; height: 16px; margin-top: -13px; padding: 0 4px; overflow: hidden; border-radius: 2px; box-shadow: var(--lift); display: flex; align-items: center; }
+.strip.v:hover { width: 16px; margin: 0 0 0 -13px; padding: 4px 0; justify-content: center; align-items: flex-start; }
 .strip:hover b { display: block; color: #fff; font-size: 10px; font-weight: 600; font-style: normal; line-height: 1; white-space: nowrap; text-shadow: 0 0 2px rgba(0, 0, 0, 0.45); }
+.strip.v:hover b { writing-mode: vertical-rl; }
 .strip.light:hover b { color: #1a1a1a; text-shadow: none; }
 @media (hover: none) {
-  .strip:hover { display: block; height: 3px; margin-top: 0; padding: 0; overflow: visible; filter: none; box-shadow: none; }
+  .strip:hover { display: block; height: 3px; margin: 0; padding: 0; overflow: visible; box-shadow: none; }
+  .strip.v:hover { width: 3px; height: auto; }
   .strip:hover b { display: none; }
 }
+/* 政體整格（政體為主、只看政體）：跟任期的格子一樣（.blk），滑過浮起來但不變亮，維持那一類政體的顏色 */
+.blk.rblk:hover { filter: none; }
+.blk.rblk span { padding: 0.25rem 2px; font-size: 0.92em; }
+.blk.rblk small { opacity: 0.85; font-size: 0.84em; }
 /* 水平模式的欄名：點了排序 */
 .hz .corner .head.srt { cursor: pointer; }
 .hz .corner .head.srt:hover b, .hz .corner .head.srt.on b { color: var(--accent); }

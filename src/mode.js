@@ -16,6 +16,16 @@ export const REV_DEFAULT = true
 export const rev = ref(REV_DEFAULT)
 export const ORDERS = [[true, '近到久', '時間由上往下：現在在最上面（預設）'], [false, '久到近', '時間由上往下：最早的在最上面']]
 
+// 編年表看什麼：領導人、政體（V-Dem 每年的分類）誰當主體（整格），另一個畫成格子邊上的細線；或只看一種。
+// 頁尾的圖例跟著換。網址 ?look=regime 直接開政體為主
+export const LOOKS = [
+  ['lead', '領導人為主', '格子＝歷任領導人，邊上一條細線＝政體（預設）'], ['regime', '政體為主', '格子＝V-Dem 每年的政體，邊上一條細線＝歷任領導人'],
+  ['leadOnly', '只看領導人', '只畫歷任領導人'], ['regimeOnly', '只看政體', '只畫 V-Dem 每年的政體'],
+]
+export const LOOK_DEFAULT = 'lead'
+const lookQ = new URLSearchParams(location.search).get('look')
+export const look = ref(LOOKS.some(([k]) => k === lookQ) ? lookQ : LOOK_DEFAULT)
+
 // 國家怎麼標：國名／國旗／一起（編年表上面那一列；地圖另外多一個「不標」）
 export const NATIONS = [['name', '國名'], ['flag', '國旗'], ['both', '一起']]
 export const NATION_DEFAULT = 'flag'

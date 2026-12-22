@@ -9,7 +9,7 @@ import { LEAN_LABEL, colorOf, sameRun, tagsOf, yr, ymd } from './parties.js'
 
 export { H }
 export const zhwiki = (title) => `https://zh.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`
-export const enwiki = (title) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`
+const enwiki = (title) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`
 
 // 同一人連任合成一格（run）；cuts＝中間每一次連任的就任日
 function lines(terms) {
@@ -33,7 +33,7 @@ export const count = (() => {
 })()
 
 // 現任＝資料截止日（今天）在任期裡
-export const isNow = (t) => t.start <= H.asOf && H.asOf < t.end
+const isNow = (t) => t.start <= H.asOf && H.asOf < t.end
 export const termTags = (t) => [...tagsOf(t), isNow(t) && '現任'].filter(Boolean)
 export const endOf = (t) => (t.now ? '現任' : ymd(t.end))
 // 點了開的網址：中文維基有條目就開中文，沒有開英文
@@ -94,7 +94,7 @@ export function termTip(t, pos) {
 
 // ── 資訊卡：水平模式政體細線（這一國、這幾年、V-Dem 哪一類）
 export function stripTip(s, pos) {
-  return { pos, plain: true, name: s.zh, tags: [s.label], unit: `${s.y0}–${s.y1}　V-Dem 政體`, url: s.url }
+  return { pos, plain: true, name: s.zh, tags: [s.label], tagStyle: { background: s.color, color: s.light ? '#1a1a1a' : '#fff' }, unit: `${s.y0}–${s.y1}　V-Dem 政體`, url: s.url }
 }
 // 國家的資訊卡：目前民主或威權、各項指標（每一行註明出處）、點了開維基
 export function countryTip(key, pos) {

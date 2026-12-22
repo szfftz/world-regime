@@ -4,7 +4,7 @@
   <div v-if="tip" ref="el" class="tipcard kcard" :class="{ pin: tip.pin }" :style="{ ...tip.pos, transform: `translate(${shift.x}px, ${shift.y}px)` }" @pointerdown.stop @click.stop>
     <img v-if="tip.photo" class="tc-photo" :src="tip.photo" alt="" />
     <div class="tc-body">
-      <div class="tc-name kcard-title">{{ tip.name }}<span v-for="g in tip.tags" :key="g" class="badge">{{ g }}</span></div>
+      <div class="tc-name kcard-title">{{ tip.name }}<span v-for="g in tip.tags" :key="g" class="badge" :style="tip.tagStyle">{{ g }}</span></div>
       <!-- plain＝國家、政體細線的卡（名字＋一行說明）；其他是人的卡：生卒、黨籍、任期 -->
       <div v-if="tip.plain" class="tc-row tc-unit">{{ tip.unit }}</div>
       <!-- 國家的卡：各項民主／自由指標，最後一行是出處 -->

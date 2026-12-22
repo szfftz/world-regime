@@ -46,7 +46,7 @@ const P = {
   au: { 工黨: '#de3533', 自由黨: '#0047ab', 鄉村黨: '#006644' },
   nz: { 工黨: '#d82a20', 國家黨: '#00529f' },
 }
-export const MILITARY = '#5d6b3a', INDEPENDENT = '#9a9a9e', ROYAL = '#a07a1c', OCCUPATION = '#6e6e73' // 軍方、無黨籍、王室（君主、王朝）、占領當局
+const MILITARY = '#5d6b3a', INDEPENDENT = '#9a9a9e', ROYAL = '#a07a1c', OCCUPATION = '#6e6e73' // 軍方、無黨籍、王室（君主、王朝）、占領當局
 // 沒列在上面的黨：用黨名算一個固定的顏色（同一個名字永遠同一色）
 const hashColor = (s) => {
   let h = 0
@@ -71,6 +71,3 @@ export function partyColor(country, party, pcolor) {
   if (party.startsWith('無黨籍')) return INDEPENDENT
   return hashColor(party)
 }
-// 哪些黨沒有指定顏色（開發時檢查用）：沒有 pcolor、表裡也找不到（會用黨名算出來的顏色）
-const inTable = (country, party) => { const m = P[country] ?? {}, first = party.split(/[／→]/)[0]; return !!(m[party] || m[first] || m[first.replace(/（[^）]*）$/, '')]) }
-export const unmapped = (countries) => countries.flatMap((c) => [...new Set(c.terms.filter((t) => t.party && !t.pcolor).map((t) => t.party))].filter((p) => !/軍方|軍政府|王室|王朝|皇室|教會|占領/.test(p) && !p.startsWith('無黨籍') && !inTable(c.key, p)).map((p) => `${c.key}:${p}`))
